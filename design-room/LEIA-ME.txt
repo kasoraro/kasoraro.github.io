@@ -18,8 +18,17 @@ O QUE TEM
 - Mixer: aplica qualquer padrão do acervo numa camiseta nova.
 - Vários boards, desfazer (Ctrl+Z), exportar PNG e salvar/abrir .json.
 
+SELECIONAR E ORGANIZAR
+- clique numa peça do board: seleciona · Shift/Ctrl+clique: soma à seleção
+- arraste no fundo vazio: caixa de seleção · Ctrl+A: seleciona tudo
+- com várias selecionadas: "organizar lado a lado" (grade) ou "em linha"
+- botão "organizar" na barra (ou tecla O): organiza as selecionadas
+- no acervo: o círculo no canto de cada peça marca várias;
+  depois "colocar no board" coloca todas já organizadas
+
 ATALHOS
-- roda do mouse: zoom · arrastar o fundo: mover · Ctrl+0: enquadrar
+- roda do mouse: zoom · mover a tela: ferramenta "mão" (H), espaço+arrastar
+  ou arrastar com o botão direito · V: volta para selecionar · Ctrl+0: enquadrar
 - Delete: apagar · Ctrl+D: duplicar · [ ]: trás/frente · setas: mover
 - N: nota · T: texto · duplo clique na nota/texto: editar
 - Shift ao redimensionar: deforma livre · Shift ao girar: sem ímã
