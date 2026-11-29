@@ -371,7 +371,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 <script src="motor.js"></script>
 <script>
 (()=>{'use strict';
-const PASS_HASH='03479ba34c065d5d0606de5efcb05c93225ac99fe010baa0c706724b1fedea19';
+const PASS_HASH='3b4b29f75808dd663dd0dc2597ca492613d16df33171e39cab97842dd970376c';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
