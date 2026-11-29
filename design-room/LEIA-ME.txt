@@ -6,7 +6,7 @@ COMO COLOCAR NO SITE (GitHub Pages)
    (o mesmo lugar onde está o index.html principal).
 2. Faça commit e push.
 3. Acesse: https://kasoraro.github.io/design-room/
-4. Senha inicial: kaso
+4. A senha não fica escrita aqui (o repositório é público). Peça ao dono do site.
 
 COMO ESTÁ ORGANIZADO
 - board (design-room/): o estúdio limpo para misturar. Acervo com abas
