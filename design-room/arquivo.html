@@ -77,7 +77,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 .sc .n b{color:var(--preto);font-weight:600;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc kbd{position:absolute;top:5px;right:5px;font:10px var(--texto);background:#fff;border:1px solid var(--cinza-claro);border-radius:5px;padding:0 5px;min-width:18px;text-align:center}
 .sc .novo{position:absolute;top:5px;left:5px;font-size:9px;background:var(--azul);color:#fff;border-radius:5px;padding:0 5px}
-#detalhe{position:fixed;right:16px;bottom:16px;z-index:30;width:min(340px,calc(100vw - 32px));padding:16px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
+#detalhe{position:fixed;right:16px;bottom:16px;z-index:30;width:var(--detW,min(340px,calc(100vw - 32px)));max-height:var(--detH,calc(100vh - 32px));overflow:auto;padding:16px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
 #detalhe .big{background:#fff;aspect-ratio:1;padding:14%;border:1px solid var(--cinza-claro)}
 #detalhe h3{font-size:14px}
 #detalhe .meta{font-size:11px;color:#555;font-style:italic}
@@ -124,12 +124,14 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 .pc .q svg{width:100%;height:100%;display:block}
 .pc b{display:block;font-size:12px;margin-top:6px}
 .pc small{font-size:10.5px;font-style:italic;color:#555}
-#mix{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+#mix{display:grid;grid-template-columns:minmax(0,1fr) 14px var(--ctl,340px);gap:5px;align-items:start}
+#dvMix{position:sticky;top:70px;height:calc(100vh - 120px);margin:0;left:auto}
+#dvPrev{margin-top:6px}
 #mixPrev{background:var(--fundo);position:relative}
 #mix>div:first-child{position:sticky;top:70px;align-self:start}
 #mixPrev{display:grid}
 #mixPrev>div{grid-area:1/1}
-#mixPrev svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);margin:0 auto}
+#mixPrev svg{display:block;width:100%;height:auto;max-height:var(--prevH,calc(100vh - 150px));margin:0 auto}
 .camada{border:1px solid var(--cinza-claro);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .camada.on{border-color:var(--preto)}
 .camada .topo{display:flex;align-items:center;gap:8px}
@@ -158,7 +160,21 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 #escolher .gr button.pad svg{width:100%;height:100%}
 #escolher .gr button:hover{outline:2px solid var(--preto)}
 
-@media (max-width:900px){ .dupla,#mix{grid-template-columns:minmax(0,1fr)} #detalhe{left:16px;right:16px;width:auto} }
+.div-x{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;cursor:col-resize;z-index:12;touch-action:none}
+.div-y{height:10px;margin-top:-5px;cursor:row-resize;z-index:12;touch-action:none;position:relative}
+.div-x::after,.div-y::after{content:"";position:absolute;background:var(--preto);opacity:0;transition:opacity .15s;border-radius:2px}
+.div-x::after{left:4px;top:50%;width:2px;height:48px;margin-top:-24px}
+.div-y::after{top:4px;left:50%;height:2px;width:48px;margin-left:-24px}
+.div-x:hover::after,.div-y:hover::after,.div-x:focus-visible::after,.div-y:focus-visible::after,body.arrastando-div .div-x::after,body.arrastando-div .div-y::after{opacity:.55}
+body.arrastando-div{user-select:none;-webkit-user-select:none}
+.estrela{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.2);font-size:14px;line-height:1;color:#999;z-index:2}
+.estrela.on{background:var(--preto);border-color:var(--preto);color:var(--acido)}
+#dvDetY{position:fixed;z-index:31;height:12px;margin:0}
+#dvDetX{position:fixed;z-index:31;width:12px;margin:0;top:auto;bottom:auto}
+.pk{position:relative}
+.pk .estrela{top:8px;left:auto;right:8px}
+#favBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-6px 0 16px}
+@media (max-width:900px){ #dvMix{display:none} .dupla,#mix{grid-template-columns:minmax(0,1fr)} #detalhe{left:16px;right:16px;width:auto} }
 </style>
 </head>
 <body>
@@ -205,6 +221,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
         <input type="text" id="pBusca" placeholder="buscar peça, cor (#ff..), coleção" aria-label="buscar peça">
         <div class="chips" id="pCats"></div>
       </div>
+      <div id="favBar" class="hide"></div>
       <div id="pecGrid"></div>
     </section>
 
@@ -305,7 +322,9 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
             <button class="botao on" data-ver="tecido">tecido</button><button class="botao" data-ver="frente">camiseta frente</button><button class="botao" data-ver="costas">camiseta costas</button><button class="botao" data-ver="chapeu-frente">chapéu frente</button><button class="botao" data-ver="chapeu">chapéu lado</button><button class="botao" data-ver="chapeu-costas">chapéu costas</button>
           </div>
           <div id="mixPrev"></div>
+          <div id="dvPrev" class="div-y" title="Altura da prévia"></div>
         </div>
+        <div id="dvMix" class="div-x" title="Largura dos controles"></div>
         <div class="lado">
           <div class="titulo"><h2>mistura</h2><span>até 3 camadas</span></div>
           <div id="mixCamadas" class="lado"></div>
@@ -328,6 +347,8 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
   </main>
 
   <aside id="detalhe" class="vidro hide" aria-live="polite"></aside>
+  <div id="dvDetY" class="div-y hide" title="Altura do painel"></div>
+  <div id="dvDetX" class="div-x hide" title="Largura do painel"></div>
 </div>
 
 <div id="escolher" class="hide" role="dialog" aria-modal="true" aria-labelledby="escT"><div class="box"><div class="titulo"><h2 id="escT">escolher</h2><button class="pilula" id="escX">fechar</button></div><div class="chips" id="escTabs" style="margin-bottom:10px"></div><div class="gr" id="escGr"></div></div></div>
@@ -661,12 +682,27 @@ $('#impIn').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().the
 
 /* ================= PEÇAS ================= */
 const A=window.ACERVO||[];
-const pCats=['todos',...new Set(A.map(a=>a.cat))]; let pCat='todos', pQ='';
-function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); b.innerHTML=`${esc(k)} <small>${k==='todos'?A.length:A.filter(a=>a.cat===k).length}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; c.appendChild(b); });
+const pCats=['todos','★ favoritas',...new Set(A.map(a=>a.cat))]; let pCat='todos', pQ='';
+function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); const n=k==='todos'?A.length:k==='★ favoritas'?L.favs.filter(id=>A.some(a=>a.id===id)).length:A.filter(a=>a.cat===k).length; b.innerHTML=`${esc(k)} <small>${n}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; c.appendChild(b); });
   const g=$('#pecGrid'); g.innerHTML=''; const q=pQ.toLowerCase();
-  A.filter(a=>(pCat==='todos'||a.cat===pCat)&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q))).forEach(a=>{
-    const b=document.createElement('button'); b.type='button'; b.className='pk'; b.innerHTML=`<div class="q"><img loading="lazy" src="${a.thumb}" alt=""></div><b>${esc(a.title)}</b><small>${esc(a.cat)} · ${esc(a.group)}</small>`;
-    b.onclick=()=>detalhePec(a); g.appendChild(b); }); }
+  A.filter(a=>(pCat==='todos'||(pCat==='★ favoritas'?Mo.isFav(a.id):a.cat===pCat))&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q))).forEach(a=>{
+    const b=document.createElement('button'); b.type='button'; b.className='pk'; b.innerHTML=`<div class="q"><img loading="lazy" src="${a.thumb}" alt=""></div><b>${esc(a.title)}</b><small>${esc(a.cat)} · ${esc(a.group)}</small><span class="estrela${Mo.isFav(a.id)?' on':''}" role="button" tabindex="0" title="Favoritar" aria-label="Favoritar ${esc(a.title)}" aria-pressed="${Mo.isFav(a.id)}">★</span>`;
+    const st=b.querySelector('.estrela'); const tg=e=>{ e.stopPropagation(); Mo.fav(a.id); desenharPec(); }; st.onclick=tg; st.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(e); } };
+    b.onclick=()=>detalhePec(a); g.appendChild(b); });
+  desenharFavBar(); }
+function desenharFavBar(){ const bar=$('#favBar'); const fs=A.filter(a=>Mo.isFav(a.id));
+  if(pCat!=='★ favoritas'||!fs.length){ bar.classList.add('hide'); if(pCat==='★ favoritas'&&!fs.length){ bar.classList.remove('hide'); bar.innerHTML='<span style="font-size:12px;color:#888">nenhuma favorita ainda — clique na estrela ★ das peças que você gostou</span>'; } return; }
+  bar.classList.remove('hide');
+  bar.innerHTML=`<b style="font-size:12px">${fs.length} favoritas</b><button class="botao cheio" data-a="board">mandar todas pro board</button><button class="botao" data-a="png">baixar png de todas</button><button class="botao" data-a="limpar">desmarcar todas</button>`;
+  bar.querySelector('[data-a=board]').onclick=()=>{ let n=null; fs.forEach((a,i)=>{ const pr=a.mix?Mo.padById(a.mix):null; const ch=a.peca==='chapeu';
+      n=Mo.paraBoard(pr&&pr.mix?Object.assign({type:'mix',mix:JSON.parse(JSON.stringify(pr.mix)),vista:ch?'chapeu-frente':'frente',ref:a.id},Mo.tamVista(ch?'chapeu-frente':'frente')):{type:'img',src:a.img,ref:a.id,w:520,h:Math.round(520*a.h/a.w)}); });
+    toast(n?fs.length+' favoritas enviadas para o board “'+n+'” — use organizar lá':'o board está cheio demais'); };
+  bar.querySelector('[data-a=png]').onclick=async()=>{ toast('baixando '+fs.length+' arquivos…'); for(const a of fs){ const nome=a.title.replace(/[^\wÀ-ú.-]+/g,'-')+'.png'; const pr=a.mix?Mo.padById(a.mix):null;
+      if(pr&&pr.mix){ const v=a.peca==='chapeu'?'chapeu-frente':'frente'; const r=Mo.mixSVG(pr.mix,v); const k=2400/Math.max(r.W,r.H); const u=await Mo.svgParaPNG(r.svg,r.W*k,r.H*k); const l=document.createElement('a'); l.href=u; l.download=nome; l.click(); }
+      else await imgParaPNG(a.img,nome);
+      await new Promise(r=>setTimeout(r,400)); } };
+  bar.querySelector('[data-a=limpar]').onclick=()=>{ if(!confirm('desmarcar todas as favoritas?')) return; L.favs=[]; Mo.salvar(); desenharPec(); };
+}
 $('#pBusca').addEventListener('input',e=>{ pQ=e.target.value; desenharPec(); });
 function vistasDe(a){ if(a.views) return a.views; const v={frente:{img:a.img}}; if(a.back) v.costas={img:a.back}; if(a.tile) v.padrão={img:a.tile}; return v; }
 async function imgParaPNG(src,nome){ const im=new Image(); im.crossOrigin='anonymous'; im.src=src; await im.decode(); const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=nome; a.click(); }
@@ -679,10 +715,11 @@ function detalhePec(a){ const d=$('#detalhe'); d.classList.remove('hide');
     ${nomes.length>1?`<div class="linha">${nomes.map(n=>`<button class="botao" data-vn="${n}">${esc(n)}</button>`).join('')}</div>`:''}
     ${a.colors.length?`<div class="linha">${a.colors.map(c=>`<span title="${c}" style="width:22px;height:22px;border-radius:50%;background:${c};box-shadow:0 0 0 1px rgba(0,0,0,.15)"></span>`).join('')}</div>`:''}
     <div class="linha"><button class="botao" data-a="svg">baixar svg</button><button class="botao" data-a="png">baixar png</button><a class="botao" data-a="abrir" target="_blank" rel="noopener">abrir grande</a></div>
-    <div class="linha"><button class="botao cheio" data-a="board">mandar pro board</button>${mix?'<button class="botao" data-a="editar">editar estampa e texto</button>':a.tile?'<button class="botao" data-a="mix">misturar o tecido</button>':''}</div>`;
+    <div class="linha"><button class="botao cheio" data-a="board">mandar pro board</button><button class="botao${Mo.isFav(a.id)?' on':''}" data-a="fav">★ ${Mo.isFav(a.id)?'favorita':'favoritar'}</button>${mix?'<button class="botao" data-a="editar">editar estampa e texto</button>':a.tile?'<button class="botao" data-a="mix">misturar o tecido</button>':''}</div>`;
   draw(); d.querySelector('[data-a=abrir]').href=V[vn].img;
   d.querySelectorAll('[data-vn]').forEach(b=>b.onclick=()=>{ vn=b.dataset.vn; draw(); d.querySelector('[data-a=abrir]').href=V[vn].img; });
   d.querySelector('[data-a=x]').onclick=()=>d.classList.add('hide');
+  d.querySelector('[data-a=fav]').onclick=e=>{ const on=Mo.fav(a.id); e.currentTarget.classList.toggle('on',on); e.currentTarget.textContent='★ '+(on?'favorita':'favoritar'); desenharPec(); };
   const nome=()=>(a.title+'-'+vn).replace(/[^\wÀ-ú.-]+/g,'-');
   d.querySelector('[data-a=svg]').onclick=async()=>{ const s=await svgDe(); if(s) Mo.baixar(await Mo.embedImagens(s),nome()+'.svg','image/svg+xml'); };
   d.querySelector('[data-a=png]').onclick=async()=>{ const s=await svgDe(); if(s){ const m=s.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/); const w=m?+m[1]:900, hh=m?+m[2]:700, k=3000/Math.max(w,hh); const u=await Mo.svgParaPNG(s,w*k,hh*k,4000); const l=document.createElement('a'); l.href=u; l.download=nome()+'.png'; l.click(); } else imgParaPNG(V[vn].img,nome()+'.png'); };
@@ -745,6 +782,17 @@ function detalheBrd(it){
   const ef=d.querySelector('[data-a=editf]'); if(ef) ef.onclick=()=>{ T.length=0; it.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; anc=null; salvarTexto(); desenharTexto(); ver('vEsc'); };
 }
 window.addEventListener('storage',e=>{ if(e.key&&e.key.startsWith('dr.board')&&!$('#vBrd').classList.contains('hide')) desenharBrd(); });
+
+/* divisórias arrastáveis */
+const DT=$('#detalhe'), dY=$('#dvDetY'), dX=$('#dvDetX');
+function posDiv(){ const on=!DT.classList.contains('hide'); dY.classList.toggle('hide',!on); dX.classList.toggle('hide',!on); if(!on) return; const r=DT.getBoundingClientRect();
+  Object.assign(dY.style,{left:r.left+'px',width:r.width+'px',top:(r.top-6)+'px'}); Object.assign(dX.style,{left:(r.left-6)+'px',top:r.top+'px',height:r.height+'px'}); }
+new MutationObserver(()=>requestAnimationFrame(posDiv)).observe(DT,{attributes:true,childList:true,subtree:true});
+addEventListener('resize',posDiv);
+Mo.divisoria(dY,{nome:'detH',var:'--detH',eixo:'y',inverso:true,min:160,max:()=>innerHeight-32,atual:()=>DT.getBoundingClientRect().height,mudou:posDiv});
+Mo.divisoria(dX,{nome:'detW',var:'--detW',eixo:'x',inverso:true,min:260,max:()=>innerWidth-40,atual:()=>DT.getBoundingClientRect().width,mudou:posDiv});
+Mo.divisoria($('#dvMix'),{nome:'ctl',var:'--ctl',eixo:'x',inverso:true,min:260,max:()=>innerWidth*.6,atual:()=>$('#mix').lastElementChild.getBoundingClientRect().width});
+Mo.divisoria($('#dvPrev'),{nome:'prevH',var:'--prevH',eixo:'y',min:200,max:()=>innerHeight*1.6,atual:()=>{ const s=$('#mixPrev svg'); return s?s.getBoundingClientRect().height:500; }});
 
 function tudo(){ desenharPec(); desenharFraGrid(); desenharCats(); desenharSimb(); desenharPaleta(); desenharTexto(); desenharFrases(); desenharFundir(); desenharMiniPal(); desenharPadCats(); desenharPadGrid(); sortearPaletas(); desenharMixUI(); }
 tudo();
