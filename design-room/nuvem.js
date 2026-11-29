@@ -14,7 +14,7 @@
 const C = window.NUVEM_CONFIG || {};
 const ativa = !!(C.url && C.chave && window.supabase && window.localStorage);
 const BUCKET = 'design-room';
-const SINC = k => typeof k==='string' && (k==='dr.boards' || k==='dr.lang' || k==='dr.guarda' || k==='dr.autoral' || k.startsWith('dr.board.'));
+const SINC = k => typeof k==='string' && (k==='dr.boards' || k==='dr.lang' || k==='dr.guarda' || k==='dr.autoral' || k==='dr.tags' || k.startsWith('dr.board.'));
 
 if (!ativa){ window.Nuvem = { ativa:false }; return; }
 
