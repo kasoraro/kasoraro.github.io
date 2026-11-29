@@ -506,6 +506,31 @@ zonaSoltar($('#cenaBox'),(p,e,i)=>{ const q=$('#quadro').getBoundingClientRect()
 zonaSoltar($('#cardBox'),(p,e)=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E.extras.push(p.id); const pt=ptSvg(e,$('#cardSvg'));
   fonteCard(p).then(r=>{ const k=Math.min(520/r.w,620/r.h), w=r.w*k, h=r.h*k; E.cj[p.id]={x:pt.x-w/2,y:pt.y-h/2,w,h}; idsCard(); E.card=E.card.filter(x=>x!==p.id); E.card.push(p.id); salvar(); desenharGrade(); render(); }); });
 
+/* ---------- colar imagem (Ctrl+V): guarda nas imagens e já usa ---------- */
+const PROXIES=[u=>u,u=>'https://wsrv.nl/?url='+encodeURIComponent(u),u=>'https://images.weserv.nl/?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u)];
+async function urlParaArquivo(u){
+  for(const p of PROXIES){ try{ const im=await carregar(p(u)), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0);
+    const b=await new Promise(r=>c.toBlob(r,'image/png')); if(b) return new File([b],(u.split('/').pop()||'imagem').split('?')[0].slice(0,40)||'imagem',{type:'image/png'}); }catch(e){} }
+  return null;
+}
+window.addEventListener('paste',async e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName)||!$('#tesoura').classList.contains('hide')) return;
+  const cd=e.clipboardData; if(!cd) return;
+  let fs=[...(cd.files||[])].filter(f=>f.type.startsWith('image/'));
+  if(!fs.length){ const html=cd.getData('text/html')||'', txt=(cd.getData('text/plain')||'').trim(); let us=[];
+    if(html){ const d=new DOMParser().parseFromString(html,'text/html'); d.querySelectorAll('img').forEach(i=>{ const u=i.getAttribute('src'); if(u&&/^(https?:|data:image)/.test(u)) us.push(u); }); }
+    if(!us.length) us=txt.split(/\s+/).filter(u=>/^(https?:\/\/|data:image)/.test(u));
+    if(!us.length) return; e.preventDefault(); toast('trazendo imagem…');
+    fs=(await Promise.all(us.slice(0,12).map(urlParaArquivo))).filter(Boolean);
+    if(!fs.length){ toast('não consegui pegar essa imagem — salve no computador e arraste'); return; } }
+  else e.preventDefault();
+  toast('guardando imagem…'); const ps=await guardarNoBoard(fs); if(!ps.length) return;
+  ps.forEach((p,i)=>{ if(E.vista==='card'){ if(!E.extras.includes(p.id)) E.extras.push(p.id); }
+    else { inserirNoCorpo(p,SLOT[p.cat]||'livre'); E.sel=p.id; } });
+  E.cat=null; salvar(); desenharCats(); desenharGrade(); render();
+  toast(ps.length>1?ps.length+' imagens coladas e salvas nas imagens':'colada e salva nas imagens');
+});
+
 /* ---------- baixar ---------- */
 async function gerarCanvas(){
   let c;
