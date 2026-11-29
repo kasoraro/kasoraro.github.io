@@ -188,7 +188,8 @@ async function recorte(p){
         while(st.length){ const i=st.pop(); if(seen[i]) continue; seen[i]=1; const dd=dist(i); if(dd>tol) continue;
           px[i*4+3]=dd<tol*.6?0:Math.round(255*(dd-tol*.6)/(tol*.4)); const x=i%W, y=(i/W)|0;
           if(x>0) st.push(i-1); if(x<W-1) st.push(i+1); if(y>0) st.push(i-W); if(y<H-1) st.push(i+W); }
-        g.putImageData(d,0,0);
+        let vis=0; for(let i=3;i<px.length;i+=16) if(px[i]>24) vis++;
+        if(vis/(px.length/16)>.03) g.putImageData(d,0,0);   // senão, a peça sumiria: mantém o fundo
       }
     }
     const d2=g.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=0,y1=0;
@@ -242,8 +243,7 @@ function escolher(p){
   if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
   else if(p.cat==='fit'||!SLOT[p.cat]){ E.extras=E.extras.includes(p.id)?E.extras.filter(x=>x!==p.id):[...E.extras,p.id]; }
   else if(noCorpo(p.id)){ E.lista=E.lista.filter(x=>x.id!==p.id); if(E.sel===p.id) E.sel=null; }
-  else { const slot=SLOT[p.cat], n=E.lista.filter(x=>x.slot===slot).length; E.lista.push({id:p.id,slot}); E.sel=p.id;
-    if(n&&!E.aj[p.id]) E.aj[p.id]={dx:(n%2?1:-1)*Math.ceil(n/2)*46,dy:n*14,s:1}; }  // mais de uma peça no mesmo lugar: abre em leque
+  else { E.lista.push({id:p.id,slot:SLOT[p.cat]}); E.sel=p.id; }
   salvar(); desenharGrade(); render();
 }
 function vestirEm(p,pt){ // solta a peça num ponto do personagem
@@ -297,7 +297,10 @@ async function render(){
   for(const x of lista){ const s=CAIXA[x.slot]?x.slot:'livre', p=porId(x.id); if(!p) continue;
     try{ const r=await recorte(p); if(meu!==render.n) return;
       if(E.solto&&E.solto.id===p.id){ const b0=posPeca(s,r,p), a=E.aj[p.id]=E.aj[p.id]||{dx:0,dy:0,s:1}; a.dx+=E.solto.x-(b0.x+b0.w/2); a.dy+=E.solto.y-(b0.y+b0.h/2); E.solto=null; salvar(); }
-      const b=posPeca(s,r,p);
+      let b=posPeca(s,r,p);
+      const grupo=lista.filter(y=>(CAIXA[y.slot]?y.slot:'livre')===s&&!E.aj[y.id]);
+      if(!E.aj[p.id]&&grupo.length>1){ const n=grupo.length, i=grupo.findIndex(y=>y.id===p.id), k=Math.max(.5,1.15/n), w=b.w*k, h=b.h*k, cx=b.x+b.w/2, cy=b.y+(s==='pes'?b.h-h/2:h/2);
+        const passo=Math.min(w*.95,330/n); b={x:cx+(i-(n-1)/2)*passo-w/2,y:cy-h/2,w,h}; }
       partes.push(`<image class="peca" data-id="${esc(p.id)}" data-slot="${s}" href="${r.url}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none"/>`);
     }catch(e){} }
   if(meu!==render.n) return;
@@ -309,6 +312,12 @@ async function render(){
 render.n=0;
 
 /* ---------- arrastar e aumentar as peças no personagem ---------- */
+async function fixarAtual(el){ // guarda a posição/tamanho em que a peça está agora (quando estava lado a lado)
+  const id=el.dataset.id, it=E.lista.find(x=>x.id===id), p=porId(id); if(!it||!p) return; const r=await recorte(p), s=CAIXA[it.slot]?it.slot:'livre';
+  const saved=E.aj[id]; E.aj[id]={dx:0,dy:0,s:1}; const b=posPeca(s,r,p); E.aj[id]=saved;
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
+  if(!gesto||gesto.el!==el) return; const k=w/b.w; Object.assign(E.aj[id],{dx:gesto.a0.dx+(x+w/2)-(b.x+b.w/2),dy:gesto.a0.dy+(y+h/2)-(b.y+b.h/2),s:k}); gesto.a0={...E.aj[id]};
+}
 function ptSvg(e){ const sv=$('#cena'), pt=sv.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform($('#fig').getScreenCTM().inverse()); }
 function marcarSel(){
   const g=$('#selecao'); if(!g) return; g.innerHTML='';
@@ -321,7 +330,10 @@ $('#cena').addEventListener('pointerdown',e=>{
   const alca=e.target.closest('.alca'), peca=e.target.closest('.peca');
   if(!alca&&!peca){ if(E.sel){ E.sel=null; salvar(); marcarSel(); } return; }
   e.preventDefault(); const el=peca||[...$$('#roupas .peca')].find(i=>i.dataset.id===E.sel); if(!el) return;
-  E.sel=el.dataset.id; const a=E.aj[E.sel]=E.aj[E.sel]||{dx:0,dy:0,s:1}, p0=ptSvg(e);
+  E.sel=el.dataset.id; const p0=ptSvg(e);
+  if(!E.aj[E.sel]){ const it=E.lista.find(x=>x.id===E.sel), r=REC.get(E.sel); E.aj[E.sel]={dx:0,dy:0,s:1};
+    if(it&&r){ r.then(rr=>{}); } fixarAtual(el); }
+  const a=E.aj[E.sel];
   const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
   gesto={el,tipo:alca?'tam':'mover',p0,a0:{...a},b0:{x,y,w,h},c:{x:x+w/2,y:y+h/2}};
   $('#cena').setPointerCapture(e.pointerId); el.parentNode.appendChild(el); marcarSel();
