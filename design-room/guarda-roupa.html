@@ -124,8 +124,8 @@ const SLOT={camiseta:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',mol
 const CAIXA={ // x,y,w,h, alinhamento; "alto" = cresce pela altura
   pernas:[112,470,176,490,'top','alto'], curto:[112,470,176,250,'top'], pes:[118,918,164,76,'bottom'], vestido:[82,152,236,580,'top','alto'],
   tronco:[46,150,308,330,'top'], cintura:[128,452,144,40,'center'], cima:[36,144,328,390,'top'], pescoco:[160,150,80,110,'top'],
-  bolsa:[6,520,110,130,'top'], mao:[328,556,40,40,'center'], mao2:[316,520,74,90,'center'], cabeca:[130,0,140,92,'bottom'], olhos:[150,72,100,34,'center'], orelha:[240,84,22,34,'center']};
-const ORDEM=['pernas','curto','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha'];
+  bolsa:[6,520,110,130,'top'], mao:[328,556,40,40,'center'], mao2:[316,520,74,90,'center'], cabeca:[130,0,140,92,'bottom'], olhos:[150,72,100,34,'center'], orelha:[240,84,22,34,'center'], livre:[90,240,220,360,'center']};
+const ORDEM=['pernas','curto','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha','livre'];
 const MOLDURAS=['ouro','preta','nogueira','branca','prata','ouro-velho','carvalho','laca'];
 const TM={ouro:22,preta:12,nogueira:20,branca:14,prata:16,'ouro-velho':20,carvalho:18,laca:16};
 
@@ -157,15 +157,15 @@ function mudarItemBoard(p,campo,valor){
 }
 function marcarCat(p,cat){
   if(p.cat===cat) return; TAG[p.id]=cat; store.set('dr.tags',TAG); mudarItemBoard(p,'cat',cat);
-  for(const s in E.look) if(E.look[s]===p.id) delete E.look[s];
-  E.extras=E.extras.filter(x=>x!==p.id); if(E.arte===p.id) E.arte=null;
+  E.lista.forEach(x=>{ if(x.id===p.id) x.slot=SLOT[cat]||'livre'; });
   p.cat=cat; salvar(); desenharCats(); desenharGrade(); render(); toast('agora é '+nomeCat(cat));
 }
 function marcarAutoral(p,sim){ AU[p.id]=sim; store.set('dr.autoral',AU); mudarItemBoard(p,'autoral',sim); desenharCats(); desenharGrade(); toast(sim?'autoral':'de outros'); }
 
 /* ---------- estado ---------- */
 const E=Object.assign({look:{},extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo',aj:{}},store.get('dr.guarda',{}));
-E.aj=E.aj||{};
+E.aj=E.aj||{}; if(!Array.isArray(E.lista)){ E.lista=Object.entries(E.look||{}).map(([slot,id])=>({id,slot})); } delete E.look;
+const noCorpo=id=>E.lista.some(x=>x.id===id);
 const salvar=()=>store.set('dr.guarda',E);
 
 /* ---------- recorte: tira fundo liso e corta as sobras ---------- */
@@ -218,7 +218,7 @@ function desenharCats(){
   // mostra as categorias com peças; durante um arraste, todas (para poder corrigir)
   ordem.forEach(k=>{ const n=v.filter(p=>p.cat===k).length; if(!n&&!document.body.classList.contains('arrastando')) return; if(k==='fit') L.appendChild(Object.assign(document.createElement('div'),{className:'gap'})); bt(k,n); });
 }
-function vestido(p){ return Object.values(E.look).includes(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
+function vestido(p){ return noCorpo(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
 function desenharGrade(){
   const G=$('#grade'); G.innerHTML='';
   const lista=visiveis().filter(p=>!E.cat||p.cat===E.cat);
@@ -241,13 +241,14 @@ alvoSoltar($('#filtro [data-f=outros]'),p=>marcarAutoral(p,false));
 function escolher(p){
   if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
   else if(p.cat==='fit'||!SLOT[p.cat]){ E.extras=E.extras.includes(p.id)?E.extras.filter(x=>x!==p.id):[...E.extras,p.id]; }
-  else { const s=SLOT[p.cat];
-    if(E.look[s]===p.id){ delete E.look[s]; if(E.sel===p.id) E.sel=null; }
-    else { E.look[s]=p.id; E.sel=p.id;
-      if(s==='vestido'){ delete E.look.tronco; delete E.look.pernas; delete E.look.curto; }
-      if(s==='tronco'||s==='pernas'||s==='curto') delete E.look.vestido;
-      if(s==='pernas') delete E.look.curto; if(s==='curto') delete E.look.pernas; } }
+  else if(noCorpo(p.id)){ E.lista=E.lista.filter(x=>x.id!==p.id); if(E.sel===p.id) E.sel=null; }
+  else { const slot=SLOT[p.cat], n=E.lista.filter(x=>x.slot===slot).length; E.lista.push({id:p.id,slot}); E.sel=p.id;
+    if(n&&!E.aj[p.id]) E.aj[p.id]={dx:(n%2?1:-1)*Math.ceil(n/2)*46,dy:n*14,s:1}; }  // mais de uma peça no mesmo lugar: abre em leque
   salvar(); desenharGrade(); render();
+}
+function vestirEm(p,pt){ // solta a peça num ponto do personagem
+  if(!noCorpo(p.id)) E.lista.push({id:p.id,slot:SLOT[p.cat]||'livre'}); else E.lista.push(...E.lista.splice(E.lista.findIndex(x=>x.id===p.id),1));
+  E.sel=p.id; E.extras=E.extras.filter(x=>x!==p.id); E.solto={id:p.id,x:pt.x,y:pt.y}; salvar(); desenharGrade(); render();
 }
 
 /* ---------- cena: personagem + cavalete com quadro ---------- */
@@ -292,8 +293,11 @@ async function render(){
   Object.assign(q.style,{left:(geo.fx/geo.tot*100)+'%',top:(geo.fy/10)+'%',width:(geo.fw/geo.tot*100)+'%',height:(geo.fh/10)+'%'});
   // peças
   const partes=[];
-  for(const s of ORDEM){ const id=E.look[s], p=id&&porId(id); if(!p) continue;
-    try{ const r=await recorte(p); if(meu!==render.n) return; const b=posPeca(s,r,p);
+  const lista=E.lista.map((x,i)=>({...x,i})).sort((a,b)=>(ORDEM.indexOf(a.slot)-ORDEM.indexOf(b.slot))||(a.i-b.i));
+  for(const x of lista){ const s=CAIXA[x.slot]?x.slot:'livre', p=porId(x.id); if(!p) continue;
+    try{ const r=await recorte(p); if(meu!==render.n) return;
+      if(E.solto&&E.solto.id===p.id){ const b0=posPeca(s,r,p), a=E.aj[p.id]=E.aj[p.id]||{dx:0,dy:0,s:1}; a.dx+=E.solto.x-(b0.x+b0.w/2); a.dy+=E.solto.y-(b0.y+b0.h/2); E.solto=null; salvar(); }
+      const b=posPeca(s,r,p);
       partes.push(`<image class="peca" data-id="${esc(p.id)}" data-slot="${s}" href="${r.url}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none"/>`);
     }catch(e){} }
   if(meu!==render.n) return;
@@ -338,7 +342,7 @@ $('#cena').addEventListener('wheel',e=>{ const el=e.target.closest('.peca'); if(
 $('#cena').addEventListener('dblclick',e=>{ const el=e.target.closest('.peca'); if(!el) return; delete E.aj[el.dataset.id]; salvar(); render(); });
 
 /* ---------- card de look ---------- */
-function itensDoCard(){ return [...ORDEM.map(s=>E.look[s]).filter(Boolean),...E.extras].map(porId).filter(Boolean); }
+function itensDoCard(){ return [...new Set([...E.lista.map(x=>x.id),...E.extras])].map(porId).filter(Boolean); }
 async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height}; }
 async function desenharCard(cv){
   cv=cv||$('#cardCv'); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
@@ -355,10 +359,34 @@ async function desenharCard(cv){
 $$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });
 $$('#rodape .vista button').forEach(b=>b.onclick=()=>{ E.vista=b.dataset.v; salvar(); render(); });
 $('#bMoldura').onclick=()=>{ E.moldura=MOLDURAS[(MOLDURAS.indexOf(E.moldura)+1)%MOLDURAS.length]; salvar(); render(); };
-$('#bLimpar').onclick=()=>{ E.look={}; E.extras=[]; E.sel=null; salvar(); desenharGrade(); render(); };
+$('#bLimpar').onclick=()=>{ E.lista=[]; E.extras=[]; E.sel=null; salvar(); desenharGrade(); render(); };
 $('#bBaixar').onclick=async()=>{ const c=document.createElement('canvas'); c.width=1600; c.height=2000; await desenharCard(c);
   try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); } };
-window.addEventListener('keydown',e=>{ if((e.key==='Delete'||e.key==='Backspace')&&E.sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ for(const s in E.look) if(E.look[s]===E.sel) delete E.look[s]; E.sel=null; salvar(); desenharGrade(); render(); } });
+window.addEventListener('keydown',e=>{ if((e.key==='Delete'||e.key==='Backspace')&&E.sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ E.lista=E.lista.filter(x=>x.id!==E.sel); E.sel=null; salvar(); desenharGrade(); render(); } });
+
+/* ---------- soltar peças e imagens no palco e no card ---------- */
+function lerArquivo(f){ return new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,1200/Math.max(im.width,im.height)), c=document.createElement('canvas');
+  c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res({src:c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.88),w:c.width,h:c.height}); }; im.onerror=()=>res(null); im.src=fr.result; }; fr.readAsDataURL(f); }); }
+async function guardarNoBoard(files){ // imagens novas ficam num board "guarda-roupa" para aparecerem em todo lugar
+  const meta=store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); let bd=meta.list.find(b=>b.name==='guarda-roupa');
+  if(!bd){ bd={id:'b'+Date.now(),name:'guarda-roupa'}; meta.list.push(bd); store.set('dr.boards',meta); }
+  const B=Mo.imgs.hidratar(store.get('dr.board.'+bd.id,{items:[],view:{x:80,y:80,z:.6},seq:1})); const novos=[];
+  for(const f of files){ const r=await lerArquivo(f); if(!r) continue; const w=Math.min(520,r.w), id='i'+(B.seq++);
+    B.items.push({type:'img',src:r.src,w,h:w*r.h/r.w,x:(B.items.length%6)*560,y:Math.floor(B.items.length/6)*560,rot:0,z:B.items.length+1,id,cat:'roupa',titulo:f.name.replace(/\.[^.]+$/,'')}); novos.push('b:'+bd.id+':'+id); }
+  if(!store.set('dr.board.'+bd.id,Mo.imgs.desidratar(B))) toast('o navegador ficou sem espaço para essa imagem');
+  montarPecas(); desenharCats(); return novos.map(porId).filter(Boolean);
+}
+function zonaSoltar(el,fn){
+  el.addEventListener('dragover',e=>{ e.preventDefault(); e.dataTransfer.dropEffect='copy'; });
+  el.addEventListener('drop',async e=>{ e.preventDefault(); e.stopPropagation(); const id=arrastando||e.dataTransfer.getData('text/plain'); arrastando=null; document.body.classList.remove('arrastando');
+    let ps=id&&porId(id)?[porId(id)]:[]; const fs=[...(e.dataTransfer.files||[])].filter(f=>f.type.startsWith('image/'));
+    if(!ps.length&&fs.length){ toast('guardando imagem…'); ps=await guardarNoBoard(fs); }
+    ps.forEach((p,i)=>fn(p,e,i)); });
+}
+zonaSoltar($('#cenaBox'),(p,e,i)=>{ const q=$('#quadro').getBoundingClientRect();
+  if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){ E.arte=p.id; salvar(); desenharGrade(); render(); return; }
+  const pt=ptSvg(e); vestirEm(p,{x:pt.x+i*30,y:pt.y+i*30}); });
+zonaSoltar($('#cardBox'),p=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E.extras.push(p.id); salvar(); desenharGrade(); render(); });
 
 /* ---------- começar ---------- */
 $('#app').classList.remove('hide');
