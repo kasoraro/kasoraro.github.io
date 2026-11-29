@@ -26,12 +26,27 @@ SELECIONAR E ORGANIZAR
 - no acervo: o círculo no canto de cada peça marca várias;
   depois "colocar no board" coloca todas já organizadas
 
+NAVEGAÇÃO (igual ao Miro)
+- modo mouse (padrão): a roda SEMPRE dá zoom no ponto do cursor · Shift+roda anda para o lado
+- modo trackpad: dois dedos andam, pinça dá zoom (troque no botão do mouse, embaixo à direita)
+- espaço+arrastar, botão do meio/direito ou ferramenta mão (H): mover a tela
+- clique no % do zoom: ver tudo, ir para a seleção, 50/100/200%, minimapa
+- minimapa no canto: clique ou arraste para ir até um lugar
+
+FERRAMENTAS (barra vertical à esquerda)
+- V selecionar · H mão · P caneta (clique de novo na caneta para cor e espessura)
+- N nota · T texto · R retângulo · C círculo · formas: triângulo e losango
+- F frame: com peças selecionadas, cria o frame em volta delas; mover o frame leva o que está dentro
+- imagem: sobe arquivos do computador (ou cole com Ctrl+V)
+
 ATALHOS
-- roda do mouse: zoom · mover a tela: ferramenta "mão" (H), espaço+arrastar
-  ou arrastar com o botão direito · V: volta para selecionar · Ctrl+0: enquadrar
-- Delete: apagar · Ctrl+D: duplicar · [ ]: trás/frente · setas: mover
-- N: nota · T: texto · duplo clique na nota/texto: editar
-- Shift ao redimensionar: deforma livre · Shift ao girar: sem ímã
+- Ctrl+C / Ctrl+X / Ctrl+V: copiar, recortar, colar (cola imagens copiadas de fora também)
+- Alt+arrastar: duplica · segure Alt para soltar sem ímã (as guias rosas alinham sozinhas)
+- Ctrl+G / Ctrl+Shift+G: agrupar / desagrupar · Ctrl+Shift+L: travar / destravar
+- várias selecionadas: alinhar e distribuir no botão de alinhar
+- Ctrl+Z desfazer · Ctrl+Shift+Z ou Ctrl+Y refazer · Ctrl + / Ctrl − zoom
+- Shift+1 ver tudo · Shift+2 ir para a seleção · ? mostra todos os atalhos
+- Delete apagar · Ctrl+D duplicar · [ ] trás/frente · setas movem
 
 TROCAR A SENHA
 Abra o console do navegador (F12) e rode:
