@@ -63,12 +63,40 @@ function renderMix(m,W,H){ const uid=++uidN; const ds=m.layers.map((l,i)=>layerD
   return `<defs>${ds.filter(Boolean).map(d=>d.def).join('')}</defs>${m.fundo&&m.fundo!=='transparent'?`<rect width="${W}" height="${H}" fill="${m.fundo}"/>`:''}${ds.map((d,i)=>d?`<rect width="${W}" height="${H}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}`; }
 const OUT={frente:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 C342,106 258,106 250,58 Z M250,58 Q300,70 350,58 C342,106 258,106 250,58Z',
   costas:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 Q300,50 250,58 Z'};
-/* devolve {W,H,svg} de uma mistura: vista 'tecido' (retângulo) ou 'frente'/'costas' (camiseta) */
+/* vistas de peça: camiseta frente/costas e chapéu lateral/frente */
+const CHAPEU=window.CHAPEU||{};
+const VISTAS={
+  frente:{nome:'camiseta frente',vb:[0,30,600,470],clip:OUT.frente,linhas:()=>CAMISETA.frente||''},
+  costas:{nome:'camiseta costas',vb:[0,30,600,470],clip:OUT.costas,linhas:()=>CAMISETA.costas||''},
+  chapeu:{nome:'chapéu lateral',vb:(CHAPEU.chapeu||{}).vb||[126,112,262,490],clip:(CHAPEU.chapeu||{}).clip||'',linhas:()=>(CHAPEU.chapeu||{}).overlay||''},
+  'chapeu-frente':{nome:'chapéu frente',vb:(CHAPEU['chapeu-frente']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-frente']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-frente']||{}).overlay||''}
+};
+const PRESETS={
+  frente:[['peito',50,36],['peito esquerdo',62,30],['centro',50,55],['barra',50,86],['manga',14,48]],
+  costas:[['nuca',50,22],['centro',50,50],['barra',50,86]],
+  chapeu:[['lateral',52,22],['aba',50,72]],
+  'chapeu-frente':[['testa',50,16],['aba esquerda',20,70],['aba direita',80,70]]
+};
+function tamVista(v){ if(!v||v==='tecido') return {w:520,h:360}; const b=VISTAS[v].vb, k=(v.startsWith('chapeu')?520:423)/b[3]; return {w:Math.round(b[2]*k),h:Math.round(b[3]*k)}; }
+/* textos e estampas posicionados na peça (x,y em % da vista; tam em % da largura) */
+function marcaSVG(mc,vb){
+  const W=vb[2], H=vb[3], x=vb[0]+W*mc.x/100, y=vb[1]+H*mc.y/100, tam=W*mc.tam/100;
+  if(mc.tipo==='frase'||mc.fonte==='simbolos'){
+    const toks=mc.t||[...String(mc.txt||'')].map(ch=>ch==='\n'?{nl:1}:ch===' '?{sp:1}:(L.keys[ch]?{s:L.keys[ch]}:null)).filter(Boolean);
+    if(!toks.length) return ''; const f=fraseSVG(toks,{cor:mc.cor,sw:mc.sw||7}); const k=tam/Math.max(f.W,1);
+    return `<g transform="translate(${x} ${y}) rotate(${mc.rot||0}) scale(${k}) translate(${-f.W/2} ${-f.H/2})">${f.inner}</g>`;
+  }
+  const fam={'pesada':"'Arial Black','Archivo Black',Arial,sans-serif",'helvetica':"'Helvetica Neue',Helvetica,Arial,sans-serif",'serif':"Georgia,'Times New Roman',serif",'mono':"'Courier New',Courier,monospace"}[mc.fonte||'pesada'];
+  const linhas=String(mc.txt||'').split('\n'); const fs=tam/Math.max(...linhas.map(l=>l.length),1)*1.7;
+  return `<g transform="translate(${x} ${y}) rotate(${mc.rot||0})"><text text-anchor="middle" font-family="${fam}" font-weight="${mc.fonte==='helvetica'?700:400}" font-size="${fs}" fill="${mc.cor}" letter-spacing="${(mc.esp||0)*fs/100}">${linhas.map((l,i)=>`<tspan x="0" y="${(i-(linhas.length-1)/2)*fs*1.05+fs*.35}">${l.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</tspan>`).join('')}</text></g>`;
+}
+/* devolve {W,H,svg} de uma mistura: vista 'tecido' (retângulo) ou uma peça */
 function mixSVG(m,vista,W,H){
-  if(!vista||vista==='tecido'){ W=W||900; H=H||560; return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">${renderMix(m,W,H)}</svg>`}; }
-  const uid=++uidN, ds=m.layers.map((l,i)=>layerDefs(l,i,uid));
-  W=600; H=470;
-  return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 ${W} ${H}" width="${W*1.5}" height="${H*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}"><path d="${OUT[vista]}"/></clipPath></defs><g clip-path="url(#tee${uid})"><rect width="600" height="520" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect width="600" height="520" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}</g>${CAMISETA[vista]||''}</svg>`};
+  if(!vista||vista==='tecido'||!VISTAS[vista]){ W=W||900; H=H||560; return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">${renderMix(m,W,H)}</svg>`}; }
+  const V=VISTAS[vista], vb=V.vb, uid=++uidN, ds=m.layers.map((l,i)=>layerDefs(l,i,uid));
+  const marcas=(m.marcas||[]).filter(mc=>mc.vista===vista).map(mc=>marcaSVG(mc,vb)).join('');
+  const x0=vb[0]-10,y0=vb[1]-10,x1=vb[0]+vb[2]+10,y1=vb[1]+vb[3]+10;
+  return {W:vb[2],H:vb[3],svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]*1.5}" height="${vb[3]*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}"><path d="${V.clip}"/></clipPath></defs><g clip-path="url(#tee${uid})"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}${marcas}</g>${V.linhas()}</svg>`};
 }
 function paletaAoAcaso(){ return PALETAS[Math.floor(Math.random()*PALETAS.length)][1]; }
 function aplicarPaleta(m,cols){ m.fundo=cols[0]; m.layers.forEach((l,i)=>l.cor=cols[(i+1)%cols.length]); return m; }
@@ -105,5 +133,5 @@ function paraBoard(item){
   return store.set('dr.board.'+meta.cur,B) ? ((meta.list.find(b=>b.id===meta.cur)||{}).name||'board') : null;
 }
 
-window.Motor={itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+window.Motor={VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();
