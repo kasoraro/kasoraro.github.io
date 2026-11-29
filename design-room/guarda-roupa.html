@@ -6,66 +6,69 @@
 <meta name="robots" content="noindex,nofollow">
 <title>guarda-roupa · design room</title>
 <style>
-:root{--preto:#111;--cinza:#8a8a8a;--claro:#ededed;--fundo:#fafafa;--texto:'Helvetica Neue',Helvetica,Arial,sans-serif;--pesada:'Arial Black','Archivo Black',Arial,sans-serif}
+:root{--preto:#111;--cinza:#8a8a8a;--claro:#ededed;--fundo:#f6f6f6;--texto:'Helvetica Neue',Helvetica,Arial,sans-serif;--pesada:'Arial Black','Archivo Black',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font:13px/1.45 var(--texto);color:var(--preto);background:#fff;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hide{display:none!important}
-#app{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(320px,44vw);height:100vh}
-/* coluna 1: categorias */
-#cats{padding:22px 0 22px 22px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#app{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(360px,48vw);height:100vh}
+#cats{padding:22px 0 22px 22px;overflow:auto;display:flex;flex-direction:column}
 #cats .topo{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
 #cats .topo a{font-size:12px;color:var(--cinza)}
 #cats .topo a:hover{color:var(--preto)}
 #cats h1{font:15px/1 var(--pesada);letter-spacing:-.01em}
-#cats .cat{text-align:left;padding:3px 0;color:var(--cinza);display:flex;justify-content:space-between;padding-right:14px}
-#cats .cat small{font-size:10px;opacity:.6}
-#cats .cat:hover,#cats .cat.on{color:var(--preto)}
-#cats .cat.on{font-weight:700}
-#cats .gap{height:12px}
-/* coluna 2: peças */
-#pecas{overflow:auto;padding:22px 18px 40px}
-#filtro{display:flex;gap:14px;font-size:12px;color:var(--cinza);margin-bottom:16px;position:sticky;top:-22px;background:#fff;padding:22px 0 10px;margin-top:-22px;z-index:2}
+#listaCats{display:flex;flex-direction:column;gap:1px}
+.cat{text-align:left;padding:3px 14px 3px 6px;margin-left:-6px;border-radius:6px;color:var(--cinza);display:flex;justify-content:space-between}
+.cat small{font-size:10px;opacity:.6}
+.cat:hover,.cat.on{color:var(--preto)}
+.cat.on{font-weight:700}
+.alvo{background:var(--preto)!important;color:#fff!important}
+#listaCats .gap{height:12px}
+#pecas{overflow:auto;padding:0 18px 40px}
+#filtro{display:flex;gap:6px;font-size:12px;color:var(--cinza);position:sticky;top:0;background:#fff;padding:22px 0 12px;z-index:2}
+#filtro button{padding:2px 6px;border-radius:6px}
 #filtro button.on{color:var(--preto);font-weight:700}
 #grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .pc{position:relative;aspect-ratio:1;background:var(--fundo);border-radius:6px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 110px}
-.pc img{width:100%;height:100%;object-fit:contain;padding:6px;display:block;transition:transform .2s}
+.pc img{width:100%;height:100%;object-fit:contain;padding:6px;display:block;transition:transform .2s;pointer-events:none}
 .pc:hover img{transform:scale(1.05)}
 .pc.on{box-shadow:inset 0 0 0 2px var(--preto)}
 .pc .au{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--preto);background:#fff;opacity:0;transition:opacity .15s}
 .pc .au.sim{background:var(--preto)}
 .pc:hover .au{opacity:1}
 #vazio{color:var(--cinza);padding:30px 0}
-/* coluna 3: palco */
-#palco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 26px 18px;gap:14px;background:#fff;border-left:1px solid var(--claro);min-height:0}
-.quadro{position:relative;width:min(100%,calc((100vh - 110px)*.62));aspect-ratio:.62;border:var(--t,22px) solid transparent;border-image:var(--m) 48 round;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.3)}
-.quadro::after{content:'';position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.45);pointer-events:none}
-.tela{position:absolute;inset:0;overflow:hidden;background:#fff}
-.tela .arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tela svg{position:absolute;inset:0;width:100%;height:100%}
-#card{background:#fff;display:flex;align-items:center;justify-content:center}
-#card canvas{width:100%;height:100%;display:block}
-#rodape{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--cinza);width:min(100%,calc((100vh - 110px)*.62))}
+#palco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 22px 16px;gap:12px;border-left:1px solid var(--claro);min-height:0;background:#fbfaf8}
+#cenaBox{position:relative;width:100%;max-height:calc(100vh - 90px);aspect-ratio:var(--ar,1)}
+#cena{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+#cena .peca{cursor:grab}
+#cena .peca:active{cursor:grabbing}
+#cena .alca{cursor:nwse-resize}
+.quadro{position:absolute;border:var(--t,22px) solid transparent;border-image:var(--m) 48 round;background:#efe9dc;box-shadow:0 10px 22px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3)}
+.quadro::after{content:'';position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.35);pointer-events:none}
+.quadro img{width:100%;height:100%;object-fit:cover;display:block}
+#cardBox{width:min(100%,calc((100vh - 110px)*.8));aspect-ratio:.8;background:#fff;box-shadow:0 0 0 1px var(--claro)}
+#cardCv{width:100%;height:100%;display:block}
+#rodape{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--cinza);width:100%}
 #rodape .vista{display:flex;gap:12px}
 #rodape button.on{color:var(--preto);font-weight:700}
 #rodape .esp{flex:1}
-#rodape .ico{width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-#rodape .ico:hover{background:var(--fundo);color:var(--preto)}
+#rodape .ico{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+#rodape .ico:hover{background:#fff;color:var(--preto)}
 #rodape svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #moldura{width:16px;height:16px;border-radius:50%;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--preto);color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){
-  #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:auto;min-height:100vh}
+  #app{grid-template-columns:1fr;height:auto;min-height:100vh}
   #palco{order:-1;border-left:0;border-bottom:1px solid var(--claro)}
-  .quadro,#rodape{width:min(100%,360px)}
-  #cats{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:14px 16px;gap:14px}
-  #cats .topo{flex-direction:row;align-items:center;margin:0 6px 0 0}
-  #cats .cat{white-space:nowrap;padding-right:0}
-  #cats .cat small,#cats .gap{display:none}
-  #listaCats{display:flex;gap:14px}
+  #cenaBox{max-height:70vh}
+  #cats{flex-direction:row;overflow-x:auto;padding:14px 16px;gap:14px}
+  #cats .topo{flex-direction:row;align-items:center;margin:0 6px 0 0;flex:none}
+  #listaCats{flex-direction:row;gap:12px}
+  .cat{white-space:nowrap}
+  .cat small,#listaCats .gap{display:none}
 }
 </style>
 </head>
@@ -77,16 +80,17 @@ a{color:inherit;text-decoration:none}
   </nav>
   <main id="pecas">
     <div id="filtro" role="group" aria-label="Autoria">
-      <button data-f="tudo" class="on">tudo</button><button data-f="autoral">autoral</button><button data-f="outros">de outros</button>
+      <button data-f="tudo" class="on">tudo</button><button data-f="autoral" title="Arraste uma peça aqui para marcar como autoral">autoral</button><button data-f="outros" title="Arraste uma peça aqui para marcar como de outros">de outros</button>
     </div>
     <div id="grade"></div>
     <p id="vazio" class="hide">nada aqui ainda</p>
   </main>
   <section id="palco" aria-label="Look">
-    <div class="quadro" id="quadro">
-      <div class="tela" id="boneco"><img class="arte hide" id="arte" alt=""><svg id="cena" viewBox="0 0 400 1000" preserveAspectRatio="xMidYMid meet" aria-label="Personagem vestindo o look"></svg></div>
-      <div class="tela hide" id="card"><canvas id="cardCv" width="1240" height="2000"></canvas></div>
+    <div id="cenaBox">
+      <svg id="cena" aria-label="Personagem vestindo o look, ao lado de um quadro no cavalete"></svg>
+      <div class="quadro" id="quadro"><img id="arte" alt=""></div>
     </div>
+    <div id="cardBox" class="hide"><canvas id="cardCv" width="1600" height="2000"></canvas></div>
     <div id="rodape">
       <div class="vista"><button data-v="boneco" class="on">personagem</button><button data-v="card">card</button></div>
       <span class="esp"></span>
@@ -107,82 +111,87 @@ const ok=(()=>{ try{ return sessionStorage.getItem('dr.ok')==='1'||localStorage.
 if(!ok){ location.replace('index.html'); return; }
 const Mo=window.Motor, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const store=Mo.store;
+const store=Mo.store, NS='http://www.w3.org/2000/svg';
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2000); }
 
-/* ---------- onde cada tipo de peça veste: caixa no desenho (400×1000) ---------- */
+/* personagem original (proporção de 8 cabeças), desenhado em traço e pele */
+const CORPO="<g class=\"corpo\"><path d=\"M214.0,176.0 C216.7,173.3 234.7,179.0 246.0,182.0 C257.3,185.0 272.3,188.7 282.0,194.0 C291.7,199.3 299.0,205.7 304.0,214.0 C309.0,222.3 310.3,232.3 312.0,244.0 C313.7,255.7 313.3,269.7 314.0,284.0 C314.7,298.3 315.0,314.0 316.0,330.0 C317.0,346.0 318.0,365.0 320.0,380.0 C322.0,395.0 325.0,406.3 328.0,420.0 C331.0,433.7 335.0,448.7 338.0,462.0 C341.0,475.3 343.7,490.0 346.0,500.0 C348.3,510.0 349.3,514.3 352.0,522.0 C354.7,529.7 359.7,537.0 362.0,546.0 C364.3,555.0 366.3,567.3 366.0,576.0 C365.7,584.7 363.0,593.0 360.0,598.0 C357.0,603.0 351.7,606.3 348.0,606.0 C344.3,605.7 340.3,601.7 338.0,596.0 C335.7,590.3 335.7,579.3 334.0,572.0 C332.3,564.7 330.3,559.3 328.0,552.0 C325.7,544.7 323.0,537.7 320.0,528.0 C317.0,518.3 313.7,506.0 310.0,494.0 C306.3,482.0 301.3,468.3 298.0,456.0 C294.7,443.7 292.3,432.0 290.0,420.0 C287.7,408.0 285.7,397.3 284.0,384.0 C282.3,370.7 281.7,354.0 280.0,340.0 C278.3,326.0 276.3,313.0 274.0,300.0 C271.7,287.0 268.0,273.3 266.0,262.0 C264.0,250.7 264.7,240.7 262.0,232.0 C259.3,223.3 255.3,215.7 250.0,210.0 C244.7,204.3 236.0,203.7 230.0,198.0 C224.0,192.3 211.3,178.7 214.0,176.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\"/><path d=\"M170.0,198.0 C164.0,203.7 155.3,204.3 150.0,210.0 C144.7,215.7 140.7,223.3 138.0,232.0 C135.3,240.7 136.0,250.7 134.0,262.0 C132.0,273.3 128.3,287.0 126.0,300.0 C123.7,313.0 121.7,326.0 120.0,340.0 C118.3,354.0 117.7,370.7 116.0,384.0 C114.3,397.3 112.3,408.0 110.0,420.0 C107.7,432.0 105.3,443.7 102.0,456.0 C98.7,468.3 93.7,482.0 90.0,494.0 C86.3,506.0 83.0,518.3 80.0,528.0 C77.0,537.7 74.3,544.7 72.0,552.0 C69.7,559.3 67.7,564.7 66.0,572.0 C64.3,579.3 64.3,590.3 62.0,596.0 C59.7,601.7 55.7,605.7 52.0,606.0 C48.3,606.3 43.0,603.0 40.0,598.0 C37.0,593.0 34.3,584.7 34.0,576.0 C33.7,567.3 35.7,555.0 38.0,546.0 C40.3,537.0 45.3,529.7 48.0,522.0 C50.7,514.3 51.7,510.0 54.0,500.0 C56.3,490.0 59.0,475.3 62.0,462.0 C65.0,448.7 69.0,433.7 72.0,420.0 C75.0,406.3 78.0,395.0 80.0,380.0 C82.0,365.0 83.0,346.0 84.0,330.0 C85.0,314.0 85.3,298.3 86.0,284.0 C86.7,269.7 86.3,255.7 88.0,244.0 C89.7,232.3 91.0,222.3 96.0,214.0 C101.0,205.7 108.3,199.3 118.0,194.0 C127.7,188.7 142.7,185.0 154.0,182.0 C165.3,179.0 183.3,173.3 186.0,176.0 C188.7,178.7 176.0,192.3 170.0,198.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\"/><ellipse cx=\"248\" cy=\"92\" rx=\"8\" ry=\"15\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.4\"/><ellipse cx=\"152\" cy=\"92\" rx=\"8\" ry=\"15\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.4\"/><path d=\"M200.0,22.0 C208.7,22.0 218.8,22.3 226.0,26.0 C233.2,29.7 239.3,36.3 243.0,44.0 C246.7,51.7 247.5,62.7 248.0,72.0 C248.5,81.3 247.3,92.0 246.0,100.0 C244.7,108.0 242.8,114.0 240.0,120.0 C237.2,126.0 233.3,131.7 229.0,136.0 C224.7,140.3 216.7,142.0 214.0,146.0 C211.3,150.0 212.7,155.3 213.0,160.0 C213.3,164.7 212.2,169.7 216.0,174.0 C219.8,178.3 229.3,182.3 236.0,186.0 C242.7,189.7 251.0,190.0 256.0,196.0 C261.0,202.0 264.0,212.0 266.0,222.0 C268.0,232.0 268.0,244.3 268.0,256.0 C268.0,267.7 267.3,279.3 266.0,292.0 C264.7,304.7 262.3,318.7 260.0,332.0 C257.7,345.3 253.8,360.7 252.0,372.0 C250.2,383.3 248.3,390.0 249.0,400.0 C249.7,410.0 252.8,420.7 256.0,432.0 C259.2,443.3 265.0,456.7 268.0,468.0 C271.0,479.3 273.0,488.0 274.0,500.0 C275.0,512.0 274.7,523.3 274.0,540.0 C273.3,556.7 272.0,580.0 270.0,600.0 C268.0,620.0 264.5,641.3 262.0,660.0 C259.5,678.7 256.7,698.0 255.0,712.0 C253.3,726.0 252.0,733.3 252.0,744.0 C252.0,754.7 253.3,763.3 255.0,776.0 C256.7,788.7 261.3,805.0 262.0,820.0 C262.7,835.0 261.3,850.7 259.0,866.0 C256.7,881.3 251.2,900.0 248.0,912.0 C244.8,924.0 241.5,931.7 240.0,938.0 C238.5,944.3 237.0,945.0 239.0,950.0 C241.0,955.0 250.2,962.7 252.0,968.0 C253.8,973.3 254.0,978.7 250.0,982.0 C246.0,985.3 234.8,987.3 228.0,988.0 C221.2,988.7 212.8,989.3 209.0,986.0 C205.2,982.7 205.0,975.3 205.0,968.0 C205.0,960.7 207.8,953.3 209.0,942.0 C210.2,930.7 210.8,916.0 212.0,900.0 C213.2,884.0 215.7,863.3 216.0,846.0 C216.3,828.7 215.2,811.7 214.0,796.0 C212.8,780.3 210.0,765.3 209.0,752.0 C208.0,738.7 207.8,731.3 208.0,716.0 C208.2,700.7 209.8,679.3 210.0,660.0 C210.2,640.7 209.7,618.7 209.0,600.0 C208.3,581.3 207.5,561.0 206.0,548.0 C204.5,535.0 202.0,522.0 200.0,522.0 C198.0,522.0 195.5,535.0 194.0,548.0 C192.5,561.0 191.7,581.3 191.0,600.0 C190.3,618.7 189.8,640.7 190.0,660.0 C190.2,679.3 191.8,700.7 192.0,716.0 C192.2,731.3 192.0,738.7 191.0,752.0 C190.0,765.3 187.2,780.3 186.0,796.0 C184.8,811.7 183.7,828.7 184.0,846.0 C184.3,863.3 186.8,884.0 188.0,900.0 C189.2,916.0 189.8,930.7 191.0,942.0 C192.2,953.3 195.0,960.7 195.0,968.0 C195.0,975.3 194.8,982.7 191.0,986.0 C187.2,989.3 178.8,988.7 172.0,988.0 C165.2,987.3 154.0,985.3 150.0,982.0 C146.0,978.7 146.2,973.3 148.0,968.0 C149.8,962.7 159.0,955.0 161.0,950.0 C163.0,945.0 161.5,944.3 160.0,938.0 C158.5,931.7 155.2,924.0 152.0,912.0 C148.8,900.0 143.3,881.3 141.0,866.0 C138.7,850.7 137.3,835.0 138.0,820.0 C138.7,805.0 143.3,788.7 145.0,776.0 C146.7,763.3 148.0,754.7 148.0,744.0 C148.0,733.3 146.7,726.0 145.0,712.0 C143.3,698.0 140.5,678.7 138.0,660.0 C135.5,641.3 132.0,620.0 130.0,600.0 C128.0,580.0 126.7,556.7 126.0,540.0 C125.3,523.3 125.0,512.0 126.0,500.0 C127.0,488.0 129.0,479.3 132.0,468.0 C135.0,456.7 140.8,443.3 144.0,432.0 C147.2,420.7 150.3,410.0 151.0,400.0 C151.7,390.0 149.8,383.3 148.0,372.0 C146.2,360.7 142.3,345.3 140.0,332.0 C137.7,318.7 135.3,304.7 134.0,292.0 C132.7,279.3 132.0,267.7 132.0,256.0 C132.0,244.3 132.0,232.0 134.0,222.0 C136.0,212.0 139.0,202.0 144.0,196.0 C149.0,190.0 157.3,189.7 164.0,186.0 C170.7,182.3 180.2,178.3 184.0,174.0 C187.8,169.7 186.7,164.7 187.0,160.0 C187.3,155.3 188.7,150.0 186.0,146.0 C183.3,142.0 175.3,140.3 171.0,136.0 C166.7,131.7 162.8,126.0 160.0,120.0 C157.2,114.0 155.3,108.0 154.0,100.0 C152.7,92.0 151.5,81.3 152.0,72.0 C152.5,62.7 153.3,51.7 157.0,44.0 C160.7,36.3 166.8,29.7 174.0,26.0 C181.2,22.3 191.3,22.0 200.0,22.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M208,194 Q226,200 250,198\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.45\"/><path d=\"M204,270 Q232,286 258,262\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.5\"/><path d=\"M214,164 Q212,176 222,186\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M250,424 Q232,470 212,504\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.4\"/><path d=\"M230,742 Q238,752 246,744\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M306,396 Q300,404 296,414\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.3\"/><circle cx=\"228\" cy=\"272\" r=\"2.6\" fill=\"#b4826c\"/><path d=\"M214,80 Q222,76 232,80\" fill=\"none\" stroke=\"#4a3328\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"222\" cy=\"90\" rx=\"5\" ry=\"2.6\" fill=\"#3a2a22\"/><path d=\"M192,194 Q174,200 150,198\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.45\"/><path d=\"M196,270 Q168,286 142,262\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.5\"/><path d=\"M186,164 Q188,176 178,186\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M150,424 Q168,470 188,504\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.4\"/><path d=\"M170,742 Q162,752 154,744\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M94,396 Q100,404 104,414\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.3\"/><circle cx=\"172\" cy=\"272\" r=\"2.6\" fill=\"#b4826c\"/><path d=\"M186,80 Q178,76 168,80\" fill=\"none\" stroke=\"#4a3328\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"178\" cy=\"90\" rx=\"5\" ry=\"2.6\" fill=\"#3a2a22\"/><path d=\"M200,300 L200,372\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.25\"/><path d=\"M186,330 Q200,334 214,330\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.22\"/><path d=\"M188,356 Q200,360 212,356\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.22\"/><ellipse cx=\"200\" cy=\"396\" rx=\"2.4\" ry=\"4\" fill=\"#c99a7d\"/><path d=\"M199,98 Q195,112 199,116 Q203,118 206,115\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.6\"/><path d=\"M190,128 Q200,132 210,128\" fill=\"none\" stroke=\"#9a5f52\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.7\"/><path d=\"M154,84 C148,46 170,18 202,18 C234,18 254,42 248,84 C246,64 236,52 222,48 C206,44 190,46 176,52 C164,58 158,70 154,84 Z\" fill=\"#3b2a22\"/><path d=\"M176,52 C186,40 204,38 216,44\" fill=\"none\" stroke=\"#2a1d17\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M184,496 Q200,488 216,496 Q212,512 200,516 Q188,512 184,496 Z\" fill=\"#4a3328\" opacity=\".85\"/><path d=\"M193,512 Q191,532 198,542 Q206,544 208,532 Q209,518 206,512 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.3\"/><path d=\"M226,986 L227,978 M236,986 L236,979\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M348,600 L346,586 M356,596 L354,582\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M174,986 L173,978 M164,986 L164,979\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M52,600 L54,586 M44,596 L46,582\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/></g>";
+
+/* onde cada tipo de peça veste: caixa no desenho (400×1000) */
 const SLOT={camiseta:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',moletom:'cima',jaqueta:'cima',vestido:'vestido',
-  'calça':'pernas',short:'pernas',saia:'pernas',sapato:'pes',touca:'cabeca','boné':'cabeca','chapéu':'cabeca',
+  'calça':'pernas',short:'curto',saia:'curto',sapato:'pes',touca:'cabeca','boné':'cabeca','chapéu':'cabeca',
   'óculos':'olhos',colar:'pescoco',brinco:'orelha',anel:'mao',bolsa:'bolsa',cinto:'cintura','acessório':'mao2'};
-const CAIXA={ // x,y,w,h, alinhamento vertical
-  pernas:[116,468,168,452,'top'], pes:[104,868,192,122,'bottom'], vestido:[92,166,216,600,'top'], tronco:[66,164,268,340,'top'],
-  cintura:[124,462,152,40,'center'], cima:[58,156,284,380,'top'], pescoco:[158,168,84,96,'top'], bolsa:[18,500,118,140,'top'],
-  mao:[292,548,46,46,'center'], mao2:[286,500,80,96,'center'], cabeca:[118,4,164,132,'bottom'], olhos:[146,84,108,40,'center'], orelha:[246,108,30,44,'center']};
-const ORDEM=['pernas','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha'];
+const CAIXA={ // x,y,w,h, alinhamento; "alto" = cresce pela altura
+  pernas:[112,470,176,490,'top','alto'], curto:[112,470,176,250,'top'], pes:[118,918,164,76,'bottom'], vestido:[82,152,236,580,'top','alto'],
+  tronco:[46,150,308,330,'top'], cintura:[128,452,144,40,'center'], cima:[36,144,328,390,'top'], pescoco:[160,150,80,110,'top'],
+  bolsa:[6,520,110,130,'top'], mao:[328,556,40,40,'center'], mao2:[316,520,74,90,'center'], cabeca:[130,0,140,92,'bottom'], olhos:[150,72,100,34,'center'], orelha:[240,84,22,34,'center'], livre:[90,240,220,360,'center']};
+const ORDEM=['pernas','curto','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha','livre'];
 const MOLDURAS=['ouro','preta','nogueira','branca','prata','ouro-velho','carvalho','laca'];
 const TM={ouro:22,preta:12,nogueira:20,branca:14,prata:16,'ouro-velho':20,carvalho:18,laca:16};
 
-/* personagem original: manequim de traço, sem rosto */
-const CORPO=`<g fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M152 562 C140 520 132 470 136 420 L128 300 C126 250 132 205 150 186 L250 186 C268 205 274 250 272 300 L264 420 C268 470 260 520 248 562 Z"/>
-  <path d="M150 190 C120 196 104 214 100 246 L88 400 C84 450 86 510 92 548 C94 560 104 564 108 552 C110 512 110 460 118 410 L134 270"/>
-  <path d="M250 190 C280 196 296 214 300 246 L312 400 C316 450 314 510 308 548 C306 560 296 564 292 552 C290 512 290 460 282 410 L266 270"/>
-  <path d="M150 556 C146 640 150 720 156 800 C158 850 156 900 152 950 C150 966 158 974 176 974 C190 974 194 966 192 952 L194 800 C196 720 198 640 200 590 C202 640 204 720 206 800 L208 952 C206 966 210 974 224 974 C242 974 250 966 248 950 C244 900 242 850 244 800 C250 720 254 640 250 556 Z"/>
-  <path d="M184 150 L184 186 L216 186 L216 150"/>
-  <ellipse cx="200" cy="98" rx="44" ry="56"/>
-  <path d="M186 186 C192 196 208 196 214 186" fill="none"/>
-</g>`;
-
 /* ---------- peças: acervo + imagens dos boards ---------- */
-const A=(window.ACERVO||[]);
-const AU=store.get('dr.autoral',{});           // escolhas manuais de autoria
+const A=window.ACERVO||[];
+const AU=store.get('dr.autoral',{}), TAG=store.get('dr.tags',{});
 let PECAS=[];
 function montarPecas(){
-  const out=A.map(a=>({id:a.id,titulo:a.title,cat:a.sub||'camiseta',src:a.img,thumb:a.thumb||a.img,autoralPadrao:true,foto:a.kind==='foto'}));
+  const out=A.map(a=>({id:a.id,titulo:a.title,cat:TAG[a.id]||a.sub||'camiseta',src:a.img,thumb:a.thumb||a.img,autoralPadrao:true,foto:a.kind==='foto'}));
   const meta=store.get('dr.boards',{list:[]}), vistos=new Set();
   (meta.list||[]).forEach(b=>{
     const B=Mo.imgs.hidratar(store.get('dr.board.'+b.id,{items:[]}));
     (B.items||[]).forEach(it=>{
       if(it.type!=='img'||it.ref||!it.src||String(it.src).startsWith('idb:')) return;
       const k=String(it.src).length+':'+String(it.src).slice(-60); if(vistos.has(k)) return; vistos.add(k);
-      out.push({id:'b:'+b.id+':'+it.id,titulo:it.titulo||(it.mix?'peça misturada':'imagem do board “'+b.name+'”'),cat:it.mix?'camiseta':(it.cat||'roupa'),src:it.src,thumb:it.src,autoralPadrao:!!it.mix,foto:!it.mix});
+      const id='b:'+b.id+':'+it.id;
+      out.push({id,board:b.id,item:it.id,titulo:it.titulo||(it.mix?'peça misturada':'imagem do board “'+b.name+'”'),cat:TAG[id]||(it.mix?'camiseta':(it.cat||'roupa')),src:it.src,thumb:it.src,autoralPadrao:it.autoral!=null?!!it.autoral:!!it.mix,foto:!it.mix});
     });
   });
   PECAS=out;
 }
 const autoral=p=>p.id in AU?!!AU[p.id]:p.autoralPadrao;
-
-/* ---------- estado ---------- */
-const E=Object.assign({look:{},extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo'},store.get('dr.guarda',{}));
-const salvar=()=>store.set('dr.guarda',E);
 const porId=id=>PECAS.find(p=>p.id===id);
 
-/* ---------- recorte: tira fundo liso e corta as sobras (fica em memória) ---------- */
+/* corrigir categoria / autoria: vale aqui e também no board */
+function mudarItemBoard(p,campo,valor){
+  if(!p.board) return; const k='dr.board.'+p.board, B=store.get(k,null); if(!B) return;
+  const it=(B.items||[]).find(i=>i.id===p.item); if(!it) return; it[campo]=valor; store.set(k,B);
+}
+function marcarCat(p,cat){
+  if(p.cat===cat) return; TAG[p.id]=cat; store.set('dr.tags',TAG); mudarItemBoard(p,'cat',cat);
+  E.lista.forEach(x=>{ if(x.id===p.id) x.slot=SLOT[cat]||'livre'; });
+  p.cat=cat; salvar(); desenharCats(); desenharGrade(); render(); toast('agora é '+nomeCat(cat));
+}
+function marcarAutoral(p,sim){ AU[p.id]=sim; store.set('dr.autoral',AU); mudarItemBoard(p,'autoral',sim); desenharCats(); desenharGrade(); toast(sim?'autoral':'de outros'); }
+
+/* ---------- estado ---------- */
+const E=Object.assign({look:{},extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo',aj:{}},store.get('dr.guarda',{}));
+E.aj=E.aj||{}; if(!Array.isArray(E.lista)){ E.lista=Object.entries(E.look||{}).map(([slot,id])=>({id,slot})); } delete E.look;
+const noCorpo=id=>E.lista.some(x=>x.id===id);
+const salvar=()=>store.set('dr.guarda',E);
+
+/* ---------- recorte: tira fundo liso e corta as sobras ---------- */
 const REC=new Map();
 function carregar(src){ return new Promise((res,rej)=>{ const im=new Image(); if(!src.startsWith('data:')) im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
 async function recorte(p){
   if(REC.has(p.id)) return REC.get(p.id);
   const pr=(async()=>{
-    const im=await carregar(p.src), k=Math.min(1,700/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+    const im=await carregar(p.src), k=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
     c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
     const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0,c.width,c.height);
     const W=c.width,H=c.height,d=g.getImageData(0,0,W,H),px=d.data;
-    const cantos=[0,W-1,(H-1)*W,H*W-1], transp=cantos.every(i=>px[i*4+3]<20);
-    if(!transp){
+    if(![0,W-1,(H-1)*W,H*W-1].every(i=>px[i*4+3]<20)){
       const bord=[]; for(let x=0;x<W;x+=3){ bord.push(x,(H-1)*W+x); } for(let y=0;y<H;y+=3){ bord.push(y*W,y*W+W-1); }
       const med=ch=>{ const v=bord.map(i=>px[i*4+ch]).sort((a,b)=>a-b); return v[v.length>>1]; }, bg=[med(0),med(1),med(2)];
       const dist=i=>Math.hypot(px[i*4]-bg[0],px[i*4+1]-bg[1],px[i*4+2]-bg[2]);
-      const parecidos=bord.filter(i=>dist(i)<40).length/bord.length;
-      if(parecidos>.55){ // fundo liso: apaga a partir das bordas
+      if(bord.filter(i=>dist(i)<40).length/bord.length>.55){
         const tol=40, seen=new Uint8Array(W*H), st=[];
         for(let x=0;x<W;x++){ st.push(x,(H-1)*W+x); } for(let y=0;y<H;y++){ st.push(y*W,y*W+W-1); }
         while(st.length){ const i=st.pop(); if(seen[i]) continue; seen[i]=1; const dd=dist(i); if(dd>tol) continue;
           px[i*4+3]=dd<tol*.6?0:Math.round(255*(dd-tol*.6)/(tol*.4)); const x=i%W, y=(i/W)|0;
           if(x>0) st.push(i-1); if(x<W-1) st.push(i+1); if(y>0) st.push(i-W); if(y<H-1) st.push(i+W); }
-        g.putImageData(d,0,0);
+        let vis=0; for(let i=3;i<px.length;i+=16) if(px[i]>24) vis++;
+        if(vis/(px.length/16)>.03) g.putImageData(d,0,0);   // senão, a peça sumiria: mantém o fundo
       }
     }
-    // corta as sobras
     const d2=g.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=0,y1=0;
     for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2){ if(d2[(y*W+x)*4+3]>24){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
     if(x1<=x0||y1<=y0){ x0=0;y0=0;x1=W-1;y1=H-1; }
@@ -195,78 +204,201 @@ async function recorte(p){
 /* ---------- listas ---------- */
 const nomeCat=k=>k==='roupa'?'outras roupas':k==='arte'?'arte / design':k;
 function visiveis(){ return PECAS.filter(p=>E.filtro==='tudo'||(E.filtro==='autoral')===autoral(p)); }
+let arrastando=null;
+function alvoSoltar(el,fn){
+  el.addEventListener('dragover',e=>{ if(!arrastando) return; e.preventDefault(); el.classList.add('alvo'); });
+  el.addEventListener('dragleave',()=>el.classList.remove('alvo'));
+  el.addEventListener('drop',e=>{ e.preventDefault(); el.classList.remove('alvo'); const p=arrastando&&porId(arrastando); arrastando=null; if(p) fn(p); });
+}
 function desenharCats(){
   const v=visiveis(), ordem=[...Mo.SUBS.filter(k=>k!=='fit'&&k!=='arte'),'roupa','fit','arte'];
   const L=$('#listaCats'); L.innerHTML='';
-  const bt=(k,n,label)=>{ const b=document.createElement('button'); b.className='cat'+(E.cat===k?' on':''); b.innerHTML=`<span>${esc(label)}</span><small>${n}</small>`; b.onclick=()=>{ E.cat=k; salvar(); desenharCats(); desenharGrade(); }; L.appendChild(b); };
-  bt(null,v.length,'tudo');
-  ordem.forEach(k=>{ const n=v.filter(p=>p.cat===k).length; if(!n) return; if(k==='fit') L.appendChild(Object.assign(document.createElement('div'),{className:'gap'})); bt(k,n,nomeCat(k)); });
+  const bt=(k,n)=>{ const b=document.createElement('button'); b.className='cat'+(E.cat===k?' on':''); b.innerHTML=`<span>${esc(k?nomeCat(k):'tudo')}</span><small>${n||''}</small>`;
+    b.title=k?'Arraste uma peça aqui para mudar a categoria dela':''; b.onclick=()=>{ E.cat=k; salvar(); desenharCats(); desenharGrade(); }; if(k) alvoSoltar(b,p=>marcarCat(p,k)); L.appendChild(b); };
+  bt(null,v.length);
+  // mostra as categorias com peças; durante um arraste, todas (para poder corrigir)
+  ordem.forEach(k=>{ const n=v.filter(p=>p.cat===k).length; if(!n&&!document.body.classList.contains('arrastando')) return; if(k==='fit') L.appendChild(Object.assign(document.createElement('div'),{className:'gap'})); bt(k,n); });
 }
-function vestido(p){ return Object.values(E.look).includes(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
+function vestido(p){ return noCorpo(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
 function desenharGrade(){
   const G=$('#grade'); G.innerHTML='';
   const lista=visiveis().filter(p=>!E.cat||p.cat===E.cat);
   $('#vazio').classList.toggle('hide',lista.length>0);
   const frag=document.createDocumentFragment();
   lista.forEach(p=>{
-    const d=document.createElement('button'); d.className='pc'+(vestido(p)?' on':''); d.title=p.titulo+' · '+nomeCat(p.cat);
-    d.innerHTML=`<img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.titulo)}"><span class="au${autoral(p)?' sim':''}" title="${autoral(p)?'autoral — clique p/ marcar como de outros':'de outros — clique p/ marcar como autoral'}"></span>`;
-    d.onclick=e=>{ if(e.target.classList.contains('au')){ AU[p.id]=!autoral(p); store.set('dr.autoral',AU); e.target.classList.toggle('sim',autoral(p)); toast(autoral(p)?'autoral':'de outros'); if(E.filtro!=='tudo'){ desenharCats(); desenharGrade(); } return; } escolher(p); };
+    const d=document.createElement('button'); d.className='pc'+(vestido(p)?' on':''); d.title=p.titulo+' · '+nomeCat(p.cat); d.draggable=true;
+    d.innerHTML=`<img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.titulo)}"><span class="au${autoral(p)?' sim':''}" title="${autoral(p)?'autoral (clique: de outros)':'de outros (clique: autoral)'}"></span>`;
+    d.onclick=e=>{ if(e.target.classList.contains('au')){ marcarAutoral(p,!autoral(p)); return; } escolher(p); };
+    d.addEventListener('dragstart',e=>{ arrastando=p.id; e.dataTransfer.setData('text/plain',p.id); e.dataTransfer.effectAllowed='move'; document.body.classList.add('arrastando'); desenharCats(); });
+    d.addEventListener('dragend',()=>{ arrastando=null; document.body.classList.remove('arrastando'); setTimeout(desenharCats,0); });
     frag.appendChild(d);
   });
   G.appendChild(frag);
 }
+alvoSoltar($('#filtro [data-f=autoral]'),p=>marcarAutoral(p,true));
+alvoSoltar($('#filtro [data-f=outros]'),p=>marcarAutoral(p,false));
 
 /* ---------- vestir ---------- */
 function escolher(p){
   if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
   else if(p.cat==='fit'||!SLOT[p.cat]){ E.extras=E.extras.includes(p.id)?E.extras.filter(x=>x!==p.id):[...E.extras,p.id]; }
-  else { const s=SLOT[p.cat];
-    if(E.look[s]===p.id) delete E.look[s]; else { E.look[s]=p.id; if(s==='vestido'){ delete E.look.tronco; delete E.look.pernas; } if(s==='tronco'||s==='pernas') delete E.look.vestido; } }
+  else if(noCorpo(p.id)){ E.lista=E.lista.filter(x=>x.id!==p.id); if(E.sel===p.id) E.sel=null; }
+  else { E.lista.push({id:p.id,slot:SLOT[p.cat]}); E.sel=p.id; }
   salvar(); desenharGrade(); render();
 }
+function vestirEm(p,pt){ // solta a peça num ponto do personagem
+  if(!noCorpo(p.id)) E.lista.push({id:p.id,slot:SLOT[p.cat]||'livre'}); else E.lista.push(...E.lista.splice(E.lista.findIndex(x=>x.id===p.id),1));
+  E.sel=p.id; E.extras=E.extras.filter(x=>x!==p.id); E.solto={id:p.id,x:pt.x,y:pt.y}; salvar(); desenharGrade(); render();
+}
+
+/* ---------- cena: personagem + cavalete com quadro ---------- */
+const FIG_H=970, FH=Math.round(FIG_H*.75);    // quadro com 3/4 da altura do personagem
+let geo={tot:1000,fx:450,fy:60,fw:580,fh:FH};
+function geometria(r){ r=Math.max(.6,Math.min(1.3,r||.8)); const fw=Math.round(FH*r), fx=450; geo={tot:fx+fw+60,fx,fy:52,fw,fh:FH}; return geo; }
+function cavalete(){
+  const {fx,fy,fw,fh}=geo, cx=fx+fw/2, base=996, apice=fy-34, ledge=fy+fh+4;
+  const madeira='#b0794a', escura='#6e4726';
+  return `<g class="cavalete" stroke="${escura}" stroke-width="2" stroke-linejoin="round">
+    <path d="M${cx-6},${apice} L${cx+6},${apice} L${cx+14},${base-40} L${cx+2},${base-40} Z" fill="#9a6a40" opacity=".75"/>
+    <path d="M${cx-8},${apice} L${cx+4},${apice} L${fx+10},${base} L${fx-6},${base} Z" fill="${madeira}"/>
+    <path d="M${cx-4},${apice} L${cx+8},${apice} L${fx+fw+6},${base} L${fx+fw-10},${base} Z" fill="${madeira}"/>
+    <rect x="${fx-22}" y="${ledge}" width="${fw+44}" height="16" rx="2" fill="${madeira}"/>
+    <rect x="${fx-14}" y="${ledge+16}" width="${fw+28}" height="8" fill="${escura}" opacity=".5" stroke="none"/>
+    <path d="M${fx+26},${base-110} L${fx+fw-26},${base-110}" stroke-width="7" stroke="${madeira}"/>
+    <rect x="${cx-16}" y="${fy-14}" width="32" height="18" rx="2" fill="${madeira}"/>
+    <ellipse cx="${cx}" cy="${base+2}" rx="${fw*.62}" ry="5" fill="#000" opacity=".06" stroke="none"/>
+  </g>`;
+}
+function posPeca(s,r,p){
+  const [x,y,w,h,al,modo]=CAIXA[s]; let k=Math.min(w/r.w,h/r.h);
+  if(modo==='alto'){ k=h/r.h; if(r.w*k>w*1.6) k=w*1.6/r.w; }
+  const a=E.aj[p.id]||{dx:0,dy:0,s:1}; let iw=r.w*k, ih=r.h*k;
+  let ix=x+(w-iw)/2, iy=al==='top'?y:al==='bottom'?y+h-ih:y+(h-ih)/2;
+  const cx=ix+iw/2+a.dx, cy=iy+ih/2+a.dy; iw*=a.s; ih*=a.s;
+  return {x:cx-iw/2,y:cy-ih/2,w:iw,h:ih};
+}
 async function render(){
-  const m=E.moldura; $('#quadro').style.setProperty('--m',`url('../img/molduras/${m}.webp')`); $('#quadro').style.setProperty('--t',TM[m]+'px');
+  const m=E.moldura, q=$('#quadro'); q.style.setProperty('--m',`url('../img/molduras/${m}.webp')`); q.style.setProperty('--t',TM[m]+'px');
   $('#moldura').style.backgroundImage=`url('../img/molduras/${m}.webp')`;
-  const art=E.arte&&porId(E.arte), ai=$('#arte'); if(art){ ai.src=art.src; ai.classList.remove('hide'); } else ai.classList.add('hide');
   $$('#rodape .vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===E.vista));
-  $('#boneco').classList.toggle('hide',E.vista!=='boneco'); $('#card').classList.toggle('hide',E.vista!=='card');
+  $('#cenaBox').classList.toggle('hide',E.vista!=='boneco'); $('#cardBox').classList.toggle('hide',E.vista!=='card');
   const meu=++render.n;
-  // personagem
+  // quadro: proporção da arte escolhida
+  const art=E.arte&&porId(E.arte); let ratio=.8;
+  if(art){ try{ const im=await carregar(art.src); ratio=im.naturalWidth/im.naturalHeight; }catch(e){} }
+  if(meu!==render.n) return;
+  geometria(ratio);
+  const ai=$('#arte'); if(art){ ai.src=art.src; ai.classList.remove('hide'); } else { ai.removeAttribute('src'); ai.classList.add('hide'); }
+  $('#cenaBox').style.setProperty('--ar',(geo.tot/1000).toFixed(4));
+  Object.assign(q.style,{left:(geo.fx/geo.tot*100)+'%',top:(geo.fy/10)+'%',width:(geo.fw/geo.tot*100)+'%',height:(geo.fh/10)+'%'});
+  // peças
   const partes=[];
-  for(const s of ORDEM){ const id=E.look[s], p=id&&porId(id); if(!p) continue;
-    try{ const r=await recorte(p); if(meu!==render.n) return; const [x,y,w,h,al]=CAIXA[s];
-      let k=Math.min(w/r.w,h/r.h); if(s==='pernas'||s==='vestido'){ k=h/r.h; if(r.w*k>w*1.5) k=w*1.5/r.w; } const iw=r.w*k, ih=r.h*k;
-      const ix=x+(w-iw)/2, iy=al==='top'?y:al==='bottom'?y+h-ih:y+(h-ih)/2;
-      partes.push(`<image href="${r.url}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"/>`);
+  const lista=E.lista.map((x,i)=>({...x,i})).sort((a,b)=>(ORDEM.indexOf(a.slot)-ORDEM.indexOf(b.slot))||(a.i-b.i));
+  for(const x of lista){ const s=CAIXA[x.slot]?x.slot:'livre', p=porId(x.id); if(!p) continue;
+    try{ const r=await recorte(p); if(meu!==render.n) return;
+      if(E.solto&&E.solto.id===p.id){ const b0=posPeca(s,r,p), a=E.aj[p.id]=E.aj[p.id]||{dx:0,dy:0,s:1}; a.dx+=E.solto.x-(b0.x+b0.w/2); a.dy+=E.solto.y-(b0.y+b0.h/2); E.solto=null; salvar(); }
+      let b=posPeca(s,r,p);
+      const grupo=lista.filter(y=>(CAIXA[y.slot]?y.slot:'livre')===s&&!E.aj[y.id]);
+      if(!E.aj[p.id]&&grupo.length>1){ const n=grupo.length, i=grupo.findIndex(y=>y.id===p.id), k=Math.max(.5,1.15/n), w=b.w*k, h=b.h*k, cx=b.x+b.w/2, cy=b.y+(s==='pes'?b.h-h/2:h/2);
+        const passo=Math.min(w*.95,330/n); b={x:cx+(i-(n-1)/2)*passo-w/2,y:cy-h/2,w,h}; }
+      partes.push(`<image class="peca" data-id="${esc(p.id)}" data-slot="${s}" href="${r.url}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none"/>`);
     }catch(e){} }
   if(meu!==render.n) return;
-  $('#cena').innerHTML=(art?'':'<rect width="400" height="1000" fill="#fff"/>')+`<g transform="translate(0 6)">${CORPO}${partes.join('')}</g>`;
+  const sv=$('#cena'); sv.setAttribute('viewBox',`0 0 ${geo.tot} 1000`);
+  sv.innerHTML=`<ellipse cx="200" cy="992" rx="120" ry="6" fill="#000" opacity=".07"/>${cavalete()}<g id="fig" transform="translate(0 4)">${CORPO}<g id="roupas">${partes.join('')}</g><g id="selecao"></g></g>`;
+  marcarSel();
   if(E.vista==='card') desenharCard();
 }
 render.n=0;
 
+/* ---------- arrastar e aumentar as peças no personagem ---------- */
+async function fixarAtual(el){ // guarda a posição/tamanho em que a peça está agora (quando estava lado a lado)
+  const id=el.dataset.id, it=E.lista.find(x=>x.id===id), p=porId(id); if(!it||!p) return; const r=await recorte(p), s=CAIXA[it.slot]?it.slot:'livre';
+  const saved=E.aj[id]; E.aj[id]={dx:0,dy:0,s:1}; const b=posPeca(s,r,p); E.aj[id]=saved;
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
+  if(!gesto||gesto.el!==el) return; const k=w/b.w; Object.assign(E.aj[id],{dx:gesto.a0.dx+(x+w/2)-(b.x+b.w/2),dy:gesto.a0.dy+(y+h/2)-(b.y+b.h/2),s:k}); gesto.a0={...E.aj[id]};
+}
+function ptSvg(e){ const sv=$('#cena'), pt=sv.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform($('#fig').getScreenCTM().inverse()); }
+function marcarSel(){
+  const g=$('#selecao'); if(!g) return; g.innerHTML='';
+  const el=E.sel&&[...$$('#roupas .peca')].find(i=>i.dataset.id===E.sel); if(!el) return;
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
+  g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" pointer-events="none"/><circle class="alca" cx="${x+w}" cy="${y+h}" r="9" fill="#fff" stroke="#111" stroke-width="1.6"/>`;
+}
+let gesto=null;
+$('#cena').addEventListener('pointerdown',e=>{
+  const alca=e.target.closest('.alca'), peca=e.target.closest('.peca');
+  if(!alca&&!peca){ if(E.sel){ E.sel=null; salvar(); marcarSel(); } return; }
+  e.preventDefault(); const el=peca||[...$$('#roupas .peca')].find(i=>i.dataset.id===E.sel); if(!el) return;
+  E.sel=el.dataset.id; const p0=ptSvg(e);
+  if(!E.aj[E.sel]){ const it=E.lista.find(x=>x.id===E.sel), r=REC.get(E.sel); E.aj[E.sel]={dx:0,dy:0,s:1};
+    if(it&&r){ r.then(rr=>{}); } fixarAtual(el); }
+  const a=E.aj[E.sel];
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
+  gesto={el,tipo:alca?'tam':'mover',p0,a0:{...a},b0:{x,y,w,h},c:{x:x+w/2,y:y+h/2}};
+  $('#cena').setPointerCapture(e.pointerId); el.parentNode.appendChild(el); marcarSel();
+});
+$('#cena').addEventListener('pointermove',e=>{
+  if(!gesto) return; const p=ptSvg(e), a=E.aj[E.sel], g=gesto;
+  if(g.tipo==='mover'){ a.dx=g.a0.dx+(p.x-g.p0.x); a.dy=g.a0.dy+(p.y-g.p0.y); g.el.setAttribute('x',g.b0.x+(p.x-g.p0.x)); g.el.setAttribute('y',g.b0.y+(p.y-g.p0.y)); }
+  else { const d0=Math.hypot(g.p0.x-g.c.x,g.p0.y-g.c.y)||1, d=Math.hypot(p.x-g.c.x,p.y-g.c.y), f=Math.max(.15,Math.min(6,d/d0));
+    a.s=Math.max(.1,Math.min(8,g.a0.s*f)); const w=g.b0.w*f, h=g.b0.h*f; g.el.setAttribute('x',g.c.x-w/2); g.el.setAttribute('y',g.c.y-h/2); g.el.setAttribute('width',w); g.el.setAttribute('height',h); }
+  marcarSel();
+});
+const fimGesto=()=>{ if(gesto){ gesto=null; salvar(); } };
+$('#cena').addEventListener('pointerup',fimGesto); $('#cena').addEventListener('pointercancel',fimGesto);
+$('#cena').addEventListener('wheel',e=>{ const el=e.target.closest('.peca'); if(!el) return; e.preventDefault(); E.sel=el.dataset.id;
+  const a=E.aj[E.sel]=E.aj[E.sel]||{dx:0,dy:0,s:1}, f=Math.exp(-e.deltaY*.0015); a.s=Math.max(.1,Math.min(8,a.s*f));
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height'), nw=w*f, nh=h*f;
+  el.setAttribute('x',x+w/2-nw/2); el.setAttribute('y',y+h/2-nh/2); el.setAttribute('width',nw); el.setAttribute('height',nh); marcarSel(); clearTimeout(salvar._t); salvar._t=setTimeout(salvar,300); },{passive:false});
+$('#cena').addEventListener('dblclick',e=>{ const el=e.target.closest('.peca'); if(!el) return; delete E.aj[el.dataset.id]; salvar(); render(); });
+
 /* ---------- card de look ---------- */
-function itensDoCard(){ return [...ORDEM.map(s=>E.look[s]).filter(Boolean),...E.extras].map(porId).filter(Boolean); }
+function itensDoCard(){ return [...new Set([...E.lista.map(x=>x.id),...E.extras])].map(porId).filter(Boolean); }
+async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height}; }
 async function desenharCard(cv){
   cv=cv||$('#cardCv'); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
-  const its=itensDoCard(); if(!its.length){ g.fillStyle='#bbb'; g.font='28px Helvetica, Arial'; g.textAlign='center'; g.fillText('escolha peças à esquerda',W/2,H/2); return; }
-  const rs=[]; for(const p of its){ try{ rs.push(p.foto&&p.cat==='fit'?await fotoInteira(p):await recorte(p)); }catch(e){} }
+  const its=itensDoCard(); if(!its.length){ g.fillStyle='#bbb'; g.font='32px Helvetica, Arial'; g.textAlign='center'; g.fillText('escolha peças à esquerda',W/2,H/2); return; }
+  const rs=[]; for(const p of its){ try{ rs.push(p.cat==='fit'?await fotoInteira(p):await recorte(p)); }catch(e){} }
   const n=rs.length, pad=W*.07; let best=null;
   for(let cols=1;cols<=n;cols++){ const rows=Math.ceil(n/cols), cw=(W-pad*2)/cols, ch=(H-pad*2)/rows; let a=0; rs.forEach(r=>{ const q=Math.min(cw*.86/r.w,ch*.86/r.h); a+=r.w*r.h*q*q; }); if(!best||a>best.a*1.001) best={cols,cw,ch,a}; }
   const {cols,cw,ch}=best; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
   rs.forEach((r,i)=>{ const row=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,n-row*cols), off=(cols-inRow)*cw/2, q=Math.min(cw*.86/r.w,ch*.86/r.h), w=r.w*q, h=r.h*q;
     g.drawImage(r.canvas,pad+off+c*cw+(cw-w)/2,pad+row*ch+(ch-h)/2,w,h); });
 }
-async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height}; }
 
 /* ---------- controles ---------- */
 $$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });
 $$('#rodape .vista button').forEach(b=>b.onclick=()=>{ E.vista=b.dataset.v; salvar(); render(); });
 $('#bMoldura').onclick=()=>{ E.moldura=MOLDURAS[(MOLDURAS.indexOf(E.moldura)+1)%MOLDURAS.length]; salvar(); render(); };
-$('#bLimpar').onclick=()=>{ E.look={}; E.extras=[]; salvar(); desenharGrade(); render(); };
+$('#bLimpar').onclick=()=>{ E.lista=[]; E.extras=[]; E.sel=null; salvar(); desenharGrade(); render(); };
 $('#bBaixar').onclick=async()=>{ const c=document.createElement('canvas'); c.width=1600; c.height=2000; await desenharCard(c);
   try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); } };
+window.addEventListener('keydown',e=>{ if((e.key==='Delete'||e.key==='Backspace')&&E.sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ E.lista=E.lista.filter(x=>x.id!==E.sel); E.sel=null; salvar(); desenharGrade(); render(); } });
+
+/* ---------- soltar peças e imagens no palco e no card ---------- */
+function lerArquivo(f){ return new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,1200/Math.max(im.width,im.height)), c=document.createElement('canvas');
+  c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res({src:c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.88),w:c.width,h:c.height}); }; im.onerror=()=>res(null); im.src=fr.result; }; fr.readAsDataURL(f); }); }
+async function guardarNoBoard(files){ // imagens novas ficam num board "guarda-roupa" para aparecerem em todo lugar
+  const meta=store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); let bd=meta.list.find(b=>b.name==='guarda-roupa');
+  if(!bd){ bd={id:'b'+Date.now(),name:'guarda-roupa'}; meta.list.push(bd); store.set('dr.boards',meta); }
+  const B=Mo.imgs.hidratar(store.get('dr.board.'+bd.id,{items:[],view:{x:80,y:80,z:.6},seq:1})); const novos=[];
+  for(const f of files){ const r=await lerArquivo(f); if(!r) continue; const w=Math.min(520,r.w), id='i'+(B.seq++);
+    B.items.push({type:'img',src:r.src,w,h:w*r.h/r.w,x:(B.items.length%6)*560,y:Math.floor(B.items.length/6)*560,rot:0,z:B.items.length+1,id,cat:'roupa',titulo:f.name.replace(/\.[^.]+$/,'')}); novos.push('b:'+bd.id+':'+id); }
+  if(!store.set('dr.board.'+bd.id,Mo.imgs.desidratar(B))) toast('o navegador ficou sem espaço para essa imagem');
+  montarPecas(); desenharCats(); return novos.map(porId).filter(Boolean);
+}
+function zonaSoltar(el,fn){
+  el.addEventListener('dragover',e=>{ e.preventDefault(); e.dataTransfer.dropEffect='copy'; });
+  el.addEventListener('drop',async e=>{ e.preventDefault(); e.stopPropagation(); const id=arrastando||e.dataTransfer.getData('text/plain'); arrastando=null; document.body.classList.remove('arrastando');
+    let ps=id&&porId(id)?[porId(id)]:[]; const fs=[...(e.dataTransfer.files||[])].filter(f=>f.type.startsWith('image/'));
+    if(!ps.length&&fs.length){ toast('guardando imagem…'); ps=await guardarNoBoard(fs); }
+    ps.forEach((p,i)=>fn(p,e,i)); });
+}
+zonaSoltar($('#cenaBox'),(p,e,i)=>{ const q=$('#quadro').getBoundingClientRect();
+  if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){ E.arte=p.id; salvar(); desenharGrade(); render(); return; }
+  const pt=ptSvg(e); vestirEm(p,{x:pt.x+i*30,y:pt.y+i*30}); });
+zonaSoltar($('#cardBox'),p=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E.extras.push(p.id); salvar(); desenharGrade(); render(); });
 
 /* ---------- começar ---------- */
 $('#app').classList.remove('hide');
