@@ -213,7 +213,7 @@ async function portao(abrir, o){
   const r = await ligar();
   if (!r.ok){
     resolverPronto(false);
-    if (form){ form.querySelector('button').hidden = false; msg(''); }
+    if (form){ form.querySelector('button').hidden = false; msg(/error_description=/.test(location.search + location.hash) ? 'esta conta do Google não tem acesso.' : ''); }
     if (r.motivo === 'nao-dono'){ msg('esta conta do Google não tem acesso.');
       if (form){ const b=document.createElement('button'); b.type='button'; b.className='botao'; b.textContent='usar outra conta'; b.onclick=sair; form.appendChild(b); } }
     if (r.motivo === 'rede'){
