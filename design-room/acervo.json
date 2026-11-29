@@ -18,7 +18,8 @@
 "tile": "acervo/chat-01-losango-rosa-vermelho/padrao.png",
 "tw": 348,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-02-xadrez-grafite",
@@ -40,7 +41,8 @@
 "tile": "acervo/chat-02-xadrez-grafite/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-03-losango-cinza-amarelo",
@@ -61,7 +63,8 @@
 "tile": "acervo/chat-03-losango-cinza-amarelo/padrao.png",
 "tw": 348,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-04-xadrez-cinza-branco",
@@ -83,7 +86,8 @@
 "tile": "acervo/chat-04-xadrez-cinza-branco/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-05-losango-menta-lilas",
@@ -104,7 +108,8 @@
 "tile": "acervo/chat-05-losango-menta-lilas/padrao.png",
 "tw": 348,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-06-xadrez-magenta-limao-agua",
@@ -130,7 +135,8 @@
 "tile": "acervo/chat-06-xadrez-magenta-limao-agua/padrao.png",
 "tw": 120,
 "th": 360,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-07-losango-roxo-rosa-verde",
@@ -152,7 +158,8 @@
 "tile": "acervo/chat-07-losango-roxo-rosa-verde/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-08-losango-verde-vermelho-amarelo",
@@ -174,7 +181,8 @@
 "tile": "acervo/chat-08-losango-verde-vermelho-amarelo/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-09-xadrez-verde-vermelho-amarelo",
@@ -196,7 +204,8 @@
 "tile": "acervo/chat-09-xadrez-verde-vermelho-amarelo/padrao.png",
 "tw": 120,
 "th": 120,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-10-losango-turquesa-oliva-laranja",
@@ -218,7 +227,8 @@
 "tile": "acervo/chat-10-losango-turquesa-oliva-laranja/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-11-xadrez-turquesa-oliva-laranja",
@@ -240,7 +250,8 @@
 "tile": "acervo/chat-11-xadrez-turquesa-oliva-laranja/padrao.png",
 "tw": 120,
 "th": 120,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-01-polka-rosa-vermelho",
@@ -262,7 +273,8 @@
 "tile": "acervo/chat-01-polka-rosa-vermelho/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-02-polka-grafite",
@@ -284,7 +296,8 @@
 "tile": "acervo/chat-02-polka-grafite/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-03-polka-cinza-amarelo",
@@ -306,7 +319,8 @@
 "tile": "acervo/chat-03-polka-cinza-amarelo/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-04-polka-cinza-branco",
@@ -328,7 +342,8 @@
 "tile": "acervo/chat-04-polka-cinza-branco/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-05-polka-menta-lilas",
@@ -350,7 +365,8 @@
 "tile": "acervo/chat-05-polka-menta-lilas/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-06-polka-paleta4-magenta-limao-agua",
@@ -376,7 +392,8 @@
 "tile": "acervo/chat-06-polka-paleta4-magenta-limao-agua/padrao.png",
 "tw": 171,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-07-polka-roxo-rosa-verde",
@@ -400,7 +417,8 @@
 "tile": "acervo/chat-07-polka-roxo-rosa-verde/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-08-polka-verde-vermelho-amarelo",
@@ -424,7 +442,8 @@
 "tile": "acervo/chat-08-polka-verde-vermelho-amarelo/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "chat-09-polka-turquesa-oliva-laranja",
@@ -448,7 +467,8 @@
 "tile": "acervo/chat-09-polka-turquesa-oliva-laranja/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-01-xadrez-wada001",
@@ -469,7 +489,8 @@
 "tile": "acervo/wada-parte1-01-xadrez-wada001/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-02-check-wada008",
@@ -490,7 +511,8 @@
 "tile": "acervo/wada-parte1-02-check-wada008/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-03-losango-wada015",
@@ -511,7 +533,8 @@
 "tile": "acervo/wada-parte1-03-losango-wada015/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-04-xadrez-wada022",
@@ -532,7 +555,8 @@
 "tile": "acervo/wada-parte1-04-xadrez-wada022/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-05-check-wada029",
@@ -553,7 +577,8 @@
 "tile": "acervo/wada-parte1-05-check-wada029/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-06-losango-wada036",
@@ -574,7 +599,8 @@
 "tile": "acervo/wada-parte1-06-losango-wada036/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-07-xadrez-wada043",
@@ -595,7 +621,8 @@
 "tile": "acervo/wada-parte1-07-xadrez-wada043/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-08-check-wada050",
@@ -616,7 +643,8 @@
 "tile": "acervo/wada-parte1-08-check-wada050/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-09-losango-wada057",
@@ -637,7 +665,8 @@
 "tile": "acervo/wada-parte1-09-losango-wada057/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-10-xadrez-wada064",
@@ -658,7 +687,8 @@
 "tile": "acervo/wada-parte1-10-xadrez-wada064/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-11-check-wada071",
@@ -679,7 +709,8 @@
 "tile": "acervo/wada-parte1-11-check-wada071/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-12-losango-wada078",
@@ -700,7 +731,8 @@
 "tile": "acervo/wada-parte1-12-losango-wada078/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-13-xadrez-wada085",
@@ -721,7 +753,8 @@
 "tile": "acervo/wada-parte1-13-xadrez-wada085/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-14-check-wada092",
@@ -742,7 +775,8 @@
 "tile": "acervo/wada-parte1-14-check-wada092/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-15-losango-wada099",
@@ -763,7 +797,8 @@
 "tile": "acervo/wada-parte1-15-losango-wada099/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-16-xadrez-wada106",
@@ -784,7 +819,8 @@
 "tile": "acervo/wada-parte1-16-xadrez-wada106/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-17-check-wada113",
@@ -805,7 +841,8 @@
 "tile": "acervo/wada-parte1-17-check-wada113/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-18-losango-wada120",
@@ -826,7 +863,8 @@
 "tile": "acervo/wada-parte1-18-losango-wada120/padrao.png",
 "tw": 204,
 "th": 300,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-19-xadrez-wada127",
@@ -848,7 +886,8 @@
 "tile": "acervo/wada-parte1-19-xadrez-wada127/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-20-check-wada134",
@@ -870,7 +909,8 @@
 "tile": "acervo/wada-parte1-20-check-wada134/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-21-losango-wada141",
@@ -892,7 +932,8 @@
 "tile": "acervo/wada-parte1-21-losango-wada141/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-22-xadrez-wada148",
@@ -914,7 +955,8 @@
 "tile": "acervo/wada-parte1-22-xadrez-wada148/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-23-check-wada155",
@@ -936,7 +978,8 @@
 "tile": "acervo/wada-parte1-23-check-wada155/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-24-losango-wada162",
@@ -958,7 +1001,8 @@
 "tile": "acervo/wada-parte1-24-losango-wada162/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-25-xadrez-wada169",
@@ -980,7 +1024,8 @@
 "tile": "acervo/wada-parte1-25-xadrez-wada169/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-26-check-wada176",
@@ -1002,7 +1047,8 @@
 "tile": "acervo/wada-parte1-26-check-wada176/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-27-losango-wada183",
@@ -1024,7 +1070,8 @@
 "tile": "acervo/wada-parte1-27-losango-wada183/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-28-xadrez-wada190",
@@ -1046,7 +1093,8 @@
 "tile": "acervo/wada-parte1-28-xadrez-wada190/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-29-check-wada197",
@@ -1068,7 +1116,8 @@
 "tile": "acervo/wada-parte1-29-check-wada197/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-30-losango-wada204",
@@ -1090,7 +1139,8 @@
 "tile": "acervo/wada-parte1-30-losango-wada204/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-31-xadrez-wada211",
@@ -1112,7 +1162,8 @@
 "tile": "acervo/wada-parte1-31-xadrez-wada211/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-32-check-wada218",
@@ -1134,7 +1185,8 @@
 "tile": "acervo/wada-parte1-32-check-wada218/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-33-losango-wada225",
@@ -1156,7 +1208,8 @@
 "tile": "acervo/wada-parte1-33-losango-wada225/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-34-xadrez-wada232",
@@ -1178,7 +1231,8 @@
 "tile": "acervo/wada-parte1-34-xadrez-wada232/padrao.png",
 "tw": 144,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-35-check-wada239",
@@ -1200,7 +1254,8 @@
 "tile": "acervo/wada-parte1-35-check-wada239/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-36-losango-wada246",
@@ -1223,7 +1278,8 @@
 "tile": "acervo/wada-parte1-36-losango-wada246/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-37-xadrez-wada253",
@@ -1246,7 +1302,8 @@
 "tile": "acervo/wada-parte1-37-xadrez-wada253/padrao.png",
 "tw": 144,
 "th": 432,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-38-check-wada260",
@@ -1269,7 +1326,8 @@
 "tile": "acervo/wada-parte1-38-check-wada260/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-39-losango-wada267",
@@ -1292,7 +1350,8 @@
 "tile": "acervo/wada-parte1-39-losango-wada267/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-40-xadrez-wada274",
@@ -1315,7 +1374,8 @@
 "tile": "acervo/wada-parte1-40-xadrez-wada274/padrao.png",
 "tw": 144,
 "th": 432,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-41-check-wada281",
@@ -1338,7 +1398,8 @@
 "tile": "acervo/wada-parte1-41-check-wada281/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-42-losango-wada288",
@@ -1361,7 +1422,8 @@
 "tile": "acervo/wada-parte1-42-losango-wada288/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-43-xadrez-wada295",
@@ -1384,7 +1446,8 @@
 "tile": "acervo/wada-parte1-43-xadrez-wada295/padrao.png",
 "tw": 144,
 "th": 432,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-44-check-wada302",
@@ -1407,7 +1470,8 @@
 "tile": "acervo/wada-parte1-44-check-wada302/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-45-losango-wada309",
@@ -1430,7 +1494,8 @@
 "tile": "acervo/wada-parte1-45-losango-wada309/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-46-xadrez-wada316",
@@ -1453,7 +1518,8 @@
 "tile": "acervo/wada-parte1-46-xadrez-wada316/padrao.png",
 "tw": 144,
 "th": 432,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-47-check-wada323",
@@ -1476,7 +1542,8 @@
 "tile": "acervo/wada-parte1-47-check-wada323/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-48-losango-wada330",
@@ -1499,7 +1566,8 @@
 "tile": "acervo/wada-parte1-48-losango-wada330/padrao.png",
 "tw": 174,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-49-xadrez-wada337",
@@ -1522,7 +1590,8 @@
 "tile": "acervo/wada-parte1-49-xadrez-wada337/padrao.png",
 "tw": 144,
 "th": 432,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte1-50-check-wada344",
@@ -1545,7 +1614,8 @@
 "tile": "acervo/wada-parte1-50-check-wada344/padrao.png",
 "tw": 288,
 "th": 288,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-01-tartan-wada241",
@@ -1568,7 +1638,8 @@
 "tile": "acervo/wada-parte2-01-tartan-wada241/padrao.png",
 "tw": 442,
 "th": 442,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-02-tartan-wada249",
@@ -1591,7 +1662,8 @@
 "tile": "acervo/wada-parte2-02-tartan-wada249/padrao.png",
 "tw": 442,
 "th": 442,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-03-tartan-wada257",
@@ -1614,7 +1686,8 @@
 "tile": "acervo/wada-parte2-03-tartan-wada257/padrao.png",
 "tw": 442,
 "th": 442,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-04-tartan-wada265",
@@ -1637,7 +1710,8 @@
 "tile": "acervo/wada-parte2-04-tartan-wada265/padrao.png",
 "tw": 442,
 "th": 442,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-05-vichy-wada002",
@@ -1658,7 +1732,8 @@
 "tile": "acervo/wada-parte2-05-vichy-wada002/padrao.png",
 "tw": 84,
 "th": 84,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-06-vichy-wada018",
@@ -1679,7 +1754,8 @@
 "tile": "acervo/wada-parte2-06-vichy-wada018/padrao.png",
 "tw": 84,
 "th": 84,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-07-vichy-wada026",
@@ -1700,7 +1776,8 @@
 "tile": "acervo/wada-parte2-07-vichy-wada026/padrao.png",
 "tw": 84,
 "th": 84,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-08-vichy-wada042",
@@ -1721,7 +1798,8 @@
 "tile": "acervo/wada-parte2-08-vichy-wada042/padrao.png",
 "tw": 84,
 "th": 84,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-09-pied-de-poule-classico",
@@ -1742,7 +1820,8 @@
 "tile": "acervo/wada-parte2-09-pied-de-poule-classico/padrao.png",
 "tw": 96,
 "th": 96,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-10-pied-de-poule-wada067",
@@ -1763,7 +1842,8 @@
 "tile": "acervo/wada-parte2-10-pied-de-poule-wada067/padrao.png",
 "tw": 96,
 "th": 96,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-11-pied-de-poule-wada075",
@@ -1784,7 +1864,8 @@
 "tile": "acervo/wada-parte2-11-pied-de-poule-wada075/padrao.png",
 "tw": 96,
 "th": 96,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-12-principe-de-gales-classico",
@@ -1806,7 +1887,8 @@
 "tile": "acervo/wada-parte2-12-principe-de-gales-classico/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-13-principe-de-gales-wada121",
@@ -1828,7 +1910,8 @@
 "tile": "acervo/wada-parte2-13-principe-de-gales-wada121/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-14-principe-de-gales-wada137",
@@ -1850,7 +1933,8 @@
 "tile": "acervo/wada-parte2-14-principe-de-gales-wada137/padrao.png",
 "tw": 240,
 "th": 240,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-15-marinheiro-classico",
@@ -1871,7 +1955,8 @@
 "tile": "acervo/wada-parte2-15-marinheiro-classico/padrao.png",
 "tw": 60,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-16-marinheiro-wada083",
@@ -1892,7 +1977,8 @@
 "tile": "acervo/wada-parte2-16-marinheiro-wada083/padrao.png",
 "tw": 60,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-17-marinheiro-wada116",
@@ -1913,7 +1999,8 @@
 "tile": "acervo/wada-parte2-17-marinheiro-wada116/padrao.png",
 "tw": 60,
 "th": 144,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-18-poa-wada145",
@@ -1935,7 +2022,8 @@
 "tile": "acervo/wada-parte2-18-poa-wada145/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-19-poa-wada153",
@@ -1957,7 +2045,8 @@
 "tile": "acervo/wada-parte2-19-poa-wada153/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-20-poa-wada161",
@@ -1979,7 +2068,8 @@
 "tile": "acervo/wada-parte2-20-poa-wada161/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-21-poa-wada170",
@@ -2001,7 +2091,8 @@
 "tile": "acervo/wada-parte2-21-poa-wada170/padrao.png",
 "tw": 240,
 "th": 480,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-22-paisley-wada273",
@@ -2024,7 +2115,8 @@
 "tile": "acervo/wada-parte2-22-paisley-wada273/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-23-paisley-wada282",
@@ -2047,7 +2139,8 @@
 "tile": "acervo/wada-parte2-23-paisley-wada282/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-24-paisley-wada290",
@@ -2070,7 +2163,8 @@
 "tile": "acervo/wada-parte2-24-paisley-wada290/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-25-floral-liberty-wada298",
@@ -2093,7 +2187,8 @@
 "tile": "acervo/wada-parte2-25-floral-liberty-wada298/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-26-floral-liberty-wada306",
@@ -2116,7 +2211,8 @@
 "tile": "acervo/wada-parte2-26-floral-liberty-wada306/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-27-floral-liberty-wada314",
@@ -2139,7 +2235,8 @@
 "tile": "acervo/wada-parte2-27-floral-liberty-wada314/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-28-onca-natural",
@@ -2161,7 +2258,8 @@
 "tile": "acervo/wada-parte2-28-onca-natural/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-29-onca-wada178",
@@ -2183,7 +2281,8 @@
 "tile": "acervo/wada-parte2-29-onca-wada178/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-30-onca-wada186",
@@ -2205,7 +2304,8 @@
 "tile": "acervo/wada-parte2-30-onca-wada186/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-31-zebra-classico",
@@ -2226,7 +2326,8 @@
 "tile": "acervo/wada-parte2-31-zebra-classico/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-32-zebra-wada030",
@@ -2247,7 +2348,8 @@
 "tile": "acervo/wada-parte2-32-zebra-wada030/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-33-zebra-wada046",
@@ -2268,7 +2370,8 @@
 "tile": "acervo/wada-parte2-33-zebra-wada046/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-34-camuflado-militar",
@@ -2291,7 +2394,8 @@
 "tile": "acervo/wada-parte2-34-camuflado-militar/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-35-camuflado-wada322",
@@ -2314,7 +2418,8 @@
 "tile": "acervo/wada-parte2-35-camuflado-wada322/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-36-camuflado-wada331",
@@ -2337,7 +2442,8 @@
 "tile": "acervo/wada-parte2-36-camuflado-wada331/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-37-tie-dye-wada339",
@@ -2360,7 +2466,8 @@
 "tile": "acervo/wada-parte2-37-tie-dye-wada339/padrao.png",
 "tw": 512,
 "th": 427,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-38-tie-dye-wada347",
@@ -2383,7 +2490,8 @@
 "tile": "acervo/wada-parte2-38-tie-dye-wada347/padrao.png",
 "tw": 512,
 "th": 427,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-39-tie-dye-wada247",
@@ -2406,7 +2514,8 @@
 "tile": "acervo/wada-parte2-39-tie-dye-wada247/padrao.png",
 "tw": 512,
 "th": 427,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-40-tie-dye-wada255",
@@ -2429,7 +2538,8 @@
 "tile": "acervo/wada-parte2-40-tie-dye-wada255/padrao.png",
 "tw": 512,
 "th": 427,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-41-chevron-wada263",
@@ -2452,7 +2562,8 @@
 "tile": "acervo/wada-parte2-41-chevron-wada263/padrao.png",
 "tw": 240,
 "th": 216,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-42-chevron-wada271",
@@ -2475,7 +2586,8 @@
 "tile": "acervo/wada-parte2-42-chevron-wada271/padrao.png",
 "tw": 240,
 "th": 216,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-43-chevron-wada279",
@@ -2498,7 +2610,8 @@
 "tile": "acervo/wada-parte2-43-chevron-wada279/padrao.png",
 "tw": 240,
 "th": 216,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-44-espinha-de-peixe-wada062",
@@ -2519,7 +2632,8 @@
 "tile": "acervo/wada-parte2-44-espinha-de-peixe-wada062/padrao.png",
 "tw": 164,
 "th": 41,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-45-espinha-de-peixe-wada079",
@@ -2540,7 +2654,8 @@
 "tile": "acervo/wada-parte2-45-espinha-de-peixe-wada079/padrao.png",
 "tw": 164,
 "th": 41,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-46-espinha-de-peixe-wada103",
@@ -2561,7 +2676,8 @@
 "tile": "acervo/wada-parte2-46-espinha-de-peixe-wada103/padrao.png",
 "tw": 164,
 "th": 41,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-47-tropical-wada287",
@@ -2584,7 +2700,8 @@
 "tile": "acervo/wada-parte2-47-tropical-wada287/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-48-tropical-wada296",
@@ -2607,7 +2724,8 @@
 "tile": "acervo/wada-parte2-48-tropical-wada296/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-49-tropical-wada304",
@@ -2630,7 +2748,8 @@
 "tile": "acervo/wada-parte2-49-tropical-wada304/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "wada-parte2-50-tropical-wada312",
@@ -2653,7 +2772,8 @@
 "tile": "acervo/wada-parte2-50-tropical-wada312/padrao.png",
 "tw": 512,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-allover",
@@ -2671,7 +2791,8 @@
 "tile": "acervo/fear-allover/padrao.png",
 "tw": 502,
 "th": 512,
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-x",
@@ -2686,7 +2807,8 @@
 "h": 784,
 "thumb": "acervo/fear-x/thumb.webp",
 "back": "acervo/fear-x/costas.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-paralelas",
@@ -2701,7 +2823,8 @@
 "h": 784,
 "thumb": "acervo/fear-paralelas/thumb.webp",
 "back": "acervo/fear-paralelas/costas.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-pb-x",
@@ -2716,7 +2839,8 @@
 "h": 784,
 "thumb": "acervo/fear-pb-x/thumb.webp",
 "back": "acervo/fear-pb-x/costas.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-pb-paralelas",
@@ -2731,7 +2855,8 @@
 "h": 784,
 "thumb": "acervo/fear-pb-paralelas/thumb.webp",
 "back": "acervo/fear-pb-paralelas/costas.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-mockup-x",
@@ -2745,7 +2870,8 @@
 "w": 1000,
 "h": 945,
 "thumb": "acervo/fear-mockup-x/thumb.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-mockup-paralelas",
@@ -2759,7 +2885,8 @@
 "w": 1000,
 "h": 945,
 "thumb": "acervo/fear-mockup-paralelas/thumb.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "fear-oval",
@@ -2773,7 +2900,8 @@
 "w": 400,
 "h": 570,
 "thumb": "acervo/fear-oval/thumb.webp",
-"tipo": "arte"
+"tipo": "arte",
+"sub": "arte"
 },
 {
 "id": "fear-oval-pb",
@@ -2787,7 +2915,8 @@
 "w": 400,
 "h": 570,
 "thumb": "acervo/fear-oval-pb/thumb.webp",
-"tipo": "arte"
+"tipo": "arte",
+"sub": "arte"
 },
 {
 "id": "ela-camiseta",
@@ -2802,7 +2931,8 @@
 "h": 784,
 "thumb": "acervo/ela-camiseta/thumb.webp",
 "back": "acervo/ela-camiseta/costas.webp",
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "ela-recorte",
@@ -2816,7 +2946,8 @@
 "w": 582,
 "h": 914,
 "thumb": "acervo/ela-recorte/thumb.webp",
-"tipo": "arte"
+"tipo": "arte",
+"sub": "arte"
 },
 {
 "id": "chapeu-xadrez",
@@ -2862,7 +2993,8 @@
 "svg": "acervo/chapeu-xadrez/ficha.svg"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "chapéu"
 },
 {
 "id": "tt-01",
@@ -2899,7 +3031,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-02",
@@ -2937,7 +3070,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-03",
@@ -2974,7 +3108,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-04",
@@ -3012,7 +3147,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-05",
@@ -3050,7 +3186,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-06",
@@ -3088,7 +3225,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-07",
@@ -3125,7 +3263,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-08",
@@ -3161,7 +3300,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-09",
@@ -3199,7 +3339,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-10",
@@ -3237,7 +3378,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-11",
@@ -3275,7 +3417,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-12",
@@ -3312,7 +3455,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-13",
@@ -3350,7 +3494,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-14",
@@ -3388,7 +3533,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-15",
@@ -3425,7 +3571,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-16",
@@ -3462,7 +3609,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-17",
@@ -3499,7 +3647,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-18",
@@ -3535,7 +3684,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-19",
@@ -3572,7 +3722,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-20",
@@ -3608,7 +3759,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-21",
@@ -3646,7 +3798,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-22",
@@ -3682,7 +3835,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-23",
@@ -3718,7 +3872,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-24",
@@ -3755,7 +3910,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-25",
@@ -3793,7 +3949,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-26",
@@ -3831,7 +3988,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-27",
@@ -3869,7 +4027,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-28",
@@ -3906,7 +4065,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-29",
@@ -3944,7 +4104,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "tt-30",
@@ -3981,7 +4142,8 @@
 "vista": "tecido"
 }
 },
-"tipo": "roupa"
+"tipo": "roupa",
+"sub": "camiseta"
 },
 {
 "id": "port-arte-01",
@@ -3999,7 +4161,8 @@
 "img": "../img/arte-01.jpg",
 "w": 1050,
 "h": 1400,
-"thumb": "acervo/port-arte-01/thumb.webp"
+"thumb": "acervo/port-arte-01/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-02",
@@ -4017,7 +4180,8 @@
 "img": "../img/arte-02.jpg",
 "w": 1120,
 "h": 1400,
-"thumb": "acervo/port-arte-02/thumb.webp"
+"thumb": "acervo/port-arte-02/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-03",
@@ -4035,7 +4199,8 @@
 "img": "../img/arte-03.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-03/thumb.webp"
+"thumb": "acervo/port-arte-03/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-04",
@@ -4053,7 +4218,8 @@
 "img": "../img/arte-04.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-04/thumb.webp"
+"thumb": "acervo/port-arte-04/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-05",
@@ -4071,7 +4237,8 @@
 "img": "../img/arte-05.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-05/thumb.webp"
+"thumb": "acervo/port-arte-05/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-06",
@@ -4089,7 +4256,8 @@
 "img": "../img/arte-06.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-06/thumb.webp"
+"thumb": "acervo/port-arte-06/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-07",
@@ -4107,7 +4275,8 @@
 "img": "../img/arte-07.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-07/thumb.webp"
+"thumb": "acervo/port-arte-07/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-08",
@@ -4125,7 +4294,8 @@
 "img": "../img/arte-08.jpg",
 "w": 1400,
 "h": 1400,
-"thumb": "acervo/port-arte-08/thumb.webp"
+"thumb": "acervo/port-arte-08/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-09",
@@ -4143,7 +4313,8 @@
 "img": "../img/arte-09.jpg",
 "w": 1400,
 "h": 1400,
-"thumb": "acervo/port-arte-09/thumb.webp"
+"thumb": "acervo/port-arte-09/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-10",
@@ -4161,7 +4332,8 @@
 "img": "../img/arte-10.jpg",
 "w": 476,
 "h": 462,
-"thumb": "acervo/port-arte-10/thumb.webp"
+"thumb": "acervo/port-arte-10/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-11",
@@ -4179,7 +4351,8 @@
 "img": "../img/arte-11.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-11/thumb.webp"
+"thumb": "acervo/port-arte-11/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-12",
@@ -4197,7 +4370,8 @@
 "img": "../img/arte-12.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-12/thumb.webp"
+"thumb": "acervo/port-arte-12/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-13",
@@ -4215,7 +4389,8 @@
 "img": "../img/arte-13.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-13/thumb.webp"
+"thumb": "acervo/port-arte-13/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-14",
@@ -4233,7 +4408,8 @@
 "img": "../img/arte-14.jpg",
 "w": 476,
 "h": 462,
-"thumb": "acervo/port-arte-14/thumb.webp"
+"thumb": "acervo/port-arte-14/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-arte-fear",
@@ -4251,7 +4427,8 @@
 "img": "../img/arte-fear.jpg",
 "w": 1080,
 "h": 1080,
-"thumb": "acervo/port-arte-fear/thumb.webp"
+"thumb": "acervo/port-arte-fear/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-quadro-amarelo",
@@ -4269,7 +4446,8 @@
 "img": "../img/quadro-amarelo.jpg",
 "w": 376,
 "h": 273,
-"thumb": "acervo/port-quadro-amarelo/thumb.webp"
+"thumb": "acervo/port-quadro-amarelo/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-quadro-branco",
@@ -4287,7 +4465,8 @@
 "img": "../img/quadro-branco.jpg",
 "w": 731,
 "h": 812,
-"thumb": "acervo/port-quadro-branco/thumb.webp"
+"thumb": "acervo/port-quadro-branco/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-quadro-ping-mal",
@@ -4305,7 +4484,8 @@
 "img": "../img/quadro-ping-mal.jpg",
 "w": 1280,
 "h": 720,
-"thumb": "acervo/port-quadro-ping-mal/thumb.webp"
+"thumb": "acervo/port-quadro-ping-mal/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-madmag",
@@ -4323,7 +4503,8 @@
 "img": "../img/madmag.jpg",
 "w": 1124,
 "h": 1400,
-"thumb": "acervo/port-madmag/thumb.webp"
+"thumb": "acervo/port-madmag/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-seeker",
@@ -4341,7 +4522,8 @@
 "img": "../img/seeker.jpg",
 "w": 800,
 "h": 451,
-"thumb": "acervo/port-seeker/thumb.webp"
+"thumb": "acervo/port-seeker/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-lovecore",
@@ -4359,7 +4541,8 @@
 "img": "../img/lovecore.jpg",
 "w": 1057,
 "h": 1400,
-"thumb": "acervo/port-lovecore/thumb.webp"
+"thumb": "acervo/port-lovecore/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-lovecore2",
@@ -4377,7 +4560,8 @@
 "img": "../img/lovecore2.jpg",
 "w": 1400,
 "h": 789,
-"thumb": "acervo/port-lovecore2/thumb.webp"
+"thumb": "acervo/port-lovecore2/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-atelie-obra-1",
@@ -4395,7 +4579,8 @@
 "img": "../img/atelie/obra-1.jpg",
 "w": 677,
 "h": 354,
-"thumb": "acervo/port-atelie-obra-1/thumb.webp"
+"thumb": "acervo/port-atelie-obra-1/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-atelie-obra-2",
@@ -4413,7 +4598,8 @@
 "img": "../img/atelie/obra-2.jpg",
 "w": 398,
 "h": 382,
-"thumb": "acervo/port-atelie-obra-2/thumb.webp"
+"thumb": "acervo/port-atelie-obra-2/thumb.webp",
+"sub": "arte"
 },
 {
 "id": "port-bolsa",
@@ -4431,7 +4617,8 @@
 "img": "../img/bolsa.jpg",
 "w": 607,
 "h": 809,
-"thumb": "acervo/port-bolsa/thumb.webp"
+"thumb": "acervo/port-bolsa/thumb.webp",
+"sub": "bolsa"
 },
 {
 "id": "port-calca-tingida",
@@ -4449,7 +4636,8 @@
 "img": "../img/calca-tingida.jpg",
 "w": 607,
 "h": 809,
-"thumb": "acervo/port-calca-tingida/thumb.webp"
+"thumb": "acervo/port-calca-tingida/thumb.webp",
+"sub": "calça"
 },
 {
 "id": "port-camiseta-listrada",
@@ -4467,7 +4655,8 @@
 "img": "../img/camiseta-listrada.jpg",
 "w": 607,
 "h": 809,
-"thumb": "acervo/port-camiseta-listrada/thumb.webp"
+"thumb": "acervo/port-camiseta-listrada/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-mad-branca",
@@ -4485,7 +4674,8 @@
 "img": "../img/camiseta-mad-branca.jpg",
 "w": 628,
 "h": 836,
-"thumb": "acervo/port-camiseta-mad-branca/thumb.webp"
+"thumb": "acervo/port-camiseta-mad-branca/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-mad-laranja",
@@ -4503,7 +4693,8 @@
 "img": "../img/camiseta-mad-laranja.jpg",
 "w": 628,
 "h": 836,
-"thumb": "acervo/port-camiseta-mad-laranja/thumb.webp"
+"thumb": "acervo/port-camiseta-mad-laranja/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-mad-preta",
@@ -4521,7 +4712,8 @@
 "img": "../img/camiseta-mad-preta.jpg",
 "w": 628,
 "h": 836,
-"thumb": "acervo/port-camiseta-mad-preta/thumb.webp"
+"thumb": "acervo/port-camiseta-mad-preta/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-mad-rosto",
@@ -4539,7 +4731,8 @@
 "img": "../img/camiseta-mad-rosto.jpg",
 "w": 628,
 "h": 836,
-"thumb": "acervo/port-camiseta-mad-rosto/thumb.webp"
+"thumb": "acervo/port-camiseta-mad-rosto/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-pb",
@@ -4557,7 +4750,8 @@
 "img": "../img/camiseta-pb.jpg",
 "w": 607,
 "h": 809,
-"thumb": "acervo/port-camiseta-pb/thumb.webp"
+"thumb": "acervo/port-camiseta-pb/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-camiseta-rosto-branca",
@@ -4575,7 +4769,8 @@
 "img": "../img/camiseta-rosto-branca.jpg",
 "w": 607,
 "h": 809,
-"thumb": "acervo/port-camiseta-rosto-branca/thumb.webp"
+"thumb": "acervo/port-camiseta-rosto-branca/thumb.webp",
+"sub": "camiseta"
 },
 {
 "id": "port-gorro",
@@ -4593,7 +4788,8 @@
 "img": "../img/gorro.jpg",
 "w": 452,
 "h": 678,
-"thumb": "acervo/port-gorro/thumb.webp"
+"thumb": "acervo/port-gorro/thumb.webp",
+"sub": "chapéu"
 },
 {
 "id": "port-matue",
@@ -4611,7 +4807,8 @@
 "img": "../img/matue.jpg",
 "w": 1050,
 "h": 1400,
-"thumb": "acervo/port-matue/thumb.webp"
+"thumb": "acervo/port-matue/thumb.webp",
+"sub": "touca"
 },
 {
 "id": "port-autoral",
@@ -4629,7 +4826,8 @@
 "img": "../img/autoral.jpg",
 "w": 1024,
 "h": 683,
-"thumb": "acervo/port-autoral/thumb.webp"
+"thumb": "acervo/port-autoral/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-dudda",
@@ -4647,7 +4845,8 @@
 "img": "../img/dudda.jpg",
 "w": 884,
 "h": 706,
-"thumb": "acervo/port-dudda/thumb.webp"
+"thumb": "acervo/port-dudda/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-mad",
@@ -4665,7 +4864,8 @@
 "img": "../img/mad.jpg",
 "w": 1080,
 "h": 1350,
-"thumb": "acervo/port-mad/thumb.webp"
+"thumb": "acervo/port-mad/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-mochakk",
@@ -4683,7 +4883,8 @@
 "img": "../img/mochakk.jpg",
 "w": 720,
 "h": 960,
-"thumb": "acervo/port-mochakk/thumb.webp"
+"thumb": "acervo/port-mochakk/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-pendr6gon",
@@ -4701,7 +4902,8 @@
 "img": "../img/pendr6gon.jpg",
 "w": 1186,
 "h": 1400,
-"thumb": "acervo/port-pendr6gon/thumb.webp"
+"thumb": "acervo/port-pendr6gon/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-retrato",
@@ -4719,7 +4921,8 @@
 "img": "../img/retrato.jpg",
 "w": 1050,
 "h": 1400,
-"thumb": "acervo/port-retrato/thumb.webp"
+"thumb": "acervo/port-retrato/thumb.webp",
+"sub": "fit"
 },
 {
 "id": "port-rider",
@@ -4737,6 +4940,7 @@
 "img": "../img/rider.jpg",
 "w": 1120,
 "h": 1400,
-"thumb": "acervo/port-rider/thumb.webp"
+"thumb": "acervo/port-rider/thumb.webp",
+"sub": "fit"
 }
 ]

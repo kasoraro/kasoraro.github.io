@@ -682,10 +682,10 @@ $('#impIn').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().the
 
 /* ================= PEÇAS ================= */
 const A=window.ACERVO||[];
-const TIPOS={'roupa':'roupa','fit':'fit','arte / design':'arte'}; const pCats=['todos','★ favoritas',...Object.keys(TIPOS),...new Set(A.map(a=>a.cat))]; let pCat='todos', pQ='';
-function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); const n=k==='todos'?A.length:k==='★ favoritas'?L.favs.filter(id=>A.some(a=>a.id===id)).length:(TIPOS[k]?A.filter(a=>(a.tipo||'roupa')===TIPOS[k]).length:A.filter(a=>a.cat===k).length); b.innerHTML=`${esc(k)} <small>${n}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; c.appendChild(b); });
+const TIPOS={}; Mo.SUBS.filter(k=>A.some(a=>a.sub===k)).forEach(k=>TIPOS[Mo.subNome(k)]=k); const pCats=['todos','★ favoritas',...Object.keys(TIPOS),...new Set(A.map(a=>a.cat))]; let pCat='todos', pQ='';
+function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); const n=k==='todos'?A.length:k==='★ favoritas'?L.favs.filter(id=>A.some(a=>a.id===id)).length:(TIPOS[k]?A.filter(a=>a.sub===TIPOS[k]).length:A.filter(a=>a.cat===k).length); b.innerHTML=`${esc(k)} <small>${n}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; c.appendChild(b); });
   const g=$('#pecGrid'); g.innerHTML=''; const q=pQ.toLowerCase();
-  A.filter(a=>(pCat==='todos'||(pCat==='★ favoritas'?Mo.isFav(a.id):TIPOS[pCat]?(a.tipo||'roupa')===TIPOS[pCat]:a.cat===pCat))&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q))).forEach(a=>{
+  A.filter(a=>(pCat==='todos'||(pCat==='★ favoritas'?Mo.isFav(a.id):TIPOS[pCat]?a.sub===TIPOS[pCat]:a.cat===pCat))&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q))).forEach(a=>{
     const b=document.createElement('button'); b.type='button'; b.className='pk'; b.innerHTML=`<div class="q"><img loading="lazy" src="${a.thumb}" alt=""></div><b>${esc(a.title)}</b><small>${esc(a.cat)} · ${esc(a.group)}</small><span class="estrela${Mo.isFav(a.id)?' on':''}" role="button" tabindex="0" title="Favoritar" aria-label="Favoritar ${esc(a.title)}" aria-pressed="${Mo.isFav(a.id)}">★</span>`;
     const st=b.querySelector('.estrela'); const tg=e=>{ e.stopPropagation(); Mo.fav(a.id); desenharPec(); }; st.onclick=tg; st.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(e); } };
     b.onclick=()=>detalhePec(a); g.appendChild(b); });

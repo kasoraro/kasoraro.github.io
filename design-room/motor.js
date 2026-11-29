@@ -167,6 +167,9 @@ const imgs=(()=>{
   function hidratar(B){ (B.items||[]).forEach(hidratarItem); return B; }
   return {init,desidratar,hidratar,hidratarItem,get ok(){ return !!db; }};
 })();
+/* categorias de peça */
+const SUBS=['camiseta','camisa','regata','moletom','jaqueta','calça','short','saia','vestido','sapato','touca','boné','chapéu','óculos','anel','colar','brinco','bolsa','cinto','acessório','fit','arte'];
+const subNome=k=>k==='arte'?'arte / design':k==='roupa'?'roupa (geral)':k;
 /* favoritas */
 const isFav=id=>L.favs.includes(id);
 function fav(id){ if(isFav(id)) L.favs=L.favs.filter(x=>x!==id); else L.favs.push(id); salvar(); return isFav(id); }
@@ -185,5 +188,5 @@ function divisoria(handle,o){
   handle.addEventListener('dblclick',()=>{ alvo.style.removeProperty(o.var); try{ localStorage.removeItem(k); }catch(e){} o.mudou&&o.mudou(); });
   handle.addEventListener('keydown',e=>{ const s=e.shiftKey?40:12; let d=0; if(e.key==='ArrowLeft'||e.key==='ArrowUp') d=-s; if(e.key==='ArrowRight'||e.key==='ArrowDown') d=s; if(!d) return; e.preventDefault(); const v=aplicar(o.atual()+d*(o.inverso?-1:1)); store.set(k,v); o.mudou&&o.mudou(v); });
 }
-window.Motor={imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+window.Motor={SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();

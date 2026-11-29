@@ -228,6 +228,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 }
 @media (prefers-reduced-motion:reduce){ .item.anim{transition:none} .card .foto img{transition:none} }
 #miroAjuda{position:fixed;inset:0;z-index:81;display:grid;place-items:center;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#miroAjuda.hide{display:none}#miroAjuda .caixa{position:relative;max-width:520px;margin:16px;padding:26px 28px;border-radius:22px;font-size:14px;line-height:1.5}#miroAjuda h3{font-family:"Arial Black","Archivo Black",Arial;font-size:22px;margin:0 0 10px}#miroAjuda ol{padding-left:18px;margin:10px 0}#miroAjuda li{margin:8px 0}#miroAjuda .fechar{position:absolute;top:14px;right:14px}#miroAjuda .nota{color:#777;font-size:13px}#miroAjuda code{background:#f1f1f1;padding:1px 5px;border-radius:5px}
+.pilula.seletor{padding:0 4px}.pilula.seletor select{border:0;background:transparent;font:inherit;color:inherit;padding:6px 6px;cursor:pointer;outline:none}
 </style>
 </head>
 <body>
@@ -280,7 +281,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <button class="pilula" id="bCats" title="Separa tudo em frames: roupa, fit e arte (com seleção, só as selecionadas)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/></svg>separar</button>
       <button class="pilula" id="bLook" title="Montar um card de look com as selecionadas (L)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><rect x="7" y="6" width="4" height="5"/><rect x="13" y="6" width="4" height="5"/><rect x="7" y="13" width="4" height="5"/><rect x="13" y="13" width="4" height="5"/></svg>card</button>
       <button class="pilula" id="bOrg" title="Organizar as selecionadas lado a lado (O)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="7"/><rect x="10" y="4" width="5" height="7"/><rect x="17" y="4" width="4" height="7"/><rect x="3" y="14" width="5" height="7"/><rect x="10" y="14" width="5" height="7"/></svg>organizar</button>
-      <input type="file" id="fileIn" accept="image/*,.zip,.rtb" multiple class="hide">
+      <input type="file" id="fileIn" accept="image/*,.zip,.rtb,.txt" multiple class="hide">
       <button class="pilula preta" id="bMix" title="Misturar padrões numa camiseta"><svg class="i" viewBox="0 0 24 24"><path d="M8 4l-5 4 3 3 2-1v10h8V10l2 1 3-3-5-4c-1 2-2.5 3-4 3S9 6 8 4z"/></svg>mixer</button>
       <span class="sep"></span>
       <button class="pilula ico" id="bPng" title="Exportar PNG" aria-label="Exportar PNG"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button>
@@ -367,7 +368,6 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <dt>Ctrl+G · Ctrl+Shift+G</dt><dd>agrupar · desagrupar</dd>
       <dt>Ctrl+Shift+L</dt><dd>travar / destravar</dd>
       <dt>O</dt><dd>organizar selecionadas lado a lado</dd>
-      <dt>1 · 2 · 3</dt><dd>marcar selecionadas como roupa · fit · arte</dd>
       <dt>L</dt><dd>montar card de look (fundo branco) com as selecionadas</dd>
       <dt>colar / arrastar</dt><dd>imagens do computador ou da internet (arraste a foto de outra aba ou cole o link), várias de uma vez, .zip ou backup do Miro (.rtb) — <a href="#" onclick="document.getElementById('miroAjuda').classList.remove('hide');return false">como trazer do Miro</a></dd>
       <dt>[ ]</dt><dd>mandar para trás / trazer para frente</dd>
@@ -430,7 +430,7 @@ function init(){
   function drawChips(){
     const c=$('#cats'); c.innerHTML='';
     chip(c,'todos',A.length,!fCat&&!fTipo,()=>{fCat=null;fTipo=null;drawChips();drawGrid();});
-    [['roupa','roupa'],['fit','fit'],['arte','arte / design']].forEach(([k,l])=>chip(c,l,A.filter(a=>(a.tipo||'roupa')===k).length,fTipo===k,()=>{fTipo=fTipo===k?null:k;drawChips();drawGrid();}));
+    Mo.SUBS.filter(k=>A.some(a=>a.sub===k)).forEach(k=>chip(c,Mo.subNome(k),A.filter(a=>a.sub===k).length,fTipo===k,()=>{fTipo=fTipo===k?null:k;drawChips();drawGrid();}));
     if(Mo.L.favs.length) chip(c,'★ favoritas',Mo.L.favs.filter(id=>byId[id]).length,fCat==='★',()=>{fCat=fCat==='★'?null:'★';drawChips();drawGrid();});
     cats.forEach(k=>chip(c,k,A.filter(a=>a.cat===k).length,fCat===k,()=>{fCat=fCat===k?null:k;drawChips();drawGrid();}));
     const g=$('#groups'); g.innerHTML='';
@@ -438,7 +438,7 @@ function init(){
   }
   function filtered(){
     const q=fText.toLowerCase();
-    return A.filter(a=>(!fTipo||(a.tipo||'roupa')===fTipo)&&(!fCat||(fCat==='★'?Mo.isFav(a.id):a.cat===fCat))&&(!fGroup||a.group===fGroup)&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q)));
+    return A.filter(a=>(!fTipo||a.sub===fTipo)&&(!fCat||(fCat==='★'?Mo.isFav(a.id):a.cat===fCat))&&(!fGroup||a.group===fGroup)&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q)));
   }
   /* ---- abas do acervo: peças · símbolos · padrões · frases (vêm do arquivo) ---- */
   const Mo=window.Motor; let aba='pecas';
@@ -735,7 +735,6 @@ function init(){
     return '';
   }
   function styleEl(el,it){
-    if(it.type!=='frame') el.dataset.cat=CATS[catDe(it)]||'';
     el.style.width=it.w+'px'; el.style.height=it.h+'px'; el.style.zIndex=it.z;
     el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.rot}deg)`;
     if(it.type==='pattern'){ const p=el.querySelector('.pat'); p.style.backgroundImage=`url("${it.src}")`; p.style.backgroundSize=`${(it.tw||200)*it.ts*.5}px ${(it.th||200)*it.ts*.5}px`; }
@@ -826,13 +825,15 @@ function init(){
     if(it&&it.type==='frame') h+=`<button class="pilula preta" data-k="cardpng" title="Baixa só o que está dentro, em fundo branco">baixar card</button><button class="pilula" data-k="fmt" title="Trocar o formato do card">formato ${it.fmt==null?'livre':FORMATOS[it.fmt].n}</button><button class="pilula" data-k="arrumar" title="Reorganiza as peças dentro do card">arrumar</button><button class="pilula" data-k="ftitle">renomear</button><button class="pilula" data-k="fsel">selecionar conteúdo</button>`;
     if(it&&it.type==='img'&&!it.ref&&!it.mix) h+='<button class="pilula" data-k="semfundo" title="Apaga o fundo liso da foto (bom pra foto de produto)">tirar fundo</button>';
     if(it&&it.type!=='frame') h+='<button class="pilula" data-k="look" title="Começa um card com esta peça (L)">montar card</button>';
-    { const nf=items.filter(i=>i.type!=='frame'); if(nf.length){ h+='<span class="info">·</span>'+Object.keys(CATS).map(k=>`<button class="pilula${nf.every(i=>catDe(i)===k)?' on':''}" data-k="cat:${k}" title="Marcar como ${CATS[k]} (${k==='roupa'?'1':k==='fit'?'2':'3'})">${k}</button>`).join(''); } }
+    { const nf=items.filter(i=>i.type!=='frame'); if(nf.length){ const cs=[...new Set(nf.map(catDe))], atual=cs.length===1?cs[0]:'';
+      h+=`<label class="pilula seletor" title="Categoria da peça"><select data-cat-sel aria-label="Categoria">${atual?'':'<option value="" selected>categoria…</option>'}${[...Mo.SUBS,...(atual&&!Mo.SUBS.includes(atual)?[atual]:[])].map(k=>`<option value="${k}"${k===atual?' selected':''}>${Mo.subNome(k)}</option>`).join('')}</select></label>`; } }
     if(it&&it.type==='img'&&it.ref&&byId[it.ref]&&byId[it.ref].back) h+='<button class="pilula" data-k="flip">frente/costas</button>';
     if(it&&it.ref&&byId[it.ref]&&byId[it.ref].tile) h+='<button class="pilula" data-k="mix">mixer</button>';
     h+=ib(allLocked?'unlock':'lock',allLocked?'Destravar (Ctrl+Shift+L)':'Travar (Ctrl+Shift+L)');
     if(!allLocked) h+=ib('up','Trazer para frente (])')+ib('down','Mandar para trás ([)')+ib('dup','Duplicar (Ctrl+D)')+ib('del','Apagar (Delete)');
     ctxBar.innerHTML=h; ctxBar.classList.remove('hide');
     ctxBar.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>ctxAction(b.dataset.k,b));
+    const cs=ctxBar.querySelector('[data-cat-sel]'); if(cs){ cs.onchange=()=>setCat(selItems().filter(i=>i.type!=='frame'),cs.value); cs.onkeydown=e=>e.stopPropagation(); }
     placeCtx();
   }
   function placeCtx(){
@@ -859,14 +860,14 @@ function init(){
   }
   function frameKids(fr){ return B.items.filter(i=>i!==fr&&i.type!=='frame'&&(()=>{ const q=bounds([i]), cx=(q.x0+q.x1)/2, cy=(q.y0+q.y1)/2; return cx>fr.x&&cx<fr.x+fr.w&&cy>fr.y&&cy<fr.y+fr.h; })()); }
   /* ---------- categorias: roupa · fit · arte ---------- */
-  const CATS={roupa:'roupa',fit:'fit',arte:'arte / design gráfico'};
-  function catDe(it){ if(it.cat) return it.cat; if(it.ref&&byId[it.ref]) return byId[it.ref].tipo||'roupa'; if(it.type==='mix') return 'roupa'; if(['sym','frase','pattern'].includes(it.type)) return 'arte'; return null; }
-  function setCat(items,c){ snap(); const todos=items.every(i=>i.cat===c); items.forEach(i=>{ if(todos) delete i.cat; else i.cat=c; styleEl(els.get(i.id),i); }); drawCtx(); save(); }
+  const CATS=new Proxy({},{get:(o,k)=>Mo.subNome(k)});
+  function catDe(it){ if(it.cat) return it.cat; if(it.ref&&byId[it.ref]) return byId[it.ref].sub||'camiseta'; if(it.type==='mix') return String(it.vista||'').startsWith('chapeu')?'chapéu':'camiseta'; if(['sym','frase','pattern'].includes(it.type)) return 'arte'; return null; }
+  function setCat(items,c){ snap(); items.forEach(i=>{ if(!c) delete i.cat; else i.cat=c; }); drawCtx(); save(); }
   function separarCats(){
     const base=(selItems().length>1?selItems():B.items).filter(i=>i.type!=='frame'&&!i.locked&&catDe(i));
     if(!base.length){ toast('marque as peças como roupa, fit ou arte primeiro'); return; }
     snap(); const b=bounds(B.items.filter(i=>i.type!=='frame')); let x=b.x0, y=b.y1+300;
-    Object.keys(CATS).forEach(k=>{
+    [...Mo.SUBS,...new Set(base.map(catDe).filter(k=>!Mo.SUBS.includes(k)))].forEach(k=>{
       const its=base.filter(i=>catDe(i)===k); if(!its.length) return;
       const cols=Math.ceil(Math.sqrt(its.length*1.4)), rows=Math.ceil(its.length/cols), cel=560, pad=60;
       let fr=B.items.find(i=>i.type==='frame'&&i.catFrame===k);
@@ -913,13 +914,28 @@ function init(){
   function imgParaItem(im,at,png,batch){ const m=1200, k=Math.min(1,m/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height)), c=document.createElement('canvas');
     c.width=Math.round((im.naturalWidth||im.width)*k); c.height=Math.round((im.naturalHeight||im.height)*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     const url=c.toDataURL(png?'image/png':'image/jpeg',.88), w=Math.min(520,c.width); return addItem({type:'img',src:url,w,h:w*c.height/c.width},at,batch?{noSnap:true,batch:true}:{}); }
-  async function addURL(url,at){
-    if(!url) return; toast('trazendo imagem…'); let im=null;
-    try{ im=await carregarCors(url); im.width&&document.createElement('canvas').getContext('2d'); }catch(e){}
-    if(im){ try{ const t=document.createElement('canvas'); t.width=t.height=1; t.getContext('2d').drawImage(im,0,0); t.toDataURL(); }catch(e){ im=null; } }
-    if(!im&&!url.startsWith('data:')){ try{ im=await carregarCors('https://wsrv.nl/?url='+encodeURIComponent(url)); }catch(e){} }
-    if(!im){ toast('não consegui pegar essa imagem — salve no computador e arraste o arquivo'); return; }
-    imgParaItem(im,at,/\.png(\?|$)|image\/png|output=png/i.test(url)||url.includes('wsrv.nl'));
+  const PROXIES=[u=>u, u=>'https://wsrv.nl/?url='+encodeURIComponent(u), u=>'https://images.weserv.nl/?url='+encodeURIComponent(u), u=>'https://corsproxy.io/?url='+encodeURIComponent(u)];
+  async function pegarImagem(url){
+    for(const p of (url.startsWith('data:')?[PROXIES[0]]:PROXIES)){
+      try{ const im=await Promise.race([carregarCors(p(url)),new Promise((_,r)=>setTimeout(()=>r('tempo'),20000))]);
+        const t=document.createElement('canvas'); t.width=t.height=1; t.getContext('2d').drawImage(im,0,0); t.toDataURL(); return im; }catch(e){}
+    } return null;
+  }
+  async function addURL(url,at,o={}){
+    if(!url) return null; if(!o.quieto) toast('trazendo imagem…');
+    const im=await pegarImagem(url);
+    if(!im){ if(!o.quieto) toast('não consegui pegar essa imagem — salve no computador e arraste o arquivo'); return null; }
+    const it=imgParaItem(im,at,true,o.lote); if(o.cat) it.cat=o.cat; if(o.titulo) it.titulo=o.titulo; return it;
+  }
+  /* lista de links (um por linha, opcionalmente "categoria  link") — vinda de colar ou de um .txt */
+  function linhasImport(txt){ return String(txt||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^(.*?)\s*(https?:\/\/\S+|data:image\S+)$/); if(!m) return null; const c=m[1].replace(/[|;,:\-–]+$/,'').trim().toLowerCase(); return {url:m[2],cat:c||null}; }).filter(Boolean).slice(0,80); }
+  async function importarLista(lista,at){
+    if(!lista.length) return; snap(); const ids=[]; let falhas=0;
+    toast('trazendo '+lista.length+' imagens… 0 de '+lista.length);
+    let n=0; const fila=lista.map((o,i)=>async()=>{ const it=await addURL(o.url,lista.length>1?posGrade(lista.length,at,i):at,{quieto:true,lote:true,cat:o.cat}); if(it) ids.push(it.id); else falhas++; n++; toast('trazendo imagens… '+n+' de '+lista.length); });
+    const run=async()=>{ while(fila.length) await fila.shift()(); }; await Promise.all([run(),run(),run(),run()]);
+    renderAll(); setSel(ids); if(ids.length) fit(ids.map(get)); save();
+    toast(ids.length+' imagens no board'+(falhas?' · '+falhas+' não vieram (link vencido ou bloqueado)':''));
   }
   function urlsDe(dt){ const out=[]; const html=dt.getData('text/html');
     if(html){ const d=new DOMParser().parseFromString(html,'text/html'); d.querySelectorAll('img').forEach(i=>{ const u=i.getAttribute('src'); if(u&&/^(https?:|data:image)/.test(u)) out.push(u); }); }
@@ -1164,7 +1180,7 @@ function init(){
     if(files.length){ e.preventDefault(); receberArquivos(files,center()); return; }
     const html=e.clipboardData&&e.clipboardData.getData('text/html')||'';
     if(/miro-data-v1/.test(html)&&!/<img[^>]+src=["']?(https?:|data:image)/i.test(html)){ e.preventDefault(); avisoMiro(); return; }
-    const us=e.clipboardData?urlsDe(e.clipboardData):[]; if(us.length){ e.preventDefault(); const c=center(); us.forEach((u,i)=>addURL(u,us.length>1?posGrade(us.length,c,i):c)); return; }
+    const us=e.clipboardData?urlsDe(e.clipboardData):[]; if(us.length){ e.preventDefault(); const lt=linhasImport(e.clipboardData.getData('text/plain')); importarLista(lt.length>=us.length?lt:us.map(u=>({url:u})),center()); return; }
     if(pasteClip()) e.preventDefault();
   });
 
@@ -1176,7 +1192,7 @@ function init(){
     if(raw){ const ids=JSON.parse(raw); if(ids.length===1) addPiece(byId[ids[0]],'img',p); else addPieces(ids,p); if(ids.length>1){ marked.clear(); drawGrid(); drawLote(); } return; }
     const fs=[...(e.dataTransfer.files||[])];
     if(fs.length){ receberArquivos(fs,p); return; }
-    const us=urlsDe(e.dataTransfer); us.forEach((u,i)=>addURL(u,us.length>1?posGrade(us.length,p,i):p));
+    const us=urlsDe(e.dataTransfer); importarLista(us.map(u=>({url:u})),p);
   });
   $('#bLook').onclick=()=>montarLook();
   $('#bCats').onclick=()=>separarCats();
@@ -1188,9 +1204,10 @@ function init(){
     let blobs=[];
     for(const f of files){
       if(f.type.startsWith('image/')) blobs.push(f);
+      else if(/\.txt$/i.test(f.name)||f.type==='text/plain'){ const lt=linhasImport(await f.text()); if(lt.length){ importarLista(lt,at); } }
       else if(/\.(zip|rtb)$/i.test(f.name)||/zip/.test(f.type)){ toast('abrindo '+f.name+'…'); try{ blobs.push(...await imagensDoZip(f)); }catch(err){ console.warn(err); toast('não consegui abrir '+f.name); } }
     }
-    if(!blobs.length){ toast('nenhuma imagem encontrada'); return; }
+    if(!blobs.length){ if(!files.some(f=>/\.txt$/i.test(f.name)||f.type==='text/plain')) toast('nenhuma imagem encontrada'); return; }
     if(blobs.length>60){ toast(blobs.length+' imagens — trazendo as 60 maiores'); blobs=blobs.sort((a,b)=>b.size-a.size).slice(0,60); }
     snap(); const ids=[];
     for(let i=0;i<blobs.length;i++){ const it=await lerImagem(blobs[i],posGrade(blobs.length,at,i)); if(it) ids.push(it.id); }
@@ -1255,7 +1272,6 @@ function init(){
     else if(e.key==='Escape'){ if(tool!=='sel') setTool('sel'); setSel([]); closeMenu(); }
     else if(k==='o') $('#bOrg').click();
     else if(k==='l') montarLook();
-    else if(['1','2','3'].includes(e.key)&&items.length){ setCat(items.filter(i=>i.type!=='frame'),['roupa','fit','arte'][+e.key-1]); }
     else if(k==='v') setTool('sel');
     else if(k==='s') $('#tMulti').click();
     else if(k==='h') setTool('mao');
