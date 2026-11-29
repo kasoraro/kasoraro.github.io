@@ -187,6 +187,17 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 .pk .estrela,.pk [class*=estrela]{opacity:0;transition:opacity .15s}
 .pk:hover .estrela,.pk:hover [class*=estrela],.pk .estrela.on{opacity:1}
 #topo nav .sep{opacity:.5}
+#lookGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.lk{text-align:left;content-visibility:auto;contain-intrinsic-size:auto 300px}
+.lk .q{aspect-ratio:1;background:#f6f6f6;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.lk img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s}
+.lk:hover img{transform:scale(1.03)}
+.lk b{display:block;font-weight:400;color:#555;font-size:12px;margin-top:6px}
+#lookVer{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:20px}
+.lv-box{display:flex;flex-direction:column;gap:12px;max-width:min(1100px,94vw);max-height:94vh}
+#lvImg{max-width:100%;max-height:calc(94vh - 60px);object-fit:contain;box-shadow:0 0 0 1px #eee}
+.lv-bar{display:flex;gap:6px;align-items:center}.lv-bar .esp{flex:1}
+#lvNome{border:0;border-bottom:1px solid #ddd;font:inherit;font-size:14px;padding:4px 2px;outline:none;min-width:160px}
 </style>
 </head>
 <body>
@@ -213,6 +224,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <button class="pilula" data-v="vPad">padrões</button>
       <button class="pilula" data-v="vFra">frases</button>
       <button class="pilula" data-v="vBrd" title="O que está nos seus boards">do board</button>
+      <button class="pilula" data-v="vLook" title="Looks salvos no guarda-roupa">looks</button>
       <span class="sep"></span>
       <button class="pilula" data-v="vEsc">escrever</button>
       <button class="pilula" data-v="vFun">fundir</button>
@@ -249,6 +261,13 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <div class="linha" style="margin-bottom:16px"><label class="campo" style="flex-direction:row;align-items:center;gap:8px">board <select id="brdSel"></select></label><span id="brdConta" style="font-size:11px;color:#888"></span></div>
       <div id="brdGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 12px"></div>
     </section>
+
+    <section id="vLook" class="vista hide">
+      <div class="cab"><h1>looks</h1></div>
+      <div id="lookGrid"></div>
+      <p id="lookVazio" class="hide" style="color:#888">nenhum look salvo ainda — no guarda-roupa, monte um look e clique no marcador (salvar)</p>
+    </section>
+    <div id="lookVer" class="hide" role="dialog" aria-label="Look"><div class="lv-box"><img id="lvImg" alt=""><div class="lv-bar"><input id="lvNome" aria-label="Nome do look"><span class="esp"></span><button class="pilula" id="lvAbrir">abrir no guarda-roupa</button><button class="pilula" id="lvBaixar">baixar</button><button class="pilula" id="lvApagar">apagar</button><button class="pilula ico" id="lvX" aria-label="Fechar">✕</button></div></div></div>
 
     <!-- SÍMBOLOS -->
     <section id="vSimb" class="vista">
@@ -395,7 +414,7 @@ window.addEventListener('storage',e=>{ if(e.key==='dr.lang'){ Mo.carregar(); tud
 
 /* ================= navegação ================= */
 function ver(v){ if(v==='vPad'){ desenharPadCats(); desenharPadGrid(); } if(v==='vFra') desenharFraGrid(); $$('.vista').forEach(x=>x.classList.toggle('hide',x.id!==v)); $$('#topo [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('#detalhe').classList.add('hide'); if(v==='vEsc') focarPapel(); if(v==='vMix') desenharMixUI(); scrollTo(0,0); Mo.store.set('dr.lang.ver',v); if(v==='vBrd') desenharBrd(); }
+  $('#detalhe').classList.add('hide'); if(v==='vEsc') focarPapel(); if(v==='vMix') desenharMixUI(); scrollTo(0,0); Mo.store.set('dr.lang.ver',v); if(v==='vBrd') desenharBrd(); if(v==='vLook') desenharLooks(); }
 $$('#topo [data-v]').forEach(b=>b.onclick=()=>ver(b.dataset.v));
 
 /* ================= SÍMBOLOS ================= */
@@ -796,7 +815,20 @@ function detalheBrd(it){
   const sf=d.querySelector('[data-a=salvarf]'); if(sf) sf.onclick=()=>{ const n=prompt('nome da frase','frase '+(L.frases.length+1)); if(n==null) return; L.frases.unshift({id:'f'+Date.now(),name:n||'frase',t:JSON.parse(JSON.stringify(it.t))}); salvarL(); toast('salva em frases'); };
   const ef=d.querySelector('[data-a=editf]'); if(ef) ef.onclick=()=>{ T.length=0; it.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; anc=null; salvarTexto(); desenharTexto(); ver('vEsc'); };
 }
-Mo.imgs.init().then(()=>{ if(!$('#vBrd').classList.contains('hide')) desenharBrd(); });
+Mo.imgs.init().then(()=>{ if(!$('#vBrd').classList.contains('hide')) desenharBrd(); if(!$('#vLook').classList.contains('hide')) desenharLooks(); });
+/* ---------- looks salvos no guarda-roupa ---------- */
+let lookAberto=null;
+function desenharLooks(){
+  const L=Mo.looks.listar(), g=$('#lookGrid'); g.innerHTML=''; $('#lookVazio').classList.toggle('hide',L.length>0);
+  L.forEach(l=>{ const s=Mo.looks.src(l); if(String(s).startsWith('idb:')) return; const b=document.createElement('button'); b.type='button'; b.className='lk';
+    b.innerHTML=`<div class="q"><img loading="lazy" decoding="async" src="${s}" alt=""></div><b>${esc(l.nome)}</b>`; b.onclick=()=>abrirLook(l); g.appendChild(b); });
+}
+function abrirLook(l){ lookAberto=l; $('#lvImg').src=Mo.looks.src(l); $('#lvNome').value=l.nome; $('#lookVer').classList.remove('hide'); }
+$('#lvX').onclick=()=>{ $('#lookVer').classList.add('hide'); lookAberto=null; };
+$('#lvNome').onchange=e=>{ if(lookAberto){ Mo.looks.renomear(lookAberto.id,e.target.value.trim()||lookAberto.nome); desenharLooks(); } };
+$('#lvBaixar').onclick=()=>{ const a=document.createElement('a'); a.href=$('#lvImg').src; a.download=(lookAberto&&lookAberto.nome||'look').replace(/[^\w\- ]+/g,'')+(String(a.href).startsWith('data:image/png')?'.png':'.jpg'); a.click(); };
+$('#lvAbrir').onclick=()=>{ if(!lookAberto) return; Mo.store.set('dr.abrirLook',lookAberto.estado); location.href='guarda-roupa.html'; };
+$('#lvApagar').onclick=()=>{ if(!lookAberto) return; Mo.looks.apagar(lookAberto.id); $('#lookVer').classList.add('hide'); lookAberto=null; desenharLooks(); };
 window.addEventListener('storage',e=>{ if(e.key&&e.key.startsWith('dr.board')&&!$('#vBrd').classList.contains('hide')) desenharBrd(); });
 
 /* divisórias arrastáveis */

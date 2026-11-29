@@ -118,6 +118,7 @@ a{color:inherit;text-decoration:none}
       <button class="ico" id="bUnha" title="Cor da unha" aria-label="Cor da unha"><span class="bola" id="unhaBola"></span><input type="color" id="unhaIn" aria-label="Cor da unha"></button>
       <button class="ico" id="bMoldura" title="Trocar moldura (arraste uma arte aqui para o quadro)" aria-label="Trocar moldura"><span class="bola" id="moldura"></span></button>
       <button class="ico" id="bLimpar" title="Tirar tudo" aria-label="Tirar todas as peças"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="ico" id="bSalvar" title="Salvar este look no arquivo de looks" aria-label="Salvar look"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
       <button class="ico" id="bBaixar" title="Baixar (png)" aria-label="Baixar imagem"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button>
     </div>
   </section>
@@ -194,6 +195,7 @@ function marcarCat(p,cat){
 function marcarAutoral(p,sim){ AU[p.id]=sim; store.set('dr.autoral',AU); mudarItemBoard(p,'autoral',sim); desenharCats(); desenharGrade(); toast(sim?'autoral':'de outros'); }
 
 /* ---------- estado ---------- */
+{ const ab=store.get('dr.abrirLook',null); if(ab){ try{ localStorage.removeItem('dr.abrirLook'); }catch(e){} store.set('dr.guarda',ab); } }
 const E=Object.assign({extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo',aj:{},cj:{},card:[],fundo:{cor:'#fbfaf8'},unha:null,cav:{dx:0,s:1}},store.get('dr.guarda',{}));
 if(!Array.isArray(E.lista)) E.lista=Object.entries(E.look||{}).map(([slot,id])=>({id,slot})); delete E.look;
 for(const k in E.aj){ if(!('w' in E.aj[k])) delete E.aj[k]; }   // ajustes antigos viram caixas novas
@@ -505,7 +507,7 @@ zonaSoltar($('#cardBox'),(p,e)=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E
   fonteCard(p).then(r=>{ const k=Math.min(520/r.w,620/r.h), w=r.w*k, h=r.h*k; E.cj[p.id]={x:pt.x-w/2,y:pt.y-h/2,w,h}; idsCard(); E.card=E.card.filter(x=>x!==p.id); E.card.push(p.id); salvar(); desenharGrade(); render(); }); });
 
 /* ---------- baixar ---------- */
-async function baixarPng(){
+async function gerarCanvas(){
   let c;
   if(E.vista==='card'){ const L=await layoutCard(); c=document.createElement('canvas'); c.width=1600; c.height=2000; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,1600,2000);
     L.forEach(o=>g.drawImage(o.r.canvas,o.b.x,o.b.y,o.b.w,o.b.h)); }
@@ -524,9 +526,18 @@ async function baixarPng(){
     }catch(e){}
     const cavA=$('#cavAlvo'); if(cavA) cavA.setAttribute('fill','none');
     await desenharSvg($('#cena')); if(cavA) cavA.setAttribute('fill','transparent'); E.sel=sel; marcarSel(); }
+  return c;
+}
+async function baixarPng(){ const c=await gerarCanvas();
   try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=E.vista==='card'?'look-card.png':'look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); }
 }
 $('#bBaixar').onclick=baixarPng;
+$('#bSalvar').onclick=async()=>{
+  toast('salvando look…'); const c=await gerarCanvas(); let url;
+  try{ const k=Math.min(1,1600/Math.max(c.width,c.height)), o=document.createElement('canvas'); o.width=Math.round(c.width*k); o.height=Math.round(c.height*k); o.getContext('2d').drawImage(c,0,0,o.width,o.height);
+    url=E.vista==='card'?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.9); }catch(e){ toast('uma imagem bloqueou o salvamento'); return; }
+  const estado=JSON.parse(JSON.stringify(E)); delete estado.sel; const l=await Mo.looks.salvar(url,estado,E.vista);
+  toast(l?'salvo em looks — veja no arquivo':'o navegador ficou sem espaço'); };
 
 /* ---------- controles ---------- */
 $$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });

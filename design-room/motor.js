@@ -171,6 +171,16 @@ const imgs=(()=>{
 /* categorias de peça */
 const SUBS=['camiseta','camisa','regata','moletom','jaqueta','calça','short','saia','vestido','sapato','touca','boné','chapéu','óculos','anel','colar','brinco','bolsa','cinto','acessório','fit','arte'];
 const subNome=k=>k==='arte'?'arte / design':k==='roupa'?'roupa (geral)':k;
+/* looks salvos no guarda-roupa (imagem no IndexedDB, resto no localStorage) */
+const looks={
+  listar(){ return store.get('dr.looks',[]); },
+  async salvar(dataURL,estado,vista){ await imgs.init(); const ref=imgs.desidratar({items:[{src:dataURL}]}).items[0].src;
+    const L=looks.listar(), n=L.length+1, l={id:'look'+Date.now(),nome:'look '+n,data:Date.now(),vista,img:ref,estado}; L.unshift(l);
+    return store.set('dr.looks',L)?l:null; },
+  apagar(id){ store.set('dr.looks',looks.listar().filter(l=>l.id!==id)); },
+  renomear(id,nome){ const L=looks.listar(), l=L.find(x=>x.id===id); if(l){ l.nome=nome; store.set('dr.looks',L); } },
+  src(l){ return imgs.hidratarItem({src:l.img}).src; }
+};
 /* favoritas */
 const isFav=id=>L.favs.includes(id);
 function fav(id){ if(isFav(id)) L.favs=L.favs.filter(x=>x!==id); else L.favs.push(id); salvar(); return isFav(id); }
@@ -189,5 +199,5 @@ function divisoria(handle,o){
   handle.addEventListener('dblclick',()=>{ alvo.style.removeProperty(o.var); try{ localStorage.removeItem(k); }catch(e){} o.mudou&&o.mudou(); });
   handle.addEventListener('keydown',e=>{ const s=e.shiftKey?40:12; let d=0; if(e.key==='ArrowLeft'||e.key==='ArrowUp') d=-s; if(e.key==='ArrowRight'||e.key==='ArrowDown') d=s; if(!d) return; e.preventDefault(); const v=aplicar(o.atual()+d*(o.inverso?-1:1)); store.set(k,v); o.mudou&&o.mudou(v); });
 }
-window.Motor={SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+window.Motor={looks,SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();
