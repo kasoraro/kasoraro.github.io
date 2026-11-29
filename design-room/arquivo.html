@@ -366,6 +366,9 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 <div id="escolher" class="hide" role="dialog" aria-modal="true" aria-labelledby="escT"><div class="box"><div class="titulo"><h2 id="escT">escolher</h2><button class="pilula" id="escX">fechar</button></div><div class="chips" id="escTabs" style="margin-bottom:10px"></div><div class="gr" id="escGr"></div></div></div>
 <div id="toast" role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="nuvem-config.js"></script>
+<script src="nuvem.js"></script>
 <script src="acervo.js"></script>
 <script src="linguagem-dados.js"></script>
 <script src="motor.js"></script>
@@ -377,7 +380,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2300)}
 async function sha(s){if(!(window.crypto&&crypto.subtle))return null;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-$('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const h=await sha($('#pw').value.trim());
+$('#gateForm').addEventListener('submit',async e=>{e.preventDefault();if(window.Nuvem&&Nuvem.ativa)return;const h=await sha($('#pw').value.trim());
   if(h===PASS_HASH){try{sessionStorage.setItem('dr.ok','1');localStorage.setItem('dr.ok','1')}catch(e){}abrir()}else{$('#gateErr').textContent=h===null?'abra pelo endereço https do site':'senha errada'}});
 let aberto=false;
 function abrir(){ if(aberto) return; aberto=true; $('#gate').classList.add('hide'); $('#app').classList.remove('hide'); init(); }
@@ -812,7 +815,8 @@ tudo();
 { const ed=Mo.store.get('dr.mix.editar',null); if(ed){ try{ localStorage.removeItem('dr.mix.editar'); }catch(e){} M=ed; $('#mFundo').value=M.fundo||'#ffffff'; mSel=0; } }
 const v0=Mo.store.get('dr.lang.ver','vSimb'); const vh=(location.hash||'').slice(1); if(vh&&document.getElementById(vh)) ver(vh); else if(v0!=='vSimb'&&document.getElementById(v0)) ver(v0);
 }
-try{ if(sessionStorage.getItem('dr.ok')==='1'||localStorage.getItem('dr.ok')==='1') abrir(); }catch(e){}
+if(window.Nuvem&&Nuvem.ativa) Nuvem.portao(abrir);
+else try{ if(sessionStorage.getItem('dr.ok')==='1'||localStorage.getItem('dr.ok')==='1') abrir(); }catch(e){}
 { const b=$('#bMaisA'), p=$('#popA'); b.onclick=e=>{ e.stopPropagation(); const r=b.getBoundingClientRect(); p.style.top=(r.bottom+8)+'px'; p.style.left=Math.max(8,r.right-150)+'px'; p.classList.toggle('hide'); };
   document.addEventListener('pointerdown',e=>{ if(!p.contains(e.target)&&!b.contains(e.target)) p.classList.add('hide'); }); p.addEventListener('click',()=>p.classList.add('hide')); }
 })();

@@ -318,6 +318,10 @@ body.com-mini #mini{display:block}
       <button class="pilula ico" id="bJson" title="Salvar board (.json)" aria-label="Salvar board em arquivo"><svg class="i" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 00-2 2v4l-1 2 1 2v4a2 2 0 002 2h2M16 4h2a2 2 0 012 2v4l1 2-1 2v4a2 2 0 01-2 2h-2"/></svg></button>
       <button class="pilula ico" id="bImp" title="Abrir board (.json)" aria-label="Abrir board de arquivo"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V8M7 13l5-5 5 5M4 4h16"/></svg></button>
       <input type="file" id="jsonIn" accept="application/json,.json" class="hide">
+      <button class="pilula hide" id="nAcervo" title="Copiar o acervo do site para a pasta privada da nuvem (uma vez)">enviar acervo para a nuvem</button>
+      <button class="pilula hide" id="nBackup" title="Baixar tudo (boards, looks, linguagem e imagens) num arquivo">baixar backup</button>
+      <button class="pilula hide" id="nRestaurar" title="Abrir um arquivo de backup">restaurar backup</button>
+      <button class="pilula hide" id="nSair" title="Sair da conta do Google neste aparelho">sair</button>
     </nav>
 
     <nav id="ferramentas" class="vidro" aria-label="Ferramentas">
@@ -410,13 +414,16 @@ body.com-mini #mini{display:block}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="nuvem-config.js"></script>
+<script src="nuvem.js"></script>
 <script src="acervo.js"></script>
 <script src="linguagem-dados.js"></script>
 <script src="motor.js"></script>
 <script>
 (() => {
 'use strict';
-/* Senha: troque PASS_HASH pelo SHA-256 da nova senha (veja LEIA-ME.txt). Senha inicial: kaso */
+/* Senha antiga (só vale enquanto a nuvem não está configurada em nuvem-config.js): SHA-256 em PASS_HASH. */
 const PASS_HASH = '3b4b29f75808dd663dd0dc2597ca492613d16df33171e39cab97842dd970376c';
 
 const $ = s => document.querySelector(s); const $$ = s => [...document.querySelectorAll(s)];
@@ -434,6 +441,7 @@ async function sha(s){
 function openApp(){ $('#gate').classList.add('hide'); $('#app').classList.remove('hide'); init(); }
 $('#gateForm').addEventListener('submit', async e => {
   e.preventDefault();
+  if (window.Nuvem && Nuvem.ativa) return;
   const h = await sha($('#pw').value.trim());
   if (h === null){ $('#gateErr').textContent = 'abra pelo endereço https do site'; return; }
   if (h === PASS_HASH){ sess.set('dr.ok','1'); try{ localStorage.setItem('dr.ok','1'); }catch(e){} openApp(); }
@@ -1432,7 +1440,7 @@ function init(){
   const bMini=document.createElement('button'); bMini.className='pilula ico'; bMini.title='Minimapa'; bMini.innerHTML='<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="9" width="6" height="5"/></svg>';
   try{ if(localStorage.getItem('dr.mini')==='1') document.body.classList.add('com-mini'); }catch(e){}
   bMini.onclick=()=>{ const on=document.body.classList.toggle('com-mini'); try{ localStorage.setItem('dr.mini',on?'1':'0'); }catch(e){} if(on) miniSoon(); };
-  popover($('#bMais'),['bTrazer','bLook','bCats','bOrg','bMix','bNew','bRen','bDel','bPng','bJson','bImp','bFit','bNav',bMini,'bHelp']);
+  popover($('#bMais'),['bTrazer','bLook','bCats','bOrg','bMix','bNew','bRen','bDel','bPng','bJson','bImp','bFit','bNav',bMini,'bHelp','nAcervo','nBackup','nRestaurar','nSair']);
   popover($('#bAdd'),['bText','bNote','bForma','bFrame','bUpload','tMulti'],'direita');
   $('#ferramentas .sepv')&&$('#ferramentas .sepv').remove();
   $('#bUndo')&&($('#bUndo').style.display='none');
@@ -1451,7 +1459,8 @@ function init(){
     if(e.key==='dr.board.'+meta.cur && !mode){ B=loadBoard(meta.cur); sel.clear(); renderAll(); toast('board atualizado pelo arquivo'); }
   });
 }
-if (sess.get('dr.ok') === '1' || (()=>{ try{ return localStorage.getItem('dr.ok')==='1'; }catch(e){ return false; } })()) openApp();
+if (window.Nuvem && Nuvem.ativa) Nuvem.portao(openApp);
+else if (sess.get('dr.ok') === '1' || (()=>{ try{ return localStorage.getItem('dr.ok')==='1'; }catch(e){ return false; } })()) openApp();
 })();
 </script>
 </body>

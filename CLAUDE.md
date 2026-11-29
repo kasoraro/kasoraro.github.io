@@ -33,8 +33,14 @@ Página protegida por senha no navegador (só o hash SHA-256 fica no código, em
 
 Tipos de peça (`sub`), na ordem de `Motor.SUBS`: camiseta, camisa, regata, moletom, jaqueta, calça, short, saia, vestido, sapato, touca, boné, chapéu, óculos, anel, colar, brinco, bolsa, cinto, acessório, fit, arte (+ `roupa` = genérico).
 
+### Nuvem (Supabase)
+- `nuvem-config.js` (url + chave anon/publishable do Supabase; vazio = desligado, volta a senha antiga), `nuvem.js` (login Google, sincronização, imagens, backup, envio do acervo), `sw.js` (service worker que serve `acervo/`, `acervo.js` e `acervo.json` da pasta privada, com cache). Banco e regras: `ferramentas/supabase.sql`.
+- Sincroniza as chaves `dr.boards`, `dr.board.*`, `dr.lang`, `dr.guarda`, `dr.autoral` (tabela `dados`, valor = texto exato do localStorage; vale o último que salvou; fila local em `dr.nuvem.pend`). Imagens do IndexedDB vão para `design-room/img/<chave>` no bucket.
+- Só quem está na tabela `donos` lê/grava (RLS). Nunca coloque a chave `service_role` no repositório.
+- Teste local sem Supabase: um servidor falso de PostgREST/Storage + Playwright, trocando `nuvem-config.js` e o supabase-js do CDN por rotas.
+
 ### Onde ficam os dados do usuário
-Tudo é local ao navegador de quem usa:
+Sem a nuvem ligada, tudo é local ao navegador de quem usa (com ela, as chaves acima também ficam no Supabase):
 - `localStorage`: `dr.boards`, `dr.board.<id>`, `dr.lang` (símbolos/frases/misturas criados, favoritos), `dr.guarda` (look do guarda-roupa), `dr.autoral` (marcações autoral/de outros), `dr.div.*` (tamanho das divisórias), `dr.mini`.
 - IndexedDB `dr-imagens`: imagens grandes dos boards; no `localStorage` o item guarda só `idb:<chave>` (ver `Motor.imgs`).
 
