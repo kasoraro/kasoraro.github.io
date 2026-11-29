@@ -899,7 +899,7 @@ function init(){
   function urlsDe(dt){ const out=[]; const html=dt.getData('text/html');
     if(html){ const d=new DOMParser().parseFromString(html,'text/html'); d.querySelectorAll('img').forEach(i=>{ const u=i.getAttribute('src'); if(u&&/^(https?:|data:image)/.test(u)) out.push(u); }); }
     if(!out.length){ const t=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split('\n').map(x=>x.trim()).filter(x=>/^(https?:\/\/|data:image)/.test(x)); out.push(...t); }
-    return [...new Set(out)].slice(0,12); }
+    return [...new Set(out)].slice(0,60); }
   async function tirarFundo(it){
     toast('tirando o fundo…'); const im=await loadImage(it.src), k=Math.min(1,1000/Math.max(im.width,im.height)), c=document.createElement('canvas');
     c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const g=c.getContext('2d'); g.drawImage(im,0,0,c.width,c.height);
@@ -1138,7 +1138,7 @@ function init(){
     if(files.length){ e.preventDefault(); receberArquivos(files,center()); return; }
     const html=e.clipboardData&&e.clipboardData.getData('text/html')||'';
     if(/miro-data-v1/.test(html)&&!/<img[^>]+src=["']?(https?:|data:image)/i.test(html)){ e.preventDefault(); avisoMiro(); return; }
-    const us=e.clipboardData?urlsDe(e.clipboardData):[]; if(us.length){ e.preventDefault(); us.forEach((u,i)=>{ const c=center(); addURL(u,{x:c.x+i*40,y:c.y+i*40}); }); return; }
+    const us=e.clipboardData?urlsDe(e.clipboardData):[]; if(us.length){ e.preventDefault(); const c=center(); us.forEach((u,i)=>addURL(u,us.length>1?posGrade(us.length,c,i):c)); return; }
     if(pasteClip()) e.preventDefault();
   });
 
@@ -1150,7 +1150,7 @@ function init(){
     if(raw){ const ids=JSON.parse(raw); if(ids.length===1) addPiece(byId[ids[0]],'img',p); else addPieces(ids,p); if(ids.length>1){ marked.clear(); drawGrid(); drawLote(); } return; }
     const fs=[...(e.dataTransfer.files||[])];
     if(fs.length){ receberArquivos(fs,p); return; }
-    urlsDe(e.dataTransfer).forEach((u,i)=>addURL(u,{x:p.x+i*40,y:p.y+i*40}));
+    const us=urlsDe(e.dataTransfer); us.forEach((u,i)=>addURL(u,us.length>1?posGrade(us.length,p,i):p));
   });
   $('#bLook').onclick=()=>montarLook();
   $('#bUpload').onclick=()=>$('#fileIn').click();
