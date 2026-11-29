@@ -8,6 +8,16 @@ COMO COLOCAR NO SITE (GitHub Pages)
 3. Acesse: https://kasoraro.github.io/design-room/
 4. Senha inicial: kaso
 
+COMO ESTÁ ORGANIZADO
+- board (design-room/): o estúdio limpo para misturar. Acervo com abas
+  peças · símbolos · padrões · frases; arraste qualquer coisa para o board.
+  Símbolo ou frase no board: "virar padrão". Padrão no board: tecido / frente / costas,
+  paleta Sanzo Wada, fundo, "salvar no arquivo", "editar camadas".
+  Várias coisas selecionadas: "misturar" junta tudo num padrão só.
+- arquivo (design-room/arquivo.html): ver tudo que já foi produzido
+  (peças, símbolos, padrões, frases) + ferramentas: escrever, fundir, misturar.
+  Tudo tem "mandar pro board". O que muda numa página aparece na outra.
+
 O QUE TEM
 - Acervo com todas as peças feitas no chat, separadas por pattern
   (losango, xadrez, check, poá, tartan, vichy, pied-de-poule, príncipe de gales,

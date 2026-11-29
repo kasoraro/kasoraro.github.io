@@ -1,0 +1,94 @@
+/* motor do design room: dados e desenho de símbolos, frases, padrões e misturas.
+   Usado pelo board (index.html) e pelo arquivo (arquivo.html). Precisa de linguagem-dados.js antes. */
+(function(){
+'use strict';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const BASE=window.SIMBOLOS||[], PAD_BASE=window.PADROES||[], PALETAS=window.PALETAS||[], CAMISETA=window.CAMISETA||{};
+const L={};
+function carregar(){ const d=store.get('dr.lang',null)||{}; L.custom=d.custom||[]; L.keys=d.keys||null; L.frases=d.frases||[]; L.mixes=d.mixes||[]; L.texto=d.texto||[];
+  if(!L.keys){ L.keys={}; const ks='abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); BASE.forEach((s,i)=>{ if(ks[i]) L.keys[ks[i]]=s.id; }); salvar(); } }
+function salvar(){ return store.set('dr.lang',{custom:L.custom,keys:L.keys,frases:L.frases,mixes:L.mixes,texto:L.texto}); }
+carregar();
+const SW=6;
+const ALL=()=>[...BASE,...L.custom];
+const byId=id=>ALL().find(s=>s.id===id);
+const keyOf=id=>Object.keys(L.keys).find(k=>L.keys[k]===id)||'';
+
+function symInner(s,cor,sw,prof){
+  prof=prof||0; if(!s||prof>6) return '';
+  if(s.layers) return s.layers.map(l=>{ const t=byId(l.id); if(!t) return '';
+    return `<g transform="translate(${l.x} ${l.y}) rotate(${l.r||0}) scale(${(l.fx?-1:1)*l.s} ${(l.fy?-1:1)*l.s}) translate(-50 -50)">${symInner(t,cor,sw/Math.max(.2,l.s),prof+1)}</g>`; }).join('');
+  return s.d.map(d=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+    + s.dots.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`).join('');
+}
+function vb(s,fit){ if(fit&&s.bb){ const [x,y,w,h]=s.bb, m=Math.max(w,h,24), cx=x+w/2, cy=y+h/2; return `${cx-m/2} ${cy-m/2} ${m} ${m}`; } return '0 0 100 100'; }
+function symSVG(s,o){ o=o||{}; let sw=o.sw||SW; if(o.fit&&s.bb){ const m=Math.max(s.bb[2],s.bb[3],24); sw=sw*Math.max(.35,m/100); }
+  return `<svg ${o.xmlns?'xmlns="http://www.w3.org/2000/svg" ':''}viewBox="${vb(s,o.fit)}" ${o.attrs||'aria-hidden="true"'}>${symInner(s,o.cor||'#111',sw)}</svg>`; }
+function bboxCustom(s){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  s.layers.forEach(l=>{ const t=byId(l.id); if(!t) return; const b=t.bb||[0,0,100,100], k=l.s;
+    [[b[0],b[1]],[b[0]+b[2],b[1]],[b[0],b[1]+b[3]],[b[0]+b[2],b[1]+b[3]]].forEach(([x,y])=>{ x=(x-50)*k*(l.fx?-1:1); y=(y-50)*k*(l.fy?-1:1); const a=(l.r||0)*Math.PI/180;
+      const X=l.x+x*Math.cos(a)-y*Math.sin(a), Y=l.y+x*Math.sin(a)+y*Math.cos(a); x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y); }); });
+  return x0<1e9?[x0,y0,x1-x0,y1-y0]:[0,0,100,100]; }
+
+/* frases */
+const fraseById=id=>L.frases.find(f=>f.id===id);
+function fraseSVG(tokens,o){
+  o=Object.assign({tam:100,esp:0,cor:'#111',sw:SW,fundo:'transparent'},o||{});
+  const lines=[[]]; tokens.forEach(t=>{ if(t.nl) lines.push([]); else lines[lines.length-1].push(t); });
+  const adv=t=>t.sp?o.tam*.5+o.esp:o.tam+o.esp;
+  const W=Math.max(o.tam,...lines.map(l=>l.reduce((s,t)=>s+adv(t),0)-o.esp)), H=lines.length*o.tam*1.15;
+  let inner=''; lines.forEach((l,li)=>{ let x=0; l.forEach(t=>{ if(!t.sp){ const s=byId(t.s); if(s) inner+=`<g transform="translate(${x} ${li*o.tam*1.15}) scale(${o.tam/100})">${symInner(s,o.cor,o.sw)}</g>`; } x+=adv(t); }); });
+  return {W,H,inner,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 ${W+20} ${H+20}" width="${Math.round(W+20)}" height="${Math.round(H+20)}">${o.fundo&&o.fundo!=='transparent'?`<rect x="-10" y="-10" width="${W+20}" height="${H+20}" fill="${o.fundo}"/>`:''}${inner}</svg>`};
+}
+
+/* padrões e misturas */
+const PAD=()=>[...PAD_BASE,...L.mixes.map(m=>({id:m.id,name:m.name,mix:m,kind:'mistura'}))];
+const padById=id=>PAD().find(p=>p.id===id);
+function padTile(p,cor,sw){ return p.d.map(d=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+p.dots.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`).join(''); }
+function novaCamada(o){ return Object.assign({tipo:'padrao',id:'bolhas',cor:'#111111',esc:1,tr:3,gap:20,dx:0,dy:0,rot:0,arr:'faixa',op:1},o); }
+let uidN=0;
+function layerDefs(l,i,uid){
+  let W,H,inner;
+  if(l.tipo==='padrao'){ const p=padById(l.id); if(!p||p.mix) return null; W=p.w; H=p.h+(p.kind==='textura'?0:l.gap); inner=padTile(p,l.cor,p.mao?l.tr*.5:l.tr); }
+  else if(l.tipo==='simbolo'){ const s=byId(l.id); if(!s) return null; const c=100+l.gap; W=c; H=c; const g=`<g transform="translate(${l.gap/2} ${l.gap/2})">${symInner(s,l.cor,l.tr*2)}</g>`;
+    if(l.arr==='meio'){ W=c*2; H=c*2; inner=g+`<g transform="translate(${c} ${c})">${g}</g>`; } else if(l.arr==='alterna'){ W=c*2; inner=g+`<g transform="translate(${c*2} 0) scale(-1 1)">${g}</g>`; } else inner=g; }
+  else if(l.tipo==='frase'){ const f=l.t?{t:l.t}:fraseById(l.fid); if(!f) return null; const fs=fraseSVG(f.t,{tam:100,esp:6,cor:l.cor,sw:l.tr*2}); W=fs.W+40; H=fs.H+l.gap; inner=`<g transform="translate(20 ${l.gap/2})">${fs.inner}</g>`;
+    if(l.arr==='meio'){ inner+=`<g transform="translate(${20-W/2} ${H+l.gap/2})">${fs.inner}</g><g transform="translate(${20+W/2} ${H+l.gap/2})">${fs.inner}</g>`; H*=2; } }
+  else if(l.tipo==='imagem'){ W=l.tw||200; H=l.th||200; inner=`<image href="${l.src}" width="${W}" height="${H}"/>`; }
+  else return null;
+  const id=`L${uid}_${i}`;
+  return {def:`<pattern id="${id}" width="${W}" height="${H}" patternUnits="userSpaceOnUse" patternTransform="translate(${l.dx||0} ${l.dy||0}) rotate(${l.rot||0}) scale(${l.esc})">${inner}</pattern>`, fill:`url(#${id})`};
+}
+function renderMix(m,W,H){ const uid=++uidN; const ds=m.layers.map((l,i)=>layerDefs(l,i,uid));
+  return `<defs>${ds.filter(Boolean).map(d=>d.def).join('')}</defs>${m.fundo&&m.fundo!=='transparent'?`<rect width="${W}" height="${H}" fill="${m.fundo}"/>`:''}${ds.map((d,i)=>d?`<rect width="${W}" height="${H}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}`; }
+const OUT={frente:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 C342,106 258,106 250,58 Z M250,58 Q300,70 350,58 C342,106 258,106 250,58Z',
+  costas:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 Q300,50 250,58 Z'};
+/* devolve {W,H,svg} de uma mistura: vista 'tecido' (retângulo) ou 'frente'/'costas' (camiseta) */
+function mixSVG(m,vista,W,H){
+  if(!vista||vista==='tecido'){ W=W||900; H=H||560; return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">${renderMix(m,W,H)}</svg>`}; }
+  const uid=++uidN, ds=m.layers.map((l,i)=>layerDefs(l,i,uid));
+  W=600; H=470;
+  return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 ${W} ${H}" width="${W*1.5}" height="${H*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}"><path d="${OUT[vista]}"/></clipPath></defs><g clip-path="url(#tee${uid})"><rect width="600" height="520" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect width="600" height="520" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}</g>${CAMISETA[vista]||''}</svg>`};
+}
+function paletaAoAcaso(){ return PALETAS[Math.floor(Math.random()*PALETAS.length)][1]; }
+function aplicarPaleta(m,cols){ m.fundo=cols[0]; m.layers.forEach((l,i)=>l.cor=cols[(i+1)%cols.length]); return m; }
+function novoNumero(){ return Math.max(0,...ALL().map(s=>s.n))+1; }
+
+/* imagem */
+function svgParaPNG(svg,w,h,max){ return new Promise((res,rej)=>{ const im=new Image(); const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  im.onload=()=>{ const c=document.createElement('canvas'); const k=Math.min(1,(max||4000)/Math.max(w,h)); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/png')); };
+  im.onerror=e=>{ URL.revokeObjectURL(u); rej(e); }; im.src=u; }); }
+function baixar(txt,nome,tipo){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:tipo})); a.download=nome; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); }
+
+/* board: colocar um item no board atual (usado pelo arquivo) */
+function paraBoard(item){
+  const meta=store.get('dr.boards',null)||{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}; store.set('dr.boards',meta);
+  const B=store.get('dr.board.'+meta.cur,{items:[],view:{x:80,y:80,z:.6},seq:1});
+  const v=B.view, cx=(700-v.x)/v.z, cy=(420-v.y)/v.z;
+  item.x=cx-item.w/2+(Math.random()-.5)*60; item.y=cy-item.h/2+(Math.random()-.5)*60; item.rot=0; item.id='i'+(B.seq++); item.z=B.items.reduce((m,i)=>Math.max(m,i.z||0),0)+1;
+  B.items.push(item);
+  return store.set('dr.board.'+meta.cur,B) ? ((meta.list.find(b=>b.id===meta.cur)||{}).name||'board') : null;
+}
+
+window.Motor={store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+})();
