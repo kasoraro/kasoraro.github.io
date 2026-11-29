@@ -747,7 +747,7 @@ function desenharFraGrid(){ const g=$('#fraGrid'); g.innerHTML='';
 let brdId=null;
 const tipoNome={mix:'padrão',sym:'símbolo',frase:'frase',img:'imagem'};
 function boardsMeta(){ return Mo.store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); }
-function itensBoard(id){ return (Mo.store.get('dr.board.'+id,{items:[]}).items||[]).filter(i=>['mix','sym','frase','img'].includes(i.type)); }
+function itensBoard(id){ return (Mo.imgs.hidratar(Mo.store.get('dr.board.'+id,{items:[]})).items||[]).filter(i=>['mix','sym','frase','img'].includes(i.type)&&!String(i.src||'').startsWith('idb:')); }
 function desenharBrd(){
   const meta=boardsMeta(); if(!brdId||!meta.list.some(b=>b.id===brdId)) brdId=meta.cur;
   const s=$('#brdSel'); s.innerHTML=meta.list.map(b=>`<option value="${b.id}"${b.id===brdId?' selected':''}>${esc(b.name)}</option>`).join(''); s.onchange=()=>{ brdId=s.value; desenharBrd(); };
@@ -781,6 +781,7 @@ function detalheBrd(it){
   const sf=d.querySelector('[data-a=salvarf]'); if(sf) sf.onclick=()=>{ const n=prompt('nome da frase','frase '+(L.frases.length+1)); if(n==null) return; L.frases.unshift({id:'f'+Date.now(),name:n||'frase',t:JSON.parse(JSON.stringify(it.t))}); salvarL(); toast('salva em frases'); };
   const ef=d.querySelector('[data-a=editf]'); if(ef) ef.onclick=()=>{ T.length=0; it.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; anc=null; salvarTexto(); desenharTexto(); ver('vEsc'); };
 }
+Mo.imgs.init().then(()=>{ if(!$('#vBrd').classList.contains('hide')) desenharBrd(); });
 window.addEventListener('storage',e=>{ if(e.key&&e.key.startsWith('dr.board')&&!$('#vBrd').classList.contains('hide')) desenharBrd(); });
 
 /* divisórias arrastáveis */
