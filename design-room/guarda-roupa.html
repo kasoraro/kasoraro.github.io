@@ -13,7 +13,7 @@ body{font:13px/1.45 var(--texto);color:var(--preto);background:#fff;-webkit-font
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hide{display:none!important}
-#app{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(360px,48vw);height:100vh}
+#app{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(380px,50vw);height:100vh}
 #cats{padding:22px 0 22px 22px;overflow:auto;display:flex;flex-direction:column}
 #cats .topo{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
 #cats .topo a{font-size:12px;color:var(--cinza)}
@@ -39,31 +39,44 @@ a{color:inherit;text-decoration:none}
 .pc .au.sim{background:var(--preto)}
 .pc:hover .au{opacity:1}
 #vazio{color:var(--cinza);padding:30px 0}
-#palco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 22px 16px;gap:12px;border-left:1px solid var(--claro);min-height:0;background:#fbfaf8}
-#cenaBox{position:relative;width:100%;max-height:calc(100vh - 90px);aspect-ratio:var(--ar,1)}
-#cena{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
-#cena .peca{cursor:grab}
-#cena .peca:active{cursor:grabbing}
-#cena .alca{cursor:nwse-resize}
+#palco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 20px 14px;gap:10px;border-left:1px solid var(--claro);min-height:0;background:#fbfaf8}
+#cenaBox{position:relative;width:100%;max-height:calc(100vh - 86px);aspect-ratio:var(--ar,1);overflow:hidden}
+#cenaBox svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#cena{touch-action:none}
 .quadro{position:absolute;border:var(--t,22px) solid transparent;border-image:var(--m) 48 round;background:#efe9dc;box-shadow:0 10px 22px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3)}
 .quadro::after{content:'';position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.35);pointer-events:none}
 .quadro img{width:100%;height:100%;object-fit:cover;display:block}
-#cardBox{width:min(100%,calc((100vh - 110px)*.8));aspect-ratio:.8;background:#fff;box-shadow:0 0 0 1px var(--claro)}
-#cardCv{width:100%;height:100%;display:block}
-#rodape{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--cinza);width:100%}
+#cardBox{position:relative;height:min(calc(100vh - 90px),calc((50vw - 40px)*1.25));aspect-ratio:.8;background:#fff;box-shadow:0 0 0 1px var(--claro)}
+#cardSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+.peca{cursor:grab}.peca:active{cursor:grabbing}
+.alca{cursor:nwse-resize}
+#rodape{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--cinza);width:100%;min-height:30px}
 #rodape .vista{display:flex;gap:12px}
 #rodape button.on{color:var(--preto);font-weight:700}
 #rodape .esp{flex:1}
-#rodape .ico{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+#rodape .ico{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;position:relative}
 #rodape .ico:hover{background:#fff;color:var(--preto)}
 #rodape svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#moldura{width:16px;height:16px;border-radius:50%;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--preto);color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+#rodape .sel{display:flex;gap:2px;padding-right:6px;border-right:1px solid var(--claro)}
+.bola{width:16px;height:16px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+#unhaIn{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pop{position:fixed;z-index:20;background:#fff;border-radius:14px;padding:10px;box-shadow:0 10px 34px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-wrap:wrap;gap:6px;width:200px;font-size:12px}
+.pop .c{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.pop .txt{width:100%;color:var(--cinza);padding:4px 2px 0}
+.pop .lnk{color:var(--preto);text-decoration:underline;padding:2px}
+/* tesoura */
+#tesoura{position:fixed;inset:0;z-index:30;background:rgba(250,250,250,.97);display:grid;grid-template-rows:1fr auto;place-items:center;padding:20px}
+#tesCv{max-width:min(92vw,900px);max-height:calc(100vh - 110px);cursor:crosshair;touch-action:none;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px;box-shadow:0 0 0 1px var(--claro)}
+#tesBar{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--cinza);padding-top:12px}
+#tesBar b{color:var(--preto)}
+#tesBar button{padding:6px 12px;border-radius:99px}
+#tesBar button.cheio{background:var(--preto);color:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--preto);color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){
   #app{grid-template-columns:1fr;height:auto;min-height:100vh}
   #palco{order:-1;border-left:0;border-bottom:1px solid var(--claro)}
-  #cenaBox{max-height:70vh}
+  #cenaBox{max-height:70vh}#cardBox{height:70vh}
   #cats{flex-direction:row;overflow-x:auto;padding:14px 16px;gap:14px}
   #cats .topo{flex-direction:row;align-items:center;margin:0 6px 0 0;flex:none}
   #listaCats{flex-direction:row;gap:12px}
@@ -87,18 +100,31 @@ a{color:inherit;text-decoration:none}
   </main>
   <section id="palco" aria-label="Look">
     <div id="cenaBox">
-      <svg id="cena" aria-label="Personagem vestindo o look, ao lado de um quadro no cavalete"></svg>
+      <svg id="atras" aria-hidden="true"></svg>
       <div class="quadro" id="quadro"><img id="arte" alt=""></div>
+      <svg id="cena" aria-label="Personagem vestindo o look, ao lado de um quadro no cavalete"></svg>
     </div>
-    <div id="cardBox" class="hide"><canvas id="cardCv" width="1600" height="2000"></canvas></div>
+    <div id="cardBox" class="hide"><svg id="cardSvg" viewBox="0 0 1600 2000" aria-label="Card do look"></svg></div>
     <div id="rodape">
       <div class="vista"><button data-v="boneco" class="on">personagem</button><button data-v="card">card</button></div>
       <span class="esp"></span>
-      <button class="ico" id="bMoldura" title="Trocar moldura" aria-label="Trocar moldura"><span id="moldura"></span></button>
+      <div class="sel hide" id="selBar">
+        <button class="ico" id="bTesoura" title="Recortar à mão (contornar a peça)" aria-label="Recortar"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg></button>
+        <button class="ico" id="bFrente" title="Trazer para frente" aria-label="Trazer para frente"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1" fill="currentColor"/><path d="M4 16V4h12"/></svg></button>
+        <button class="ico" id="bTras" title="Mandar para trás" aria-label="Mandar para trás"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="12" rx="1"/><path d="M20 8v12H8" /></svg></button>
+        <button class="ico" id="bTirar" title="Tirar esta peça" aria-label="Tirar esta peça"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+      </div>
+      <button class="ico" id="bFundo" title="Fundo (cor, ou arraste uma arte aqui)" aria-label="Fundo"><span class="bola" id="fundoBola"></span></button>
+      <button class="ico" id="bUnha" title="Cor da unha" aria-label="Cor da unha"><span class="bola" id="unhaBola"></span><input type="color" id="unhaIn" aria-label="Cor da unha"></button>
+      <button class="ico" id="bMoldura" title="Trocar moldura (arraste uma arte aqui para o quadro)" aria-label="Trocar moldura"><span class="bola" id="moldura"></span></button>
       <button class="ico" id="bLimpar" title="Tirar tudo" aria-label="Tirar todas as peças"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <button class="ico" id="bBaixar" title="Baixar o card (png)" aria-label="Baixar o card"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button>
+      <button class="ico" id="bBaixar" title="Baixar (png)" aria-label="Baixar imagem"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button>
     </div>
   </section>
+</div>
+<div id="tesoura" class="hide" role="dialog" aria-label="Recortar peça">
+  <canvas id="tesCv"></canvas>
+  <div id="tesBar"><span>contorne com o mouse o que quer <b>manter</b></span><button id="tesLimpar">refazer</button><button id="tesSem">sem recorte</button><button id="tesCancelar">cancelar</button><button id="tesOk" class="cheio">pronto</button></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -111,27 +137,30 @@ const ok=(()=>{ try{ return sessionStorage.getItem('dr.ok')==='1'||localStorage.
 if(!ok){ location.replace('index.html'); return; }
 const Mo=window.Motor, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const store=Mo.store, NS='http://www.w3.org/2000/svg';
+const store=Mo.store;
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2000); }
 
 /* personagem original (proporção de 8 cabeças), desenhado em traço e pele */
 const CORPO="<g class=\"corpo\"><path d=\"M214.0,176.0 C216.7,173.3 234.7,179.0 246.0,182.0 C257.3,185.0 272.3,188.7 282.0,194.0 C291.7,199.3 299.0,205.7 304.0,214.0 C309.0,222.3 310.3,232.3 312.0,244.0 C313.7,255.7 313.3,269.7 314.0,284.0 C314.7,298.3 315.0,314.0 316.0,330.0 C317.0,346.0 318.0,365.0 320.0,380.0 C322.0,395.0 325.0,406.3 328.0,420.0 C331.0,433.7 335.0,448.7 338.0,462.0 C341.0,475.3 343.7,490.0 346.0,500.0 C348.3,510.0 349.3,514.3 352.0,522.0 C354.7,529.7 359.7,537.0 362.0,546.0 C364.3,555.0 366.3,567.3 366.0,576.0 C365.7,584.7 363.0,593.0 360.0,598.0 C357.0,603.0 351.7,606.3 348.0,606.0 C344.3,605.7 340.3,601.7 338.0,596.0 C335.7,590.3 335.7,579.3 334.0,572.0 C332.3,564.7 330.3,559.3 328.0,552.0 C325.7,544.7 323.0,537.7 320.0,528.0 C317.0,518.3 313.7,506.0 310.0,494.0 C306.3,482.0 301.3,468.3 298.0,456.0 C294.7,443.7 292.3,432.0 290.0,420.0 C287.7,408.0 285.7,397.3 284.0,384.0 C282.3,370.7 281.7,354.0 280.0,340.0 C278.3,326.0 276.3,313.0 274.0,300.0 C271.7,287.0 268.0,273.3 266.0,262.0 C264.0,250.7 264.7,240.7 262.0,232.0 C259.3,223.3 255.3,215.7 250.0,210.0 C244.7,204.3 236.0,203.7 230.0,198.0 C224.0,192.3 211.3,178.7 214.0,176.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\"/><path d=\"M170.0,198.0 C164.0,203.7 155.3,204.3 150.0,210.0 C144.7,215.7 140.7,223.3 138.0,232.0 C135.3,240.7 136.0,250.7 134.0,262.0 C132.0,273.3 128.3,287.0 126.0,300.0 C123.7,313.0 121.7,326.0 120.0,340.0 C118.3,354.0 117.7,370.7 116.0,384.0 C114.3,397.3 112.3,408.0 110.0,420.0 C107.7,432.0 105.3,443.7 102.0,456.0 C98.7,468.3 93.7,482.0 90.0,494.0 C86.3,506.0 83.0,518.3 80.0,528.0 C77.0,537.7 74.3,544.7 72.0,552.0 C69.7,559.3 67.7,564.7 66.0,572.0 C64.3,579.3 64.3,590.3 62.0,596.0 C59.7,601.7 55.7,605.7 52.0,606.0 C48.3,606.3 43.0,603.0 40.0,598.0 C37.0,593.0 34.3,584.7 34.0,576.0 C33.7,567.3 35.7,555.0 38.0,546.0 C40.3,537.0 45.3,529.7 48.0,522.0 C50.7,514.3 51.7,510.0 54.0,500.0 C56.3,490.0 59.0,475.3 62.0,462.0 C65.0,448.7 69.0,433.7 72.0,420.0 C75.0,406.3 78.0,395.0 80.0,380.0 C82.0,365.0 83.0,346.0 84.0,330.0 C85.0,314.0 85.3,298.3 86.0,284.0 C86.7,269.7 86.3,255.7 88.0,244.0 C89.7,232.3 91.0,222.3 96.0,214.0 C101.0,205.7 108.3,199.3 118.0,194.0 C127.7,188.7 142.7,185.0 154.0,182.0 C165.3,179.0 183.3,173.3 186.0,176.0 C188.7,178.7 176.0,192.3 170.0,198.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\"/><ellipse cx=\"248\" cy=\"92\" rx=\"8\" ry=\"15\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.4\"/><ellipse cx=\"152\" cy=\"92\" rx=\"8\" ry=\"15\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.4\"/><path d=\"M200.0,22.0 C208.7,22.0 218.8,22.3 226.0,26.0 C233.2,29.7 239.3,36.3 243.0,44.0 C246.7,51.7 247.5,62.7 248.0,72.0 C248.5,81.3 247.3,92.0 246.0,100.0 C244.7,108.0 242.8,114.0 240.0,120.0 C237.2,126.0 233.3,131.7 229.0,136.0 C224.7,140.3 216.7,142.0 214.0,146.0 C211.3,150.0 212.7,155.3 213.0,160.0 C213.3,164.7 212.2,169.7 216.0,174.0 C219.8,178.3 229.3,182.3 236.0,186.0 C242.7,189.7 251.0,190.0 256.0,196.0 C261.0,202.0 264.0,212.0 266.0,222.0 C268.0,232.0 268.0,244.3 268.0,256.0 C268.0,267.7 267.3,279.3 266.0,292.0 C264.7,304.7 262.3,318.7 260.0,332.0 C257.7,345.3 253.8,360.7 252.0,372.0 C250.2,383.3 248.3,390.0 249.0,400.0 C249.7,410.0 252.8,420.7 256.0,432.0 C259.2,443.3 265.0,456.7 268.0,468.0 C271.0,479.3 273.0,488.0 274.0,500.0 C275.0,512.0 274.7,523.3 274.0,540.0 C273.3,556.7 272.0,580.0 270.0,600.0 C268.0,620.0 264.5,641.3 262.0,660.0 C259.5,678.7 256.7,698.0 255.0,712.0 C253.3,726.0 252.0,733.3 252.0,744.0 C252.0,754.7 253.3,763.3 255.0,776.0 C256.7,788.7 261.3,805.0 262.0,820.0 C262.7,835.0 261.3,850.7 259.0,866.0 C256.7,881.3 251.2,900.0 248.0,912.0 C244.8,924.0 241.5,931.7 240.0,938.0 C238.5,944.3 237.0,945.0 239.0,950.0 C241.0,955.0 250.2,962.7 252.0,968.0 C253.8,973.3 254.0,978.7 250.0,982.0 C246.0,985.3 234.8,987.3 228.0,988.0 C221.2,988.7 212.8,989.3 209.0,986.0 C205.2,982.7 205.0,975.3 205.0,968.0 C205.0,960.7 207.8,953.3 209.0,942.0 C210.2,930.7 210.8,916.0 212.0,900.0 C213.2,884.0 215.7,863.3 216.0,846.0 C216.3,828.7 215.2,811.7 214.0,796.0 C212.8,780.3 210.0,765.3 209.0,752.0 C208.0,738.7 207.8,731.3 208.0,716.0 C208.2,700.7 209.8,679.3 210.0,660.0 C210.2,640.7 209.7,618.7 209.0,600.0 C208.3,581.3 207.5,561.0 206.0,548.0 C204.5,535.0 202.0,522.0 200.0,522.0 C198.0,522.0 195.5,535.0 194.0,548.0 C192.5,561.0 191.7,581.3 191.0,600.0 C190.3,618.7 189.8,640.7 190.0,660.0 C190.2,679.3 191.8,700.7 192.0,716.0 C192.2,731.3 192.0,738.7 191.0,752.0 C190.0,765.3 187.2,780.3 186.0,796.0 C184.8,811.7 183.7,828.7 184.0,846.0 C184.3,863.3 186.8,884.0 188.0,900.0 C189.2,916.0 189.8,930.7 191.0,942.0 C192.2,953.3 195.0,960.7 195.0,968.0 C195.0,975.3 194.8,982.7 191.0,986.0 C187.2,989.3 178.8,988.7 172.0,988.0 C165.2,987.3 154.0,985.3 150.0,982.0 C146.0,978.7 146.2,973.3 148.0,968.0 C149.8,962.7 159.0,955.0 161.0,950.0 C163.0,945.0 161.5,944.3 160.0,938.0 C158.5,931.7 155.2,924.0 152.0,912.0 C148.8,900.0 143.3,881.3 141.0,866.0 C138.7,850.7 137.3,835.0 138.0,820.0 C138.7,805.0 143.3,788.7 145.0,776.0 C146.7,763.3 148.0,754.7 148.0,744.0 C148.0,733.3 146.7,726.0 145.0,712.0 C143.3,698.0 140.5,678.7 138.0,660.0 C135.5,641.3 132.0,620.0 130.0,600.0 C128.0,580.0 126.7,556.7 126.0,540.0 C125.3,523.3 125.0,512.0 126.0,500.0 C127.0,488.0 129.0,479.3 132.0,468.0 C135.0,456.7 140.8,443.3 144.0,432.0 C147.2,420.7 150.3,410.0 151.0,400.0 C151.7,390.0 149.8,383.3 148.0,372.0 C146.2,360.7 142.3,345.3 140.0,332.0 C137.7,318.7 135.3,304.7 134.0,292.0 C132.7,279.3 132.0,267.7 132.0,256.0 C132.0,244.3 132.0,232.0 134.0,222.0 C136.0,212.0 139.0,202.0 144.0,196.0 C149.0,190.0 157.3,189.7 164.0,186.0 C170.7,182.3 180.2,178.3 184.0,174.0 C187.8,169.7 186.7,164.7 187.0,160.0 C187.3,155.3 188.7,150.0 186.0,146.0 C183.3,142.0 175.3,140.3 171.0,136.0 C166.7,131.7 162.8,126.0 160.0,120.0 C157.2,114.0 155.3,108.0 154.0,100.0 C152.7,92.0 151.5,81.3 152.0,72.0 C152.5,62.7 153.3,51.7 157.0,44.0 C160.7,36.3 166.8,29.7 174.0,26.0 C181.2,22.3 191.3,22.0 200.0,22.0 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M208,194 Q226,200 250,198\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.45\"/><path d=\"M204,270 Q232,286 258,262\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.5\"/><path d=\"M214,164 Q212,176 222,186\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M250,424 Q232,470 212,504\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.4\"/><path d=\"M230,742 Q238,752 246,744\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M306,396 Q300,404 296,414\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.3\"/><circle cx=\"228\" cy=\"272\" r=\"2.6\" fill=\"#b4826c\"/><path d=\"M214,80 Q222,76 232,80\" fill=\"none\" stroke=\"#4a3328\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"222\" cy=\"90\" rx=\"5\" ry=\"2.6\" fill=\"#3a2a22\"/><path d=\"M192,194 Q174,200 150,198\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.45\"/><path d=\"M196,270 Q168,286 142,262\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.5\"/><path d=\"M186,164 Q188,176 178,186\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M150,424 Q168,470 188,504\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.4\"/><path d=\"M170,742 Q162,752 154,744\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M94,396 Q100,404 104,414\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.3\"/><circle cx=\"172\" cy=\"272\" r=\"2.6\" fill=\"#b4826c\"/><path d=\"M186,80 Q178,76 168,80\" fill=\"none\" stroke=\"#4a3328\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"178\" cy=\"90\" rx=\"5\" ry=\"2.6\" fill=\"#3a2a22\"/><path d=\"M200,300 L200,372\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.25\"/><path d=\"M186,330 Q200,334 214,330\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.22\"/><path d=\"M188,356 Q200,360 212,356\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.22\"/><ellipse cx=\"200\" cy=\"396\" rx=\"2.4\" ry=\"4\" fill=\"#c99a7d\"/><path d=\"M199,98 Q195,112 199,116 Q203,118 206,115\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\"0.6\"/><path d=\"M190,128 Q200,132 210,128\" fill=\"none\" stroke=\"#9a5f52\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.7\"/><path d=\"M154,84 C148,46 170,18 202,18 C234,18 254,42 248,84 C246,64 236,52 222,48 C206,44 190,46 176,52 C164,58 158,70 154,84 Z\" fill=\"#3b2a22\"/><path d=\"M176,52 C186,40 204,38 216,44\" fill=\"none\" stroke=\"#2a1d17\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M184,496 Q200,488 216,496 Q212,512 200,516 Q188,512 184,496 Z\" fill=\"#4a3328\" opacity=\".85\"/><path d=\"M193,512 Q191,532 198,542 Q206,544 208,532 Q209,518 206,512 Z\" fill=\"#e8c2a4\" stroke=\"#a97c62\" stroke-width=\"1.3\"/><path d=\"M226,986 L227,978 M236,986 L236,979\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M348,600 L346,586 M356,596 L354,582\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M174,986 L173,978 M164,986 L164,979\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M52,600 L54,586 M44,596 L46,582\" fill=\"none\" stroke=\"#a97c62\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\"0.35\"/></g>";
+/* unhas: pontas dos dedos das mãos e dos pés */
+const UNHAS=(()=>{ const m=[[340,601],[347,606],[355,603],[362,594]], p=[[213,983],[221,985],[229,985],[237,984],[245,982]]; let s='';
+  m.forEach(([x,y])=>{ s+=`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="3.2"/><ellipse cx="${400-x}" cy="${y}" rx="2.6" ry="3.2"/>`; });
+  p.forEach(([x,y],i)=>{ const r=i?2.2:3; s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}"/><ellipse cx="${400-x}" cy="${y}" rx="${r}" ry="${r*.8}"/>`; }); return s; })();
 
-/* onde cada tipo de peça veste: caixa no desenho (400×1000) */
 const SLOT={camiseta:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',moletom:'cima',jaqueta:'cima',vestido:'vestido',
   'calça':'pernas',short:'curto',saia:'curto',sapato:'pes',touca:'cabeca','boné':'cabeca','chapéu':'cabeca',
   'óculos':'olhos',colar:'pescoco',brinco:'orelha',anel:'mao',bolsa:'bolsa',cinto:'cintura','acessório':'mao2'};
-const CAIXA={ // x,y,w,h, alinhamento; "alto" = cresce pela altura
-  pernas:[112,470,176,490,'top','alto'], curto:[112,470,176,250,'top'], pes:[118,918,164,76,'bottom'], vestido:[82,152,236,580,'top','alto'],
+const CAIXA={pernas:[112,470,176,490,'top','alto'], curto:[112,470,176,250,'top'], pes:[118,918,164,76,'bottom'], vestido:[82,152,236,580,'top','alto'],
   tronco:[46,150,308,330,'top'], cintura:[128,452,144,40,'center'], cima:[36,144,328,390,'top'], pescoco:[160,150,80,110,'top'],
   bolsa:[6,520,110,130,'top'], mao:[328,556,40,40,'center'], mao2:[316,520,74,90,'center'], cabeca:[130,0,140,92,'bottom'], olhos:[150,72,100,34,'center'], orelha:[240,84,22,34,'center'], livre:[90,240,220,360,'center']};
 const ORDEM=['pernas','curto','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha','livre'];
 const MOLDURAS=['ouro','preta','nogueira','branca','prata','ouro-velho','carvalho','laca'];
 const TM={ouro:22,preta:12,nogueira:20,branca:14,prata:16,'ouro-velho':20,carvalho:18,laca:16};
+const CORES=['#fbfaf8','#ffffff','#111111','#e9e4da','#f3d9e3','#d6e6f2','#e3f0d2','#f6e7a8','#c9332c','#2b3cff'];
 
 /* ---------- peças: acervo + imagens dos boards ---------- */
 const A=window.ACERVO||[];
-const AU=store.get('dr.autoral',{}), TAG=store.get('dr.tags',{});
+const AU=store.get('dr.autoral',{}), TAG=store.get('dr.tags',{}), CORTES=store.get('dr.cortes',{});
 let PECAS=[];
 function montarPecas(){
   const out=A.map(a=>({id:a.id,titulo:a.title,cat:TAG[a.id]||a.sub||'camiseta',src:a.img,thumb:a.thumb||a.img,autoralPadrao:true,foto:a.kind==='foto'}));
@@ -140,7 +169,7 @@ function montarPecas(){
     const B=Mo.imgs.hidratar(store.get('dr.board.'+b.id,{items:[]}));
     (B.items||[]).forEach(it=>{
       if(it.type!=='img'||it.ref||!it.src||String(it.src).startsWith('idb:')) return;
-      const k=String(it.src).length+':'+String(it.src).slice(-60); if(vistos.has(k)) return; vistos.add(k);
+      const k=String(it.src).length+':'+String(it.src).slice(-80); if(vistos.has(k)) return; vistos.add(k);
       const id='b:'+b.id+':'+it.id;
       out.push({id,board:b.id,item:it.id,titulo:it.titulo||(it.mix?'peça misturada':'imagem do board “'+b.name+'”'),cat:TAG[id]||(it.mix?'camiseta':(it.cat||'roupa')),src:it.src,thumb:it.src,autoralPadrao:it.autoral!=null?!!it.autoral:!!it.mix,foto:!it.mix});
     });
@@ -149,47 +178,50 @@ function montarPecas(){
 }
 const autoral=p=>p.id in AU?!!AU[p.id]:p.autoralPadrao;
 const porId=id=>PECAS.find(p=>p.id===id);
-
-/* corrigir categoria / autoria: vale aqui e também no board */
 function mudarItemBoard(p,campo,valor){
   if(!p.board) return; const k='dr.board.'+p.board, B=store.get(k,null); if(!B) return;
   const it=(B.items||[]).find(i=>i.id===p.item); if(!it) return; it[campo]=valor; store.set(k,B);
 }
 function marcarCat(p,cat){
   if(p.cat===cat) return; TAG[p.id]=cat; store.set('dr.tags',TAG); mudarItemBoard(p,'cat',cat);
-  E.lista.forEach(x=>{ if(x.id===p.id) x.slot=SLOT[cat]||'livre'; });
+  E.lista.forEach(x=>{ if(x.id===p.id) x.slot=SLOT[cat]||'livre'; }); delete E.aj[p.id];
   p.cat=cat; salvar(); desenharCats(); desenharGrade(); render(); toast('agora é '+nomeCat(cat));
 }
 function marcarAutoral(p,sim){ AU[p.id]=sim; store.set('dr.autoral',AU); mudarItemBoard(p,'autoral',sim); desenharCats(); desenharGrade(); toast(sim?'autoral':'de outros'); }
 
 /* ---------- estado ---------- */
-const E=Object.assign({look:{},extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo',aj:{}},store.get('dr.guarda',{}));
-E.aj=E.aj||{}; if(!Array.isArray(E.lista)){ E.lista=Object.entries(E.look||{}).map(([slot,id])=>({id,slot})); } delete E.look;
+const E=Object.assign({extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo',aj:{},cj:{},card:[],fundo:{cor:'#fbfaf8'},unha:null,cav:{dx:0,s:1}},store.get('dr.guarda',{}));
+if(!Array.isArray(E.lista)) E.lista=Object.entries(E.look||{}).map(([slot,id])=>({id,slot})); delete E.look;
+for(const k in E.aj){ if(!('w' in E.aj[k])) delete E.aj[k]; }   // ajustes antigos viram caixas novas
+E.cj=E.cj||{}; E.card=E.card||[]; E.fundo=E.fundo||{cor:'#fbfaf8'}; E.cav=E.cav||{dx:0,s:1};
 const noCorpo=id=>E.lista.some(x=>x.id===id);
 const salvar=()=>store.set('dr.guarda',E);
 
-/* ---------- recorte: tira fundo liso e corta as sobras ---------- */
+/* ---------- recorte: contorno feito à mão, ou fundo liso apagado; depois corta as sobras ---------- */
 const REC=new Map();
 function carregar(src){ return new Promise((res,rej)=>{ const im=new Image(); if(!src.startsWith('data:')) im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
 async function recorte(p){
   if(REC.has(p.id)) return REC.get(p.id);
   const pr=(async()=>{
-    const im=await carregar(p.src), k=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
-    c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
-    const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0,c.width,c.height);
-    const W=c.width,H=c.height,d=g.getImageData(0,0,W,H),px=d.data;
-    if(![0,W-1,(H-1)*W,H*W-1].every(i=>px[i*4+3]<20)){
-      const bord=[]; for(let x=0;x<W;x+=3){ bord.push(x,(H-1)*W+x); } for(let y=0;y<H;y+=3){ bord.push(y*W,y*W+W-1); }
-      const med=ch=>{ const v=bord.map(i=>px[i*4+ch]).sort((a,b)=>a-b); return v[v.length>>1]; }, bg=[med(0),med(1),med(2)];
-      const dist=i=>Math.hypot(px[i*4]-bg[0],px[i*4+1]-bg[1],px[i*4+2]-bg[2]);
-      if(bord.filter(i=>dist(i)<40).length/bord.length>.55){
-        const tol=40, seen=new Uint8Array(W*H), st=[];
-        for(let x=0;x<W;x++){ st.push(x,(H-1)*W+x); } for(let y=0;y<H;y++){ st.push(y*W,y*W+W-1); }
-        while(st.length){ const i=st.pop(); if(seen[i]) continue; seen[i]=1; const dd=dist(i); if(dd>tol) continue;
-          px[i*4+3]=dd<tol*.6?0:Math.round(255*(dd-tol*.6)/(tol*.4)); const x=i%W, y=(i/W)|0;
-          if(x>0) st.push(i-1); if(x<W-1) st.push(i+1); if(y>0) st.push(i-W); if(y<H-1) st.push(i+W); }
-        let vis=0; for(let i=3;i<px.length;i+=16) if(px[i]>24) vis++;
-        if(vis/(px.length/16)>.03) g.putImageData(d,0,0);   // senão, a peça sumiria: mantém o fundo
+    const im=await carregar(p.src), k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+    const W=c.width=Math.max(1,Math.round(im.naturalWidth*k)), H=c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const g=c.getContext('2d',{willReadFrequently:true}), corte=CORTES[p.id];
+    if(corte&&corte.length>2){ g.save(); g.beginPath(); corte.forEach(([u,v],i)=>i?g.lineTo(u*W,v*H):g.moveTo(u*W,v*H)); g.closePath(); g.clip(); g.drawImage(im,0,0,W,H); g.restore(); }
+    else {
+      g.drawImage(im,0,0,W,H); const d=g.getImageData(0,0,W,H),px=d.data;
+      if(![0,W-1,(H-1)*W,H*W-1].every(i=>px[i*4+3]<20)){
+        const bord=[]; for(let x=0;x<W;x+=3){ bord.push(x,(H-1)*W+x); } for(let y=0;y<H;y+=3){ bord.push(y*W,y*W+W-1); }
+        const med=ch=>{ const v=bord.map(i=>px[i*4+ch]).sort((a,b)=>a-b); return v[v.length>>1]; }, bg=[med(0),med(1),med(2)];
+        const dist=i=>Math.hypot(px[i*4]-bg[0],px[i*4+1]-bg[1],px[i*4+2]-bg[2]);
+        if(bord.filter(i=>dist(i)<40).length/bord.length>.55){
+          const tol=40, seen=new Uint8Array(W*H), st=[];
+          for(let x=0;x<W;x++){ st.push(x,(H-1)*W+x); } for(let y=0;y<H;y++){ st.push(y*W,y*W+W-1); }
+          while(st.length){ const i=st.pop(); if(seen[i]) continue; seen[i]=1; const dd=dist(i); if(dd>tol) continue;
+            px[i*4+3]=dd<tol*.6?0:Math.round(255*(dd-tol*.6)/(tol*.4)); const x=i%W, y=(i/W)|0;
+            if(x>0) st.push(i-1); if(x<W-1) st.push(i+1); if(y>0) st.push(i-W); if(y<H-1) st.push(i+W); }
+          let vis=0; for(let i=3;i<px.length;i+=16) if(px[i]>24) vis++;
+          if(vis/(px.length/16)>.03) g.putImageData(d,0,0);
+        }
       }
     }
     const d2=g.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=0,y1=0;
@@ -208,7 +240,7 @@ let arrastando=null;
 function alvoSoltar(el,fn){
   el.addEventListener('dragover',e=>{ if(!arrastando) return; e.preventDefault(); el.classList.add('alvo'); });
   el.addEventListener('dragleave',()=>el.classList.remove('alvo'));
-  el.addEventListener('drop',e=>{ e.preventDefault(); el.classList.remove('alvo'); const p=arrastando&&porId(arrastando); arrastando=null; if(p) fn(p); });
+  el.addEventListener('drop',e=>{ e.preventDefault(); e.stopPropagation(); el.classList.remove('alvo'); const p=arrastando&&porId(arrastando); arrastando=null; document.body.classList.remove('arrastando'); if(p) fn(p); });
 }
 function desenharCats(){
   const v=visiveis(), ordem=[...Mo.SUBS.filter(k=>k!=='fit'&&k!=='arte'),'roupa','fit','arte'];
@@ -216,20 +248,19 @@ function desenharCats(){
   const bt=(k,n)=>{ const b=document.createElement('button'); b.className='cat'+(E.cat===k?' on':''); b.innerHTML=`<span>${esc(k?nomeCat(k):'tudo')}</span><small>${n||''}</small>`;
     b.title=k?'Arraste uma peça aqui para mudar a categoria dela':''; b.onclick=()=>{ E.cat=k; salvar(); desenharCats(); desenharGrade(); }; if(k) alvoSoltar(b,p=>marcarCat(p,k)); L.appendChild(b); };
   bt(null,v.length);
-  // mostra as categorias com peças; durante um arraste, todas (para poder corrigir)
   ordem.forEach(k=>{ const n=v.filter(p=>p.cat===k).length; if(!n&&!document.body.classList.contains('arrastando')) return; if(k==='fit') L.appendChild(Object.assign(document.createElement('div'),{className:'gap'})); bt(k,n); });
 }
-function vestido(p){ return noCorpo(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
+const usado=p=>noCorpo(p.id)||E.extras.includes(p.id)||E.arte===p.id||E.fundo.img===p.id;
 function desenharGrade(){
   const G=$('#grade'); G.innerHTML='';
   const lista=visiveis().filter(p=>!E.cat||p.cat===E.cat);
   $('#vazio').classList.toggle('hide',lista.length>0);
   const frag=document.createDocumentFragment();
   lista.forEach(p=>{
-    const d=document.createElement('button'); d.className='pc'+(vestido(p)?' on':''); d.title=p.titulo+' · '+nomeCat(p.cat); d.draggable=true;
+    const d=document.createElement('button'); d.className='pc'+(usado(p)?' on':''); d.title=p.titulo+' · '+nomeCat(p.cat); d.draggable=true;
     d.innerHTML=`<img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.titulo)}"><span class="au${autoral(p)?' sim':''}" title="${autoral(p)?'autoral (clique: de outros)':'de outros (clique: autoral)'}"></span>`;
     d.onclick=e=>{ if(e.target.classList.contains('au')){ marcarAutoral(p,!autoral(p)); return; } escolher(p); };
-    d.addEventListener('dragstart',e=>{ arrastando=p.id; e.dataTransfer.setData('text/plain',p.id); e.dataTransfer.effectAllowed='move'; document.body.classList.add('arrastando'); desenharCats(); });
+    d.addEventListener('dragstart',e=>{ arrastando=p.id; e.dataTransfer.setData('text/plain',p.id); e.dataTransfer.effectAllowed='copyMove'; document.body.classList.add('arrastando'); desenharCats(); });
     d.addEventListener('dragend',()=>{ arrastando=null; document.body.classList.remove('arrastando'); setTimeout(desenharCats,0); });
     frag.appendChild(d);
   });
@@ -239,51 +270,61 @@ alvoSoltar($('#filtro [data-f=autoral]'),p=>marcarAutoral(p,true));
 alvoSoltar($('#filtro [data-f=outros]'),p=>marcarAutoral(p,false));
 
 /* ---------- vestir ---------- */
+function inserirNoCorpo(p,slot){ // entra na camada certa (calça embaixo da camiseta etc.)
+  const r=ORDEM.indexOf(slot); let i=E.lista.length; while(i>0&&ORDEM.indexOf(E.lista[i-1].slot)>r) i--; E.lista.splice(i,0,{id:p.id,slot}); }
 function escolher(p){
-  if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
+  if(E.vista==='card'){ // no card, qualquer peça entra/sai do card
+    if(E.card.includes(p.id)||noCorpo(p.id)||E.extras.includes(p.id)){ E.card=E.card.filter(x=>x!==p.id); E.extras=E.extras.filter(x=>x!==p.id); E.lista=E.lista.filter(x=>x.id!==p.id); }
+    else E.extras.push(p.id);
+  }
+  else if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
   else if(p.cat==='fit'||!SLOT[p.cat]){ E.extras=E.extras.includes(p.id)?E.extras.filter(x=>x!==p.id):[...E.extras,p.id]; }
   else if(noCorpo(p.id)){ E.lista=E.lista.filter(x=>x.id!==p.id); if(E.sel===p.id) E.sel=null; }
-  else { E.lista.push({id:p.id,slot:SLOT[p.cat]}); E.sel=p.id; }
+  else { inserirNoCorpo(p,SLOT[p.cat]); E.sel=p.id; }
   salvar(); desenharGrade(); render();
 }
-function vestirEm(p,pt){ // solta a peça num ponto do personagem
-  if(!noCorpo(p.id)) E.lista.push({id:p.id,slot:SLOT[p.cat]||'livre'}); else E.lista.push(...E.lista.splice(E.lista.findIndex(x=>x.id===p.id),1));
-  E.sel=p.id; E.extras=E.extras.filter(x=>x!==p.id); E.solto={id:p.id,x:pt.x,y:pt.y}; salvar(); desenharGrade(); render();
+function vestirEm(p,pt){
+  if(!noCorpo(p.id)) E.lista.push({id:p.id,slot:SLOT[p.cat]||'livre'});
+  E.sel=p.id; E.extras=E.extras.filter(x=>x!==p.id); E.solto={id:p.id,x:pt.x,y:pt.y}; delete E.aj[p.id]; salvar(); desenharGrade(); render();
 }
 
-/* ---------- cena: personagem + cavalete com quadro ---------- */
-const FIG_H=970, FH=Math.round(FIG_H*.75);    // quadro com 3/4 da altura do personagem
-let geo={tot:1000,fx:450,fy:60,fw:580,fh:FH};
-function geometria(r){ r=Math.max(.6,Math.min(1.3,r||.8)); const fw=Math.round(FH*r), fx=450; geo={tot:fx+fw+60,fx,fy:52,fw,fh:FH}; return geo; }
+/* ---------- cena: fundo + cavalete atrás, quadro, personagem e peças na frente ---------- */
+const FIG_H=970, FH=Math.round(FIG_H*.75);
+let geo={tot:1000,fx:450,fy:60,fw:580,fh:FH,s:1};
+function geometria(r){
+  r=Math.max(.6,Math.min(1.3,r||.8)); const s=Math.max(.35,Math.min(1.25,E.cav.s||1)), fh=FH*s, fw=fh*r, ledge=996-196*s, fy=ledge-4-fh;
+  const fx=Math.max(400-fw*.5,Math.min(450+E.cav.dx,1400)); const tot=Math.max(450+FH*r*1.05+60,fx+fw+60);
+  geo={tot,fx,fy,fw,fh,s,ledge}; return geo;
+}
 function cavalete(){
-  const {fx,fy,fw,fh}=geo, cx=fx+fw/2, base=996, apice=fy-34, ledge=fy+fh+4;
-  const madeira='#b0794a', escura='#6e4726';
-  return `<g class="cavalete" stroke="${escura}" stroke-width="2" stroke-linejoin="round">
-    <path d="M${cx-6},${apice} L${cx+6},${apice} L${cx+14},${base-40} L${cx+2},${base-40} Z" fill="#9a6a40" opacity=".75"/>
-    <path d="M${cx-8},${apice} L${cx+4},${apice} L${fx+10},${base} L${fx-6},${base} Z" fill="${madeira}"/>
-    <path d="M${cx-4},${apice} L${cx+8},${apice} L${fx+fw+6},${base} L${fx+fw-10},${base} Z" fill="${madeira}"/>
-    <rect x="${fx-22}" y="${ledge}" width="${fw+44}" height="16" rx="2" fill="${madeira}"/>
-    <rect x="${fx-14}" y="${ledge+16}" width="${fw+28}" height="8" fill="${escura}" opacity=".5" stroke="none"/>
-    <path d="M${fx+26},${base-110} L${fx+fw-26},${base-110}" stroke-width="7" stroke="${madeira}"/>
-    <rect x="${cx-16}" y="${fy-14}" width="32" height="18" rx="2" fill="${madeira}"/>
+  const {fx,fy,fw,fh,s,ledge}=geo, cx=fx+fw/2, base=996, apice=fy-34*s;
+  const madeira='#b0794a', escura='#6e4726', w=2*s;
+  return `<g class="cavalete" stroke="${escura}" stroke-width="${w}" stroke-linejoin="round">
+    <path d="M${cx-6*s},${apice} L${cx+6*s},${apice} L${cx+14*s},${base-40*s} L${cx+2*s},${base-40*s} Z" fill="#9a6a40" opacity=".75"/>
+    <path d="M${cx-8*s},${apice} L${cx+4*s},${apice} L${fx+10*s},${base} L${fx-6*s},${base} Z" fill="${madeira}"/>
+    <path d="M${cx-4*s},${apice} L${cx+8*s},${apice} L${fx+fw+6*s},${base} L${fx+fw-10*s},${base} Z" fill="${madeira}"/>
+    <rect x="${fx-22*s}" y="${ledge}" width="${fw+44*s}" height="${16*s}" rx="2" fill="${madeira}"/>
+    <rect x="${fx-14*s}" y="${ledge+16*s}" width="${fw+28*s}" height="${8*s}" fill="${escura}" opacity=".5" stroke="none"/>
+    <path d="M${fx+26*s},${base-110*s} L${fx+fw-26*s},${base-110*s}" stroke-width="${7*s}" stroke="${madeira}"/>
+    <rect x="${cx-16*s}" y="${fy-14*s}" width="${32*s}" height="${18*s}" rx="2" fill="${madeira}"/>
     <ellipse cx="${cx}" cy="${base+2}" rx="${fw*.62}" ry="5" fill="#000" opacity=".06" stroke="none"/>
   </g>`;
 }
-function posPeca(s,r,p){
+function caixaPadrao(s,r){
   const [x,y,w,h,al,modo]=CAIXA[s]; let k=Math.min(w/r.w,h/r.h);
   if(modo==='alto'){ k=h/r.h; if(r.w*k>w*1.6) k=w*1.6/r.w; }
-  const a=E.aj[p.id]||{dx:0,dy:0,s:1}; let iw=r.w*k, ih=r.h*k;
-  let ix=x+(w-iw)/2, iy=al==='top'?y:al==='bottom'?y+h-ih:y+(h-ih)/2;
-  const cx=ix+iw/2+a.dx, cy=iy+ih/2+a.dy; iw*=a.s; ih*=a.s;
-  return {x:cx-iw/2,y:cy-ih/2,w:iw,h:ih};
+  const iw=r.w*k, ih=r.h*k; return {x:x+(w-iw)/2,y:al==='top'?y:al==='bottom'?y+h-ih:y+(h-ih)/2,w:iw,h:ih};
 }
 async function render(){
-  const m=E.moldura, q=$('#quadro'); q.style.setProperty('--m',`url('../img/molduras/${m}.webp')`); q.style.setProperty('--t',TM[m]+'px');
+  const m=E.moldura, q=$('#quadro'); q.style.setProperty('--m',`url('../img/molduras/${m}.webp')`); q.style.setProperty('--t',(TM[m]*(E.cav.s||1))+'px');
   $('#moldura').style.backgroundImage=`url('../img/molduras/${m}.webp')`;
+  const fu=E.fundo.img&&porId(E.fundo.img); $('#fundoBola').style.background=fu?`center/cover url("${fu.thumb}")`:(E.fundo.cor||'#fbfaf8');
+  $('#unhaBola').style.background=E.unha||'#f1d2c2'; $('#unhaIn').value=E.unha||'#f1d2c2';
   $$('#rodape .vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===E.vista));
   $('#cenaBox').classList.toggle('hide',E.vista!=='boneco'); $('#cardBox').classList.toggle('hide',E.vista!=='card');
+  $('#selBar').classList.toggle('hide',!E.sel);
   const meu=++render.n;
-  // quadro: proporção da arte escolhida
+  if(E.vista==='card'){ await renderCard(meu); return; }
   const art=E.arte&&porId(E.arte); let ratio=.8;
   if(art){ try{ const im=await carregar(art.src); ratio=im.naturalWidth/im.naturalHeight; }catch(e){} }
   if(meu!==render.n) return;
@@ -291,95 +332,153 @@ async function render(){
   const ai=$('#arte'); if(art){ ai.src=art.src; ai.classList.remove('hide'); } else { ai.removeAttribute('src'); ai.classList.add('hide'); }
   $('#cenaBox').style.setProperty('--ar',(geo.tot/1000).toFixed(4));
   Object.assign(q.style,{left:(geo.fx/geo.tot*100)+'%',top:(geo.fy/10)+'%',width:(geo.fw/geo.tot*100)+'%',height:(geo.fh/10)+'%'});
+  const vb=`0 0 ${geo.tot} 1000`;
+  const fundo=fu?`<image href="${esc(fu.src)}" x="0" y="0" width="${geo.tot}" height="1000" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="${geo.tot}" height="1000" fill="${E.fundo.cor||'#fbfaf8'}"/>`;
+  const at=$('#atras'); at.setAttribute('viewBox',vb); at.innerHTML=fundo+`<ellipse cx="200" cy="996" rx="120" ry="6" fill="#000" opacity=".07"/>`+cavalete();
   // peças
   const partes=[];
-  const lista=E.lista.map((x,i)=>({...x,i})).sort((a,b)=>(ORDEM.indexOf(a.slot)-ORDEM.indexOf(b.slot))||(a.i-b.i));
-  for(const x of lista){ const s=CAIXA[x.slot]?x.slot:'livre', p=porId(x.id); if(!p) continue;
+  for(const x of E.lista){ const s=CAIXA[x.slot]?x.slot:'livre', p=porId(x.id); if(!p) continue;
     try{ const r=await recorte(p); if(meu!==render.n) return;
-      if(E.solto&&E.solto.id===p.id){ const b0=posPeca(s,r,p), a=E.aj[p.id]=E.aj[p.id]||{dx:0,dy:0,s:1}; a.dx+=E.solto.x-(b0.x+b0.w/2); a.dy+=E.solto.y-(b0.y+b0.h/2); E.solto=null; salvar(); }
-      let b=posPeca(s,r,p);
-      const grupo=lista.filter(y=>(CAIXA[y.slot]?y.slot:'livre')===s&&!E.aj[y.id]);
-      if(!E.aj[p.id]&&grupo.length>1){ const n=grupo.length, i=grupo.findIndex(y=>y.id===p.id), k=Math.max(.5,1.15/n), w=b.w*k, h=b.h*k, cx=b.x+b.w/2, cy=b.y+(s==='pes'?b.h-h/2:h/2);
-        const passo=Math.min(w*.95,330/n); b={x:cx+(i-(n-1)/2)*passo-w/2,y:cy-h/2,w,h}; }
-      partes.push(`<image class="peca" data-id="${esc(p.id)}" data-slot="${s}" href="${r.url}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none"/>`);
+      let b=E.aj[p.id];
+      if(!b){ b=caixaPadrao(s,r);
+        if(E.solto&&E.solto.id===p.id){ b={...b,x:E.solto.x-b.w/2,y:E.solto.y-b.h/2}; E.aj[p.id]=b; E.solto=null; salvar(); }
+        else { const grupo=E.lista.filter(y=>(CAIXA[y.slot]?y.slot:'livre')===s&&!E.aj[y.id]);
+          if(grupo.length>1){ const n=grupo.length, i=grupo.findIndex(y=>y.id===p.id), k=Math.max(.5,1.15/n), w=b.w*k, h=b.h*k, cx=b.x+b.w/2, cy=b.y+(s==='pes'?b.h-h/2:h/2), passo=Math.min(w*.95,330/n);
+            b={x:cx+(i-(n-1)/2)*passo-w/2,y:cy-h/2,w,h}; } } }
+      partes.push(`<image class="peca" data-id="${esc(p.id)}" href="${r.url}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none"/>`);
     }catch(e){} }
   if(meu!==render.n) return;
-  const sv=$('#cena'); sv.setAttribute('viewBox',`0 0 ${geo.tot} 1000`);
-  sv.innerHTML=`<ellipse cx="200" cy="992" rx="120" ry="6" fill="#000" opacity=".07"/>${cavalete()}<g id="fig" transform="translate(0 4)">${CORPO}<g id="roupas">${partes.join('')}</g><g id="selecao"></g></g>`;
+  const sv=$('#cena'); sv.setAttribute('viewBox',vb);
+  sv.innerHTML=`<rect id="cavAlvo" x="${geo.fx}" y="${geo.fy}" width="${geo.fw}" height="${geo.fh}" fill="transparent" style="cursor:move"/><g id="fig" transform="translate(0 4)">${CORPO}<g fill="${E.unha||'#f1d2c2'}" stroke="#a97c62" stroke-width=".6" opacity="${E.unha?1:.55}">${UNHAS}</g><g class="roupas">${partes.join('')}</g></g><g class="selecao"></g><g id="cavAlca"></g>`;
   marcarSel();
-  if(E.vista==='card') desenharCard();
 }
 render.n=0;
 
-/* ---------- arrastar e aumentar as peças no personagem ---------- */
-async function fixarAtual(el){ // guarda a posição/tamanho em que a peça está agora (quando estava lado a lado)
-  const id=el.dataset.id, it=E.lista.find(x=>x.id===id), p=porId(id); if(!it||!p) return; const r=await recorte(p), s=CAIXA[it.slot]?it.slot:'livre';
-  const saved=E.aj[id]; E.aj[id]={dx:0,dy:0,s:1}; const b=posPeca(s,r,p); E.aj[id]=saved;
-  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
-  if(!gesto||gesto.el!==el) return; const k=w/b.w; Object.assign(E.aj[id],{dx:gesto.a0.dx+(x+w/2)-(b.x+b.w/2),dy:gesto.a0.dy+(y+h/2)-(b.y+b.h/2),s:k}); gesto.a0={...E.aj[id]};
+/* ---------- card de look (dá para mover, aumentar e mudar a ordem) ---------- */
+function idsCard(){ const todos=[...new Set([...E.lista.map(x=>x.id),...E.extras])].filter(id=>porId(id)); E.card=E.card.filter(id=>todos.includes(id)); todos.forEach(id=>{ if(!E.card.includes(id)) E.card.push(id); }); return E.card; }
+async function fonteCard(p){ return p.cat==='fit'&&!CORTES[p.id]?await fotoInteira(p):await recorte(p); }
+async function layoutCard(){
+  const ids=idsCard(), rs=[]; for(const id of ids){ try{ rs.push({id,r:await fonteCard(porId(id))}); }catch(e){} }
+  const W=1600,H=2000,n=rs.length, pad=W*.07; const sem=rs.filter(o=>!E.cj[o.id]); let best=null;
+  for(let cols=1;cols<=Math.max(1,sem.length);cols++){ const rows=Math.ceil(sem.length/cols), cw=(W-pad*2)/cols, ch=(H-pad*2)/Math.max(1,rows); let a=0; sem.forEach(o=>{ const q=Math.min(cw*.86/o.r.w,ch*.86/o.r.h); a+=o.r.w*o.r.h*q*q; }); if(!best||a>best.a*1.001) best={cols,cw,ch,a}; }
+  return rs.map(o=>{ if(E.cj[o.id]) return {...o,b:E.cj[o.id]}; const i=sem.indexOf(o), {cols,cw,ch}=best, row=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,sem.length-row*cols), off=(cols-inRow)*cw/2, q=Math.min(cw*.86/o.r.w,ch*.86/o.r.h), w=o.r.w*q, h=o.r.h*q;
+    return {...o,b:{x:pad+off+c*cw+(cw-w)/2,y:pad+row*ch+(ch-h)/2,w,h}}; });
 }
-function ptSvg(e){ const sv=$('#cena'), pt=sv.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform($('#fig').getScreenCTM().inverse()); }
+async function renderCard(meu){
+  const L=await layoutCard(); if(meu!==render.n) return;
+  const sv=$('#cardSvg');
+  sv.innerHTML=`<rect width="1600" height="2000" fill="#fff"/>`+(L.length?'':`<text x="800" y="1000" text-anchor="middle" font-family="Helvetica, Arial" font-size="34" fill="#bbb">escolha ou arraste peças pra cá</text>`)+
+    L.map(o=>`<image class="peca" data-id="${esc(o.id)}" href="${o.r.url||o.r.canvas.toDataURL('image/png')}" x="${o.b.x.toFixed(1)}" y="${o.b.y.toFixed(1)}" width="${o.b.w.toFixed(1)}" height="${o.b.h.toFixed(1)}" preserveAspectRatio="none"/>`).join('')+`<g class="selecao"></g>`;
+  marcarSel();
+}
+async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height,url:c.toDataURL('image/jpeg',.9)}; }
+
+/* ---------- gestos: mover, aumentar (alça e roda), duplo clique volta ---------- */
+const svgAtual=()=>E.vista==='card'?$('#cardSvg'):$('#cena');
+const mapa=()=>E.vista==='card'?E.cj:E.aj;
+function ptSvg(e,sv){ sv=sv||svgAtual(); const pt=sv.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const alvo=sv.id==='cena'?sv.querySelector('#fig')||sv:sv; return pt.matrixTransform(alvo.getScreenCTM().inverse()); }
+function elSel(){ return E.sel&&[...svgAtual().querySelectorAll('.peca')].find(i=>i.dataset.id===E.sel); }
 function marcarSel(){
-  const g=$('#selecao'); if(!g) return; g.innerHTML='';
-  const el=E.sel&&[...$$('#roupas .peca')].find(i=>i.dataset.id===E.sel); if(!el) return;
-  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
-  g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" pointer-events="none"/><circle class="alca" cx="${x+w}" cy="${y+h}" r="9" fill="#fff" stroke="#111" stroke-width="1.6"/>`;
+  $('#selBar').classList.toggle('hide',!E.sel);
+  const sv=svgAtual(), g=sv.querySelector('.selecao'); if(!g) return; g.innerHTML='';
+  if(E.vista!=='card'){ const ca=sv.querySelector('#cavAlca'); if(ca) ca.innerHTML=E.sel==='@cav'?`<rect x="${geo.fx}" y="${geo.fy}" width="${geo.fw}" height="${geo.fh}" fill="none" stroke="#111" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><circle class="alca" data-cav="1" cx="${geo.fx+geo.fw}" cy="${geo.fy+geo.fh}" r="${12}" fill="#fff" stroke="#111" stroke-width="2"/>`:''; }
+  const el=elSel(); if(!el) return;
+  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height'), off=E.vista==='card'?0:4, r=E.vista==='card'?18:9;
+  g.innerHTML=`<rect x="${x}" y="${y+off}" width="${w}" height="${h}" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" pointer-events="none"/><circle class="alca" cx="${x+w}" cy="${y+h+off}" r="${r}" fill="#fff" stroke="#111" stroke-width="${r/6}"/>`;
 }
 let gesto=null;
-$('#cena').addEventListener('pointerdown',e=>{
-  const alca=e.target.closest('.alca'), peca=e.target.closest('.peca');
+function iniciar(e){
+  const sv=e.currentTarget, alca=e.target.closest('.alca'), peca=e.target.closest('.peca'), cav=e.target.closest('#cavAlvo')||(alca&&alca.dataset.cav);
+  if(cav){ e.preventDefault(); E.sel='@cav'; gesto={tipo:alca?'cavTam':'cavMover',p0:ptSvg(e,sv),c0:{...E.cav},g0:{...geo}}; sv.setPointerCapture(e.pointerId); marcarSel(); return; }
   if(!alca&&!peca){ if(E.sel){ E.sel=null; salvar(); marcarSel(); } return; }
-  e.preventDefault(); const el=peca||[...$$('#roupas .peca')].find(i=>i.dataset.id===E.sel); if(!el) return;
-  E.sel=el.dataset.id; const p0=ptSvg(e);
-  if(!E.aj[E.sel]){ const it=E.lista.find(x=>x.id===E.sel), r=REC.get(E.sel); E.aj[E.sel]={dx:0,dy:0,s:1};
-    if(it&&r){ r.then(rr=>{}); } fixarAtual(el); }
-  const a=E.aj[E.sel];
-  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height');
-  gesto={el,tipo:alca?'tam':'mover',p0,a0:{...a},b0:{x,y,w,h},c:{x:x+w/2,y:y+h/2}};
-  $('#cena').setPointerCapture(e.pointerId); el.parentNode.appendChild(el); marcarSel();
-});
-$('#cena').addEventListener('pointermove',e=>{
-  if(!gesto) return; const p=ptSvg(e), a=E.aj[E.sel], g=gesto;
-  if(g.tipo==='mover'){ a.dx=g.a0.dx+(p.x-g.p0.x); a.dy=g.a0.dy+(p.y-g.p0.y); g.el.setAttribute('x',g.b0.x+(p.x-g.p0.x)); g.el.setAttribute('y',g.b0.y+(p.y-g.p0.y)); }
-  else { const d0=Math.hypot(g.p0.x-g.c.x,g.p0.y-g.c.y)||1, d=Math.hypot(p.x-g.c.x,p.y-g.c.y), f=Math.max(.15,Math.min(6,d/d0));
-    a.s=Math.max(.1,Math.min(8,g.a0.s*f)); const w=g.b0.w*f, h=g.b0.h*f; g.el.setAttribute('x',g.c.x-w/2); g.el.setAttribute('y',g.c.y-h/2); g.el.setAttribute('width',w); g.el.setAttribute('height',h); }
-  marcarSel();
-});
-const fimGesto=()=>{ if(gesto){ gesto=null; salvar(); } };
-$('#cena').addEventListener('pointerup',fimGesto); $('#cena').addEventListener('pointercancel',fimGesto);
-$('#cena').addEventListener('wheel',e=>{ const el=e.target.closest('.peca'); if(!el) return; e.preventDefault(); E.sel=el.dataset.id;
-  const a=E.aj[E.sel]=E.aj[E.sel]||{dx:0,dy:0,s:1}, f=Math.exp(-e.deltaY*.0015); a.s=Math.max(.1,Math.min(8,a.s*f));
-  const x=+el.getAttribute('x'), y=+el.getAttribute('y'), w=+el.getAttribute('width'), h=+el.getAttribute('height'), nw=w*f, nh=h*f;
-  el.setAttribute('x',x+w/2-nw/2); el.setAttribute('y',y+h/2-nh/2); el.setAttribute('width',nw); el.setAttribute('height',nh); marcarSel(); clearTimeout(salvar._t); salvar._t=setTimeout(salvar,300); },{passive:false});
-$('#cena').addEventListener('dblclick',e=>{ const el=e.target.closest('.peca'); if(!el) return; delete E.aj[el.dataset.id]; salvar(); render(); });
-
-/* ---------- card de look ---------- */
-function itensDoCard(){ return [...new Set([...E.lista.map(x=>x.id),...E.extras])].map(porId).filter(Boolean); }
-async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height}; }
-async function desenharCard(cv){
-  cv=cv||$('#cardCv'); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
-  const its=itensDoCard(); if(!its.length){ g.fillStyle='#bbb'; g.font='32px Helvetica, Arial'; g.textAlign='center'; g.fillText('escolha peças à esquerda',W/2,H/2); return; }
-  const rs=[]; for(const p of its){ try{ rs.push(p.cat==='fit'?await fotoInteira(p):await recorte(p)); }catch(e){} }
-  const n=rs.length, pad=W*.07; let best=null;
-  for(let cols=1;cols<=n;cols++){ const rows=Math.ceil(n/cols), cw=(W-pad*2)/cols, ch=(H-pad*2)/rows; let a=0; rs.forEach(r=>{ const q=Math.min(cw*.86/r.w,ch*.86/r.h); a+=r.w*r.h*q*q; }); if(!best||a>best.a*1.001) best={cols,cw,ch,a}; }
-  const {cols,cw,ch}=best; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
-  rs.forEach((r,i)=>{ const row=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,n-row*cols), off=(cols-inRow)*cw/2, q=Math.min(cw*.86/r.w,ch*.86/r.h), w=r.w*q, h=r.h*q;
-    g.drawImage(r.canvas,pad+off+c*cw+(cw-w)/2,pad+row*ch+(ch-h)/2,w,h); });
+  e.preventDefault(); const el=peca||elSel(); if(!el) return; E.sel=el.dataset.id;
+  const b={x:+el.getAttribute('x'),y:+el.getAttribute('y'),w:+el.getAttribute('width'),h:+el.getAttribute('height')};
+  mapa()[E.sel]={...b};
+  gesto={el,tipo:alca?'tam':'mover',p0:ptSvg(e,sv),b0:b}; sv.setPointerCapture(e.pointerId); marcarSel();
 }
+function mover(e){
+  if(!gesto) return; const sv=e.currentTarget, p=ptSvg(e,sv), g=gesto;
+  if(g.tipo==='cavMover'){ E.cav.dx=g.c0.dx+(p.x-g.p0.x); aplicarCav(); return; }
+  if(g.tipo==='cavTam'){ const cx=g.g0.fx, d0=Math.hypot(g.p0.x-cx,g.p0.y-(g.g0.ledge)), d=Math.hypot(p.x-cx,p.y-g.g0.ledge); E.cav.s=Math.max(.35,Math.min(1.25,g.c0.s*(d/(d0||1)))); aplicarCav(); return; }
+  const b=mapa()[E.sel];
+  if(g.tipo==='mover'){ b.x=g.b0.x+(p.x-g.p0.x); b.y=g.b0.y+(p.y-g.p0.y); }
+  else { const cx=g.b0.x+g.b0.w/2, cy=g.b0.y+g.b0.h/2, d0=Math.hypot(g.p0.x-cx,g.p0.y-cy)||1, f=Math.max(.1,Math.min(8,Math.hypot(p.x-cx,p.y-cy)/d0)); b.w=g.b0.w*f; b.h=g.b0.h*f; b.x=cx-b.w/2; b.y=cy-b.h/2; }
+  for(const k of ['x','y','width','height']) g.el.setAttribute(k,b[{width:'w',height:'h'}[k]||k]);
+  marcarSel();
+}
+let cavRaf=0; function aplicarCav(){ if(cavRaf) return; cavRaf=requestAnimationFrame(()=>{ cavRaf=0; render(); }); }
+function terminar(){ if(gesto){ gesto=null; salvar(); } }
+function roda(e){ const el=e.target.closest('.peca'); if(!el) return; e.preventDefault(); E.sel=el.dataset.id;
+  const f=Math.exp(-e.deltaY*.0015), b=mapa()[E.sel]={x:+el.getAttribute('x'),y:+el.getAttribute('y'),w:+el.getAttribute('width'),h:+el.getAttribute('height')}, cx=b.x+b.w/2, cy=b.y+b.h/2;
+  b.w*=f; b.h*=f; b.x=cx-b.w/2; b.y=cy-b.h/2; for(const k of ['x','y','width','height']) el.setAttribute(k,b[{width:'w',height:'h'}[k]||k]); marcarSel(); clearTimeout(salvar._t); salvar._t=setTimeout(salvar,300); }
+for(const sv of [$('#cena'),$('#cardSvg')]){
+  sv.addEventListener('pointerdown',iniciar); sv.addEventListener('pointermove',mover); sv.addEventListener('pointerup',terminar); sv.addEventListener('pointercancel',terminar);
+  sv.addEventListener('wheel',roda,{passive:false});
+  sv.addEventListener('dblclick',e=>{ const el=e.target.closest('.peca'); if(!el) return; delete mapa()[el.dataset.id]; salvar(); render(); });
+}
+/* ordem e tirar */
+function ordem(dir){
+  if(!E.sel||E.sel==='@cav') return;
+  if(E.vista==='card'){ idsCard(); const i=E.card.indexOf(E.sel); if(i<0) return; E.card.splice(i,1); dir>0?E.card.push(E.sel):E.card.unshift(E.sel); }
+  else { const i=E.lista.findIndex(x=>x.id===E.sel); if(i<0) return; const [x]=E.lista.splice(i,1); dir>0?E.lista.push(x):E.lista.unshift(x); }
+  salvar(); render();
+}
+function tirarSel(){ if(!E.sel||E.sel==='@cav') return; const id=E.sel;
+  if(E.vista==='card'){ E.card=E.card.filter(x=>x!==id); E.extras=E.extras.filter(x=>x!==id); E.lista=E.lista.filter(x=>x.id!==id); }
+  else E.lista=E.lista.filter(x=>x.id!==id);
+  E.sel=null; salvar(); desenharGrade(); render(); }
+$('#bFrente').onclick=()=>ordem(1); $('#bTras').onclick=()=>ordem(-1); $('#bTirar').onclick=tirarSel;
+window.addEventListener('keydown',e=>{ if(/INPUT|TEXTAREA/.test(e.target.tagName)||!$('#tesoura').classList.contains('hide')) return;
+  if((e.key==='Delete'||e.key==='Backspace')&&E.sel){ e.preventDefault(); tirarSel(); } if(e.key===']') ordem(1); if(e.key==='[') ordem(-1); });
 
-/* ---------- controles ---------- */
-$$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });
-$$('#rodape .vista button').forEach(b=>b.onclick=()=>{ E.vista=b.dataset.v; salvar(); render(); });
+/* ---------- tesoura: contornar à mão o que fica ---------- */
+let tes=null;
+async function abrirTesoura(){
+  const p=E.sel&&E.sel!=='@cav'&&porId(E.sel); if(!p) return;
+  const im=await carregar(p.src), cv=$('#tesCv'), k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));
+  cv.width=Math.round(im.naturalWidth*k); cv.height=Math.round(im.naturalHeight*k);
+  tes={p,im,pts:(CORTES[p.id]||[]).map(([u,v])=>[u*cv.width,v*cv.height]),desenhando:false};
+  $('#tesoura').classList.remove('hide'); desenharTes();
+}
+function desenharTes(){
+  const cv=$('#tesCv'), g=cv.getContext('2d'), {im,pts}=tes; g.clearRect(0,0,cv.width,cv.height); g.drawImage(im,0,0,cv.width,cv.height);
+  if(pts.length>2&&!tes.desenhando){ g.save(); g.fillStyle='rgba(255,255,255,.78)'; g.beginPath(); g.rect(0,0,cv.width,cv.height); pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.closePath(); g.fill('evenodd'); g.restore(); }
+  if(pts.length>1){ g.save(); g.lineWidth=Math.max(2,cv.width/400); g.strokeStyle='#ff2a9d'; g.setLineDash([8,6]); g.beginPath(); pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); if(!tes.desenhando) g.closePath(); g.stroke(); g.restore(); }
+}
+function ptTes(e){ const cv=$('#tesCv'), r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; }
+$('#tesCv').addEventListener('pointerdown',e=>{ if(!tes) return; e.preventDefault(); $('#tesCv').setPointerCapture(e.pointerId); tes.pts=[ptTes(e)]; tes.desenhando=true; desenharTes(); });
+$('#tesCv').addEventListener('pointermove',e=>{ if(!tes||!tes.desenhando) return; const p=ptTes(e), l=tes.pts[tes.pts.length-1]; if(Math.hypot(p[0]-l[0],p[1]-l[1])>3){ tes.pts.push(p); desenharTes(); } });
+$('#tesCv').addEventListener('pointerup',()=>{ if(!tes) return; tes.desenhando=false; desenharTes(); });
+function fecharTes(){ $('#tesoura').classList.add('hide'); tes=null; }
+function aplicarCorte(pts){ const id=tes.p.id, cv=$('#tesCv'); if(pts&&pts.length>2) CORTES[id]=pts.map(([x,y])=>[+(x/cv.width).toFixed(4),+(y/cv.height).toFixed(4)]); else delete CORTES[id];
+  store.set('dr.cortes',CORTES); REC.delete(id); delete E.aj[id]; delete E.cj[id]; salvar(); fecharTes(); render(); toast(pts?'recortado':'sem recorte'); }
+$('#tesOk').onclick=()=>aplicarCorte(tes.pts.length>2?tes.pts:null);
+$('#tesSem').onclick=()=>aplicarCorte(null);
+$('#tesLimpar').onclick=()=>{ tes.pts=[]; desenharTes(); };
+$('#tesCancelar').onclick=fecharTes;
+$('#bTesoura').onclick=abrirTesoura;
+
+/* ---------- fundo, unha, moldura ---------- */
+function popFundo(){
+  const velho=$('.pop'); if(velho){ velho.remove(); return; }
+  const r=$('#bFundo').getBoundingClientRect(), d=document.createElement('div'); d.className='pop';
+  d.innerHTML=CORES.map(c=>`<button class="c" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('')+`<label class="c" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative" title="outra cor"><input type="color" style="opacity:0;position:absolute;inset:0"></label><div class="txt">ou arraste uma arte da grade até a bolinha do fundo</div>${E.fundo.img?'<button class="lnk" data-tira>tirar a arte do fundo</button>':''}`;
+  document.body.appendChild(d); d.style.left=Math.min(innerWidth-214,r.left-90)+'px'; d.style.top=(r.top-d.offsetHeight-10)+'px';
+  d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ E.fundo={cor:b.dataset.c}; salvar(); render(); d.remove(); });
+  d.querySelector('input').oninput=e=>{ E.fundo={cor:e.target.value}; salvar(); render(); };
+  const t=d.querySelector('[data-tira]'); if(t) t.onclick=()=>{ E.fundo={cor:E.fundo.cor||'#fbfaf8'}; salvar(); render(); desenharGrade(); d.remove(); };
+  setTimeout(()=>document.addEventListener('pointerdown',function f(e){ if(!d.contains(e.target)&&!$('#bFundo').contains(e.target)){ d.remove(); document.removeEventListener('pointerdown',f); } }),0);
+}
+$('#bFundo').onclick=popFundo;
+$('#unhaIn').oninput=e=>{ E.unha=e.target.value; salvar(); render(); };
 $('#bMoldura').onclick=()=>{ E.moldura=MOLDURAS[(MOLDURAS.indexOf(E.moldura)+1)%MOLDURAS.length]; salvar(); render(); };
-$('#bLimpar').onclick=()=>{ E.lista=[]; E.extras=[]; E.sel=null; salvar(); desenharGrade(); render(); };
-$('#bBaixar').onclick=async()=>{ const c=document.createElement('canvas'); c.width=1600; c.height=2000; await desenharCard(c);
-  try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); } };
-window.addEventListener('keydown',e=>{ if((e.key==='Delete'||e.key==='Backspace')&&E.sel&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ E.lista=E.lista.filter(x=>x.id!==E.sel); E.sel=null; salvar(); desenharGrade(); render(); } });
+alvoSoltar($('#bFundo'),p=>{ E.fundo={img:p.id,cor:E.fundo.cor}; salvar(); desenharGrade(); render(); toast('no fundo'); });
+alvoSoltar($('#bMoldura'),p=>{ E.arte=p.id; salvar(); desenharGrade(); render(); toast('no quadro'); });
 
 /* ---------- soltar peças e imagens no palco e no card ---------- */
 function lerArquivo(f){ return new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,1200/Math.max(im.width,im.height)), c=document.createElement('canvas');
   c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res({src:c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.88),w:c.width,h:c.height}); }; im.onerror=()=>res(null); im.src=fr.result; }; fr.readAsDataURL(f); }); }
-async function guardarNoBoard(files){ // imagens novas ficam num board "guarda-roupa" para aparecerem em todo lugar
+async function guardarNoBoard(files){
   const meta=store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); let bd=meta.list.find(b=>b.name==='guarda-roupa');
   if(!bd){ bd={id:'b'+Date.now(),name:'guarda-roupa'}; meta.list.push(bd); store.set('dr.boards',meta); }
   const B=Mo.imgs.hidratar(store.get('dr.board.'+bd.id,{items:[],view:{x:80,y:80,z:.6},seq:1})); const novos=[];
@@ -397,8 +496,38 @@ function zonaSoltar(el,fn){
 }
 zonaSoltar($('#cenaBox'),(p,e,i)=>{ const q=$('#quadro').getBoundingClientRect();
   if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){ E.arte=p.id; salvar(); desenharGrade(); render(); return; }
-  const pt=ptSvg(e); vestirEm(p,{x:pt.x+i*30,y:pt.y+i*30}); });
-zonaSoltar($('#cardBox'),p=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E.extras.push(p.id); salvar(); desenharGrade(); render(); });
+  const pt=ptSvg(e,$('#cena')); vestirEm(p,{x:pt.x+i*30,y:pt.y+i*30}); });
+zonaSoltar($('#cardBox'),(p,e)=>{ if(!E.extras.includes(p.id)&&!noCorpo(p.id)) E.extras.push(p.id); const pt=ptSvg(e,$('#cardSvg'));
+  fonteCard(p).then(r=>{ const k=Math.min(520/r.w,620/r.h), w=r.w*k, h=r.h*k; E.cj[p.id]={x:pt.x-w/2,y:pt.y-h/2,w,h}; idsCard(); E.card=E.card.filter(x=>x!==p.id); E.card.push(p.id); salvar(); desenharGrade(); render(); }); });
+
+/* ---------- baixar ---------- */
+async function baixarPng(){
+  let c;
+  if(E.vista==='card'){ const L=await layoutCard(); c=document.createElement('canvas'); c.width=1600; c.height=2000; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,1600,2000);
+    L.forEach(o=>g.drawImage(o.r.canvas,o.b.x,o.b.y,o.b.w,o.b.h)); }
+  else { const box=$('#cenaBox'), W=Math.round(geo.tot*1.6), H=1600; c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), k=H/1000;
+    const desenharSvg=async sv=>{ let s=new XMLSerializer().serializeToString(sv); if(!/xmlns=/.test(s)) s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'); s=s.replace('<svg',`<svg width="${W}" height="${H}"`);
+      s=await Mo.embedImagens(s); const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})); const im=await carregar(u); g.drawImage(im,0,0,W,H); URL.revokeObjectURL(u); };
+    const sel=E.sel; E.sel=null; marcarSel();
+    await desenharSvg($('#atras'));
+    const t=(TM[E.moldura]*(E.cav.s||1))*k*1000/ (box.clientHeight||1000) ; const fx=geo.fx*k, fy=geo.fy*k, fw=geo.fw*k, fh=geo.fh*k;
+    try{ const mol=await carregar(`../img/molduras/${E.moldura}.webp`); const bw=Math.max(8,TM[E.moldura]*(E.cav.s||1)*k*1.1);
+      g.fillStyle='#efe9dc'; g.fillRect(fx,fy,fw,fh); const art=E.arte&&porId(E.arte);
+      if(art){ const ai=await carregar(art.src), r=Math.max((fw-2*bw)/ai.naturalWidth,(fh-2*bw)/ai.naturalHeight), iw=ai.naturalWidth*r, ih=ai.naturalHeight*r; g.save(); g.beginPath(); g.rect(fx+bw,fy+bw,fw-2*bw,fh-2*bw); g.clip(); g.drawImage(ai,fx+bw+(fw-2*bw-iw)/2,fy+bw+(fh-2*bw-ih)/2,iw,ih); g.restore(); }
+      const S=48, M=mol.naturalWidth; // moldura fatiada: cantos + bordas
+      g.drawImage(mol,0,0,S,S,fx,fy,bw,bw); g.drawImage(mol,M-S,0,S,S,fx+fw-bw,fy,bw,bw); g.drawImage(mol,0,M-S,S,S,fx,fy+fh-bw,bw,bw); g.drawImage(mol,M-S,M-S,S,S,fx+fw-bw,fy+fh-bw,bw,bw);
+      g.drawImage(mol,S,0,M-2*S,S,fx+bw,fy,fw-2*bw,bw); g.drawImage(mol,S,M-S,M-2*S,S,fx+bw,fy+fh-bw,fw-2*bw,bw); g.drawImage(mol,0,S,S,M-2*S,fx,fy+bw,bw,fh-2*bw); g.drawImage(mol,M-S,S,S,M-2*S,fx+fw-bw,fy+bw,bw,fh-2*bw);
+    }catch(e){}
+    const cavA=$('#cavAlvo'); if(cavA) cavA.setAttribute('fill','none');
+    await desenharSvg($('#cena')); if(cavA) cavA.setAttribute('fill','transparent'); E.sel=sel; marcarSel(); }
+  try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=E.vista==='card'?'look-card.png':'look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); }
+}
+$('#bBaixar').onclick=baixarPng;
+
+/* ---------- controles ---------- */
+$$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });
+$$('#rodape .vista button').forEach(b=>b.onclick=()=>{ E.vista=b.dataset.v; E.sel=null; salvar(); render(); });
+$('#bLimpar').onclick=()=>{ if(E.vista==='card'){ E.extras=[]; E.card=[]; E.cj={}; E.lista=[]; } else E.lista=[]; E.sel=null; salvar(); desenharGrade(); render(); };
 
 /* ---------- começar ---------- */
 $('#app').classList.remove('hide');
