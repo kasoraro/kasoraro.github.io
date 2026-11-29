@@ -1,0 +1,66 @@
+# kaso site
+
+Site pessoal do artista **Kaso** (kasoraro.github.io), publicado pelo GitHub Pages direto da branch `main` deste repositório. Não tem build: é HTML, CSS e JS puros. O que for para a `main` entra no ar em ~1 minuto.
+
+O dono do site fala português. **Toda a interface, textos e mensagens de commit são em português do Brasil.**
+
+## Estrutura
+
+```
+index.html, estilo.css, script.js   portfólio principal (quadros com moldura, abas de vidro)
+obras.html, loja.html               obras e loja
+atelie.html/.css/.js                ateliê interativo (cenário com quadros e personagem)
+img/                                imagens do site (WebP; os .jpg originais ficam guardados)
+img/molduras/                       molduras fatiadas usadas com border-image (--m, --t)
+design-room/                        página "secreta" de criação (detalhes abaixo)
+ferramentas/                        scripts de apoio (gerar peças, chapéu, favorito). Saída em ferramentas/saida/ (ignorada)
+```
+
+## Design room (`design-room/`)
+
+Página protegida por senha no navegador (só o hash SHA-256 fica no código, em `PASS_HASH`; o login é lembrado em `sessionStorage`/`localStorage` como `dr.ok`). **Nunca escreva a senha em texto puro** em arquivos do repositório — ele é público.
+
+- `index.html` — **board** estilo Miro: acervo na lateral (peças · símbolos · padrões · frases), zoom/pan, seleção, card de look, separar por categoria, trazer imagens, mixer.
+- `arquivo.html` — **arquivo**: ver tudo que foi produzido + ferramentas escrever, fundir, misturar.
+- `guarda-roupa.html` — **guarda-roupa**: um manequim de traço (personagem original) veste as peças clicadas; vista "card" de look; moldura com arte de fundo; filtro autoral / de outros.
+- `motor.js` — motor compartilhado (`window.Motor`): símbolos, padrões, misturas (`mixSVG`, vistas frente/costas/tecido/chapéu), marcas de texto, categorias (`SUBS`, `subNome`), armazenamento de imagens no IndexedDB (`imgs`), favoritos, divisórias arrastáveis.
+- `linguagem-dados.js` — dados da linguagem visual: `SIMBOLOS`, `PADROES`, `PALETAS` (Sanzo Wada), `CAMISETA`, `CHAPEU`, `MISTURAS_PRONTAS`. Caminhos SVG compactados (coordenadas relativas e inteiras nos padrões grandes).
+- `acervo.json` + `acervo.js` — catálogo de peças. **Os dois precisam ficar iguais**: `acervo.js` é `window.ACERVO = <json>;` gerado a partir do `acervo.json`.
+- `acervo/<id>/` — imagens de cada peça (`thumb.webp`, `frente.webp`, `costas.webp`, `padrao.*`).
+
+### Campos de uma peça do acervo
+`id, title, cat (estampa/coleção), group, kind (flat|foto|arte|mockup), sub (tipo de peça), tipo (roupa|fit|arte), colors, img, thumb, w, h` e opcionais `back, tile, tw, th, mix, views, peca`.
+
+Tipos de peça (`sub`), na ordem de `Motor.SUBS`: camiseta, camisa, regata, moletom, jaqueta, calça, short, saia, vestido, sapato, touca, boné, chapéu, óculos, anel, colar, brinco, bolsa, cinto, acessório, fit, arte (+ `roupa` = genérico).
+
+### Onde ficam os dados do usuário
+Tudo é local ao navegador de quem usa:
+- `localStorage`: `dr.boards`, `dr.board.<id>`, `dr.lang` (símbolos/frases/misturas criados, favoritos), `dr.guarda` (look do guarda-roupa), `dr.autoral` (marcações autoral/de outros), `dr.div.*` (tamanho das divisórias), `dr.mini`.
+- IndexedDB `dr-imagens`: imagens grandes dos boards; no `localStorage` o item guarda só `idb:<chave>` (ver `Motor.imgs`).
+
+Ou seja: imagens importadas pelo usuário **não estão no repositório** e você não consegue vê-las daqui.
+
+### Trazer imagens de fora
+- Arquivo `.txt` com uma imagem por linha, `categoria url` (ex.: `calça https://...`). Arrastar no board importa tudo em grade, já com categoria. O import tenta direto e depois por proxies de imagem (wsrv.nl, images.weserv.nl, corsproxy.io).
+- Favorito "→ design room" (código em `ferramentas/favorito-levar.js`, embutido no board no modal "trazer"): roda na página do Pinterest/Instagram, junta as imagens, chuta a categoria pelo texto alternativo e baixa o `.txt`.
+- Miro: veja o comando `/importar-miro`. Os links de imagem do Miro vencem em ~45 min.
+- `.zip` / backup `.rtb` do Miro também são aceitos (imagens extraídas no navegador).
+
+## Estilo e princípios de interface
+- Branco, Helvetica pequena, títulos em Arial Black, pílulas arredondadas; molduras fatiadas do site principal.
+- **Interface mínima**: o dono pediu pouca informação visual e poucos botões. Ações secundárias vão para menus `⋯`; nada de textos explicativos fixos, etiquetas sobre imagens ou contadores desnecessários.
+- Desempenho: evitar `backdrop-filter` no design room, renderizar vetores como `<img>` de SVG, `content-visibility:auto` em grades grandes, imagens em WebP.
+- Desenhos de personagem devem ser originais (nada de personagens conhecidos).
+
+## Como testar
+```bash
+python3 -m http.server 8766          # na raiz do repositório
+# abra http://localhost:8766/ e http://localhost:8766/design-room/
+```
+Testes automatizados foram feitos com Playwright + Chrome (login preenchendo `#pw`), conferindo screenshots e erros de console. Depois de editar scripts embutidos, valide a sintaxe:
+```bash
+node -e "const s=require('fs').readFileSync('design-room/index.html','utf8');[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(m=>new Function(m[1]))"
+```
+
+## Publicar
+Commit e push direto na `main` (é o que o GitHub Pages serve). Mensagens de commit em português, curtas, dizendo o que mudou para quem usa o site.
