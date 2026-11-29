@@ -155,12 +155,13 @@ function paraBoard(item){
 
 /* imagens grandes do board ficam no IndexedDB (o localStorage só guarda uma referência idb:…) */
 const imgs=(()=>{
-  const cache=new Map(), salvos=new Set(); let db=null, pronto=null;
+  const cache=new Map(), salvos=new Set(), porSrc=new Map(); let db=null, pronto=null;
   const abrir=()=>new Promise(res=>{ try{ const r=indexedDB.open('dr-imagens',1); r.onupgradeneeded=()=>r.result.createObjectStore('img'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } });
   function init(){ if(pronto) return pronto; pronto=abrir().then(d=>{ db=d; if(!db) return; return new Promise(res=>{ const t=db.transaction('img'), st=t.objectStore('img'), q=st.openCursor();
-    q.onsuccess=()=>{ const c=q.result; if(c){ cache.set(c.key,c.value); salvos.add(c.key); c.continue(); } else res(); }; q.onerror=()=>res(); }); }); return pronto; }
+    q.onsuccess=()=>{ const c=q.result; if(c){ cache.set(c.key,c.value); porSrc.set(c.value,c.key); salvos.add(c.key); c.continue(); } else res(); }; q.onerror=()=>res(); }); })
+    .then(()=>{ const N=window.Nuvem; if(db&&N&&N.ativa) return N.imagens(cache,(k,v)=>{ cache.set(k,v); porSrc.set(v,k); salvos.add(k); try{ db.transaction('img','readwrite').objectStore('img').put(v,k); }catch(e){} }); }); return pronto; }  /* nuvem: baixa as imagens que faltam neste aparelho */
   function chave(s){ let h=2166136261; const n=s.length, passo=Math.max(1,Math.floor(n/4000)); for(let i=0;i<n;i+=passo){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return 'k'+n.toString(36)+(h>>>0).toString(36); }
-  function guardar(src){ const k=chave(src); cache.set(k,src); if(db&&!salvos.has(k)){ salvos.add(k); try{ db.transaction('img','readwrite').objectStore('img').put(src,k); }catch(e){ salvos.delete(k); } } return 'idb:'+k; }
+  function guardar(src){ const k=porSrc.get(src)||chave(src); cache.set(k,src); porSrc.set(src,k); if(db&&!salvos.has(k)){ salvos.add(k); try{ db.transaction('img','readwrite').objectStore('img').put(src,k); }catch(e){ salvos.delete(k); } const N=window.Nuvem; if(N&&N.ativa) N.imagemNova(k,src); } return 'idb:'+k; }
   const grande=s=>typeof s==='string'&&s.startsWith('data:')&&s.length>8000;
   function desidratar(B){ if(!db) return B; return Object.assign({},B,{items:(B.items||[]).map(i=>grande(i.src)?Object.assign({},i,{src:guardar(i.src)}):i)}); }
   function hidratarItem(i){ if(typeof i.src==='string'&&i.src.startsWith('idb:')){ const v=cache.get(i.src.slice(4)); if(v) i.src=v; } return i; }
