@@ -299,7 +299,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
       <div id="mix">
         <div>
           <div class="linha" style="margin-bottom:10px">
-            <button class="botao on" data-ver="tecido">tecido</button><button class="botao" data-ver="frente">camiseta frente</button><button class="botao" data-ver="costas">camiseta costas</button><button class="botao" data-ver="chapeu">chapéu</button><button class="botao" data-ver="chapeu-frente">chapéu frente</button>
+            <button class="botao on" data-ver="tecido">tecido</button><button class="botao" data-ver="frente">camiseta frente</button><button class="botao" data-ver="costas">camiseta costas</button><button class="botao" data-ver="chapeu-frente">chapéu frente</button><button class="botao" data-ver="chapeu">chapéu lado</button><button class="botao" data-ver="chapeu-costas">chapéu costas</button>
           </div>
           <div id="mixPrev"></div>
         </div>
@@ -535,7 +535,7 @@ function detalhePad(p){
   const draw=()=>{ const r=Mo.mixSVG(m,vis,400,300); d.querySelector('.big').innerHTML=r.svg.replace('<svg ','<svg style="width:100%;height:100%" '); };
   d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${esc(p.name)}</h3><div class="meta">${p.mix?'mistura sua':esc(p.note||p.kind)}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
     <div class="big" style="padding:0;aspect-ratio:4/3;overflow:hidden"></div>
-    <div class="linha"><button class="botao on" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu">chapéu</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button></div>
+    <div class="linha"><button class="botao on" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>
     <div class="linha"><button class="botao cheio" data-a="mix">misturar</button><button class="botao" data-a="board">mandar pro board</button><button class="botao" data-a="svg">baixar svg</button>${p.mix?'<button class="botao" data-a="del">apagar</button>':''}</div>`;
   draw();
   d.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{ vis=b.dataset.vis; d.querySelectorAll('[data-vis]').forEach(x=>x.classList.toggle('on',x===b)); draw(); });
@@ -546,7 +546,7 @@ function detalhePad(p){
   const del=d.querySelector('[data-a=del]'); if(del) del.onclick=()=>{ if(!confirm('apagar a mistura?')) return; L.mixes=L.mixes.filter(x=>x.id!==p.id); salvarL(); d.classList.add('hide'); desenharPadCats(); desenharPadGrid(); };
 }
 function enviar(item){ const n=Mo.paraBoard(item); toast(n?'enviado para o board “'+n+'”':'o board está cheio demais para guardar no navegador'); }
-function desenharPadCats(){ const c=$('#padCats'); c.innerHTML=''; [['todos','todos'],['faixa','faixas'],['textura','texturas'],['mistura','suas misturas']].forEach(([k,lab])=>{ const n=k==='todos'?PAD().length:PAD().filter(p=>p.kind===k).length; if(!n&&k==='mistura') return;
+function desenharPadCats(){ const c=$('#padCats'); c.innerHTML=''; [['todos','todos'],['faixa','faixas'],['textura','texturas'],['pronta','misturas prontas'],['mistura','suas misturas']].forEach(([k,lab])=>{ const n=k==='todos'?PAD().length:PAD().filter(p=>p.kind===k).length; if(!n&&k==='mistura') return;
   const b=document.createElement('button'); b.className='etiqueta'+(fPad===k?' on':''); b.innerHTML=`${lab} <small>${n}</small>`; b.onclick=()=>{fPad=k;desenharPadCats();desenharPadGrid();}; c.appendChild(b); }); }
 function desenharPadGrid(){ const g=$('#padGrid'); g.innerHTML='';
   PAD().filter(p=>fPad==='todos'||p.kind===fPad).forEach(p=>{ const b=document.createElement('button'); b.type='button'; b.className='pc';
@@ -566,7 +566,7 @@ function desenharMarcas(){
   $('#mkVista').textContent=Mo.VISTAS[verMix].nome;
   const lista=M.marcas.filter(m=>m.vista===verMix);
   lista.forEach((mc,i)=>{ const d=document.createElement('div'); d.className='camada'+(i===mkSel?' on':'');
-    const fonteSel=`<select data-m="fonte" aria-label="fonte">${[['pesada','Arial Black'],['helvetica','Helvetica'],['serif','serifa'],['mono','máquina'],['simbolos','símbolos (pelas teclas)']].map(([k,t])=>`<option value="${k}"${(mc.fonte||'pesada')===k?' selected':''}>${t}</option>`).join('')}</select>`;
+    const fonteSel=`<select data-m="fonte" aria-label="fonte">${[['times','Times New Roman'],['pesada','Arial Black'],['helvetica','Helvetica'],['serif','serifa'],['mono','máquina'],['simbolos','símbolos (pelas teclas)']].map(([k,t])=>`<option value="${k}"${(mc.fonte||'pesada')===k?' selected':''}>${t}</option>`).join('')}</select>`;
     d.innerHTML=`<div class="topo"><input type="color" value="${mc.cor}" data-m="cor" aria-label="cor do texto"><b>${mc.tipo==='frase'?'frase · '+esc(mc.nome||''):esc((mc.txt||'').slice(0,24)||'texto')}</b><button class="pilula" data-a="del" aria-label="tirar">✕</button></div>
       ${i===mkSel?`${mc.tipo==='frase'?'':`<label class="campo">texto <textarea data-m="txt" rows="2" style="border:1px solid var(--preto);border-radius:12px;padding:6px 10px;resize:vertical">${esc(mc.txt||'')}</textarea></label><label class="campo">fonte ${fonteSel}</label>`}
       <div class="linha">${Mo.PRESETS[verMix].map(([n,x,y])=>`<button class="botao" data-pos="${x},${y}">${n}</button>`).join('')}</div>
@@ -574,9 +574,10 @@ function desenharMarcas(){
       <label class="campo">horizontal <input type="range" min="0" max="100" step="0.5" value="${mc.x}" data-m="x"></label>
       <label class="campo">vertical <input type="range" min="0" max="100" step="0.5" value="${mc.y}" data-m="y"></label>
       <label class="campo">girar <input type="range" min="-90" max="90" value="${mc.rot||0}" data-m="rot"></label>
+      ${mc.tipo!=='frase'&&mc.fonte!=='simbolos'?`<div class="linha"><label class="campo">contorno <input type="color" value="${mc.contorno||'#ffffff'}" data-m="contorno"></label><label class="campo" style="flex:1">espessura do contorno <input type="range" min="0" max="20" step="0.5" value="${mc.contorno?(mc.cw??4):0}" data-m="cw"></label></div>`:''}
       ${mc.tipo!=='frase'&&mc.fonte!=='simbolos'?`<label class="campo">espaço entre letras <input type="range" min="-10" max="60" value="${mc.esp||0}" data-m="esp"></label>`:''}`:''}`;
     d.onclick=e=>{ if(e.target.closest('input,button,select,textarea')) return; mkSel=i; desenharMarcas(); };
-    d.querySelectorAll('[data-m]').forEach(inp=>inp.addEventListener('input',()=>{ const k=inp.dataset.m; mc[k]=inp.type==='range'?+inp.value:inp.value; if(k==='fonte') desenharMarcas(); desenharMix(); }));
+    d.querySelectorAll('[data-m]').forEach(inp=>inp.addEventListener('input',()=>{ const k=inp.dataset.m; mc[k]=inp.type==='range'?+inp.value:inp.value; if(k==='cw'&&!mc.contorno) mc.contorno=(d.querySelector('[data-m=contorno]')||{}).value||'#ffffff'; if(k==='cw'&&+inp.value===0) delete mc.contorno; if(k==='fonte') desenharMarcas(); desenharMix(); }));
     d.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{ const [x,y]=b.dataset.pos.split(',').map(Number); mc.x=x; mc.y=y; desenharMarcas(); desenharMix(); });
     d.querySelector('[data-a=del]').onclick=()=>{ M.marcas.splice(M.marcas.indexOf(mc),1); mkSel=0; desenharMarcas(); desenharMix(); };
     box.appendChild(d); });
@@ -666,14 +667,26 @@ function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ 
     const b=document.createElement('button'); b.type='button'; b.className='pk'; b.innerHTML=`<div class="q"><img loading="lazy" src="${a.thumb}" alt=""></div><b>${esc(a.title)}</b><small>${esc(a.cat)} · ${esc(a.group)}</small>`;
     b.onclick=()=>detalhePec(a); g.appendChild(b); }); }
 $('#pBusca').addEventListener('input',e=>{ pQ=e.target.value; desenharPec(); });
+function vistasDe(a){ if(a.views) return a.views; const v={frente:{img:a.img}}; if(a.back) v.costas={img:a.back}; if(a.tile) v.padrão={img:a.tile}; return v; }
+async function imgParaPNG(src,nome){ const im=new Image(); im.crossOrigin='anonymous'; im.src=src; await im.decode(); const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=nome; a.click(); }
 function detalhePec(a){ const d=$('#detalhe'); d.classList.remove('hide');
-  d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${esc(a.title)}</h3><div class="meta">${esc(a.cat)} · ${esc(a.group)}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
-    <div class="big" style="padding:0;aspect-ratio:600/470"><img src="${a.img}" alt="" style="width:100%;height:100%;object-fit:contain"></div>
+  const V=vistasDe(a), nomes=Object.keys(V); let vn=nomes[0]; const pr=a.mix?Mo.padById(a.mix):null, mix=pr&&pr.mix;
+  const svgDe=async()=>{ const v=V[vn]; if(v.vista&&mix) return Mo.mixSVG(mix,v.vista).svg; if(v.svg) return await (await fetch(v.svg)).text(); return null; };
+  const draw=()=>{ d.querySelector('.big').innerHTML=`<img src="${V[vn].img}" alt="" style="width:100%;height:100%;object-fit:contain">`; d.querySelectorAll('[data-vn]').forEach(x=>x.classList.toggle('on',x.dataset.vn===vn)); const s=d.querySelector('[data-a=svg]'); if(s) s.classList.toggle('hide',!(V[vn].svg||(V[vn].vista&&mix))); };
+  d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${esc(a.title)}</h3><div class="meta">${esc(a.cat)} · ${esc(a.group)}${mix?' · editável':''}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
+    <div class="big" style="padding:0;aspect-ratio:${a.peca==='chapeu'?'3/4':'600/470'}"></div>
+    ${nomes.length>1?`<div class="linha">${nomes.map(n=>`<button class="botao" data-vn="${n}">${esc(n)}</button>`).join('')}</div>`:''}
     ${a.colors.length?`<div class="linha">${a.colors.map(c=>`<span title="${c}" style="width:22px;height:22px;border-radius:50%;background:${c};box-shadow:0 0 0 1px rgba(0,0,0,.15)"></span>`).join('')}</div>`:''}
-    <div class="linha"><button class="botao cheio" data-a="board">mandar pro board</button>${a.back?'<button class="botao" data-a="costas">costas pro board</button>':''}${a.tile?'<button class="botao" data-a="mix">misturar o tecido</button>':''}<a class="botao" href="${a.img}" target="_blank" rel="noopener">abrir grande</a></div>`;
+    <div class="linha"><button class="botao" data-a="svg">baixar svg</button><button class="botao" data-a="png">baixar png</button><a class="botao" data-a="abrir" target="_blank" rel="noopener">abrir grande</a></div>
+    <div class="linha"><button class="botao cheio" data-a="board">mandar pro board</button>${mix?'<button class="botao" data-a="editar">editar estampa e texto</button>':a.tile?'<button class="botao" data-a="mix">misturar o tecido</button>':''}</div>`;
+  draw(); d.querySelector('[data-a=abrir]').href=V[vn].img;
+  d.querySelectorAll('[data-vn]').forEach(b=>b.onclick=()=>{ vn=b.dataset.vn; draw(); d.querySelector('[data-a=abrir]').href=V[vn].img; });
   d.querySelector('[data-a=x]').onclick=()=>d.classList.add('hide');
-  d.querySelector('[data-a=board]').onclick=()=>enviar({type:'img',src:a.img,ref:a.id,w:520,h:Math.round(520*a.h/a.w)});
-  const c=d.querySelector('[data-a=costas]'); if(c) c.onclick=()=>enviar({type:'img',src:a.back,ref:a.id,w:520,h:Math.round(520*a.h/a.w)});
+  const nome=()=>(a.title+'-'+vn).replace(/[^\wÀ-ú.-]+/g,'-');
+  d.querySelector('[data-a=svg]').onclick=async()=>{ const s=await svgDe(); if(s) Mo.baixar(await Mo.embedImagens(s),nome()+'.svg','image/svg+xml'); };
+  d.querySelector('[data-a=png]').onclick=async()=>{ const s=await svgDe(); if(s){ const m=s.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/); const w=m?+m[1]:900, hh=m?+m[2]:700, k=3000/Math.max(w,hh); const u=await Mo.svgParaPNG(s,w*k,hh*k,4000); const l=document.createElement('a'); l.href=u; l.download=nome()+'.png'; l.click(); } else imgParaPNG(V[vn].img,nome()+'.png'); };
+  d.querySelector('[data-a=board]').onclick=()=>{ if(mix&&V[vn].vista){ const v=V[vn].vista; enviar(Object.assign({type:'mix',mix:JSON.parse(JSON.stringify(mix)),vista:v},Mo.tamVista(v))); } else enviar({type:'img',src:V[vn].img,ref:a.id,w:520,h:Math.round(520*a.h/a.w)}); };
+  const ed=d.querySelector('[data-a=editar]'); if(ed) ed.onclick=()=>{ M=JSON.parse(JSON.stringify(mix)); delete M.id; $('#mFundo').value=M.fundo&&M.fundo!=='transparent'?M.fundo:'#ffffff'; mSel=0; verMix=(V[vn].vista&&V[vn].vista!=='tecido')?V[vn].vista:(a.peca==='chapeu'?'chapeu-frente':'frente'); ver('vMix'); };
   const m=d.querySelector('[data-a=mix]'); if(m) m.onclick=()=>{ M.layers.push(novaCamada({tipo:'imagem',src:a.tile,tw:a.tw,th:a.th,esc:.5})); if(M.layers.length>3) M.layers.shift(); mSel=M.layers.length-1; ver('vMix'); };
 }
 /* ================= FRASES ================= */
@@ -714,7 +727,7 @@ function detalheBrd(it){
   const draw=()=>{ const r=r0(); d.querySelector('.big').innerHTML=it.type==='img'?`<img src="${it.src}" alt="" style="width:100%;height:100%;object-fit:contain">`:r.svg.replace('<svg ','<svg style="width:100%;height:100%" ').replace(/ width="[\d.]+" height="[\d.]+"/,''); };
   d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${it.type==='mix'?'padrão do board':tipoNome[it.type]+' do board'}</h3><div class="meta">${esc((boardsMeta().list.find(b=>b.id===brdId)||{}).name||'')}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
     <div class="big" style="padding:0;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center"></div>
-    ${it.type==='mix'?'<div class="linha"><button class="botao" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu">chapéu</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button></div>':''}
+    ${it.type==='mix'?'<div class="linha"><button class="botao" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>':''}
     <div class="linha">${it.type!=='img'?'<button class="botao cheio" data-a="svg">baixar svg</button>':''}<button class="botao${it.type==='img'?' cheio':''}" data-a="png">baixar png</button>
       ${it.type==='mix'?'<button class="botao" data-a="salvar">salvar em padrões</button><button class="botao" data-a="editar">editar camadas</button>':''}
       ${it.type==='frase'?'<button class="botao" data-a="salvarf">salvar em frases</button><button class="botao" data-a="editf">editar texto</button>':''}</div>`;

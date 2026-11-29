@@ -42,7 +42,8 @@ function fraseSVG(tokens,o){
 }
 
 /* padrões e misturas */
-const PAD=()=>[...PAD_BASE,...L.mixes.map(m=>({id:m.id,name:m.name,mix:m,kind:'mistura'}))];
+const PRONTAS=window.MISTURAS_PRONTAS||[];
+const PAD=()=>[...PAD_BASE,...L.mixes.map(m=>({id:m.id,name:m.name,mix:m,kind:'mistura'})),...PRONTAS.map(m=>({id:m.id,name:m.name,mix:m,kind:'pronta'}))];
 const padById=id=>PAD().find(p=>p.id===id);
 function padTile(p,cor,sw){ return p.d.map(d=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+p.dots.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`).join(''); }
 function novaCamada(o){ return Object.assign({tipo:'padrao',id:'bolhas',cor:'#111111',esc:1,tr:3,gap:20,dx:0,dy:0,rot:0,arr:'faixa',op:1},o); }
@@ -68,14 +69,16 @@ const CHAPEU=window.CHAPEU||{};
 const VISTAS={
   frente:{nome:'camiseta frente',vb:[0,30,600,470],clip:OUT.frente,linhas:()=>CAMISETA.frente||''},
   costas:{nome:'camiseta costas',vb:[0,30,600,470],clip:OUT.costas,linhas:()=>CAMISETA.costas||''},
-  chapeu:{nome:'chapéu lateral',vb:(CHAPEU.chapeu||{}).vb||[126,112,262,490],clip:(CHAPEU.chapeu||{}).clip||'',linhas:()=>(CHAPEU.chapeu||{}).overlay||''},
+  'chapeu-costas':{nome:'chapéu costas',vb:(CHAPEU['chapeu-costas']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-costas']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-costas']||{}).overlay||''},
+  chapeu:{nome:'chapéu lado',vb:(CHAPEU.chapeu||{}).vb||[126,112,262,490],clip:(CHAPEU.chapeu||{}).clip||'',linhas:()=>(CHAPEU.chapeu||{}).overlay||''},
   'chapeu-frente':{nome:'chapéu frente',vb:(CHAPEU['chapeu-frente']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-frente']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-frente']||{}).overlay||''}
 };
 const PRESETS={
   frente:[['peito',50,36],['peito esquerdo',62,30],['centro',50,55],['barra',50,86],['manga',14,48]],
   costas:[['nuca',50,22],['centro',50,50],['barra',50,86]],
   chapeu:[['lateral',52,22],['aba',50,72]],
-  'chapeu-frente':[['testa',50,16],['aba esquerda',20,70],['aba direita',80,70]]
+  'chapeu-frente':[['testa',50,16],['aba esquerda',20,70],['aba direita',80,70]],
+  'chapeu-costas':[['nuca',50,22],['aba esquerda',20,70],['aba direita',80,70]]
 };
 function tamVista(v){ if(!v||v==='tecido') return {w:520,h:360}; const b=VISTAS[v].vb, k=(v.startsWith('chapeu')?520:423)/b[3]; return {w:Math.round(b[2]*k),h:Math.round(b[3]*k)}; }
 /* textos e estampas posicionados na peça (x,y em % da vista; tam em % da largura) */
@@ -86,9 +89,9 @@ function marcaSVG(mc,vb){
     if(!toks.length) return ''; const f=fraseSVG(toks,{cor:mc.cor,sw:mc.sw||7}); const k=tam/Math.max(f.W,1);
     return `<g transform="translate(${x} ${y}) rotate(${mc.rot||0}) scale(${k}) translate(${-f.W/2} ${-f.H/2})">${f.inner}</g>`;
   }
-  const fam={'pesada':"'Arial Black','Archivo Black',Arial,sans-serif",'helvetica':"'Helvetica Neue',Helvetica,Arial,sans-serif",'serif':"Georgia,'Times New Roman',serif",'mono':"'Courier New',Courier,monospace"}[mc.fonte||'pesada'];
+  const fam={'times':"'Times New Roman',Times,'Liberation Serif',serif",'pesada':"'Arial Black','Archivo Black',Arial,sans-serif",'helvetica':"'Helvetica Neue',Helvetica,Arial,sans-serif",'serif':"Georgia,'Times New Roman',serif",'mono':"'Courier New',Courier,monospace"}[mc.fonte||'pesada'];
   const linhas=String(mc.txt||'').split('\n'); const fs=tam/Math.max(...linhas.map(l=>l.length),1)*1.7;
-  return `<g transform="translate(${x} ${y}) rotate(${mc.rot||0})"><text text-anchor="middle" font-family="${fam}" font-weight="${mc.fonte==='helvetica'?700:400}" font-size="${fs}" fill="${mc.cor}" letter-spacing="${(mc.esp||0)*fs/100}">${linhas.map((l,i)=>`<tspan x="0" y="${(i-(linhas.length-1)/2)*fs*1.05+fs*.35}">${l.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</tspan>`).join('')}</text></g>`;
+  return `<g transform="translate(${x} ${y}) rotate(${mc.rot||0})"><text text-anchor="middle" font-family="${fam}" font-weight="${mc.fonte==='helvetica'||mc.peso==='bold'?700:400}" font-size="${fs}" fill="${mc.cor}"${mc.contorno?` stroke="${mc.contorno}" stroke-width="${fs*(mc.cw??4)/100}" paint-order="stroke" stroke-linejoin="round"`:''} letter-spacing="${(mc.esp||0)*fs/100}">${linhas.map((l,i)=>`<tspan x="0" y="${(i-(linhas.length-1)/2)*fs*1.05+fs*.35}">${l.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</tspan>`).join('')}</text></g>`;
 }
 /* devolve {W,H,svg} de uma mistura: vista 'tecido' (retângulo) ou uma peça */
 function mixSVG(m,vista,W,H){
@@ -96,7 +99,7 @@ function mixSVG(m,vista,W,H){
   const V=VISTAS[vista], vb=V.vb, uid=++uidN, ds=m.layers.map((l,i)=>layerDefs(l,i,uid));
   const marcas=(m.marcas||[]).filter(mc=>mc.vista===vista).map(mc=>marcaSVG(mc,vb)).join('');
   const x0=vb[0]-10,y0=vb[1]-10,x1=vb[0]+vb[2]+10,y1=vb[1]+vb[3]+10;
-  return {W:vb[2],H:vb[3],svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]*1.5}" height="${vb[3]*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}"><path d="${V.clip}"/></clipPath></defs><g clip-path="url(#tee${uid})"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}${marcas}</g>${V.linhas()}</svg>`};
+  return {W:vb[2],H:vb[3],svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]*1.5}" height="${vb[3]*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}">${(Array.isArray(V.clip)?V.clip:[V.clip]).map(c=>`<path d="${c}"/>`).join("")}</clipPath></defs><g clip-path="url(#tee${uid})"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}${marcas}</g>${V.linhas()}</svg>`};
 }
 function paletaAoAcaso(){ return PALETAS[Math.floor(Math.random()*PALETAS.length)][1]; }
 function aplicarPaleta(m,cols){ m.fundo=cols[0]; m.layers.forEach((l,i)=>l.cor=cols[(i+1)%cols.length]); return m; }

@@ -2692,7 +2692,7 @@
 "title": "Chapéu xadrez com abas longas",
 "cat": "Acessórios",
 "group": "Acessórios",
-"kind": "ficha",
+"kind": "flat",
 "colors": [
 "#E8492A",
 "#B8BEC6",
@@ -2700,8 +2700,1125 @@
 ],
 "note": "",
 "img": "acervo/chapeu-xadrez/frente.webp",
+"thumb": "acervo/chapeu-xadrez/thumb.webp",
+"back": "acervo/chapeu-xadrez/costas.webp",
+"w": 700,
+"h": 1441,
+"tile": "acervo/chapeu-xadrez/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-chapeu",
+"peca": "chapeu",
+"views": {
+"frente": {
+"img": "acervo/chapeu-xadrez/frente.webp",
+"vista": "chapeu-frente"
+},
+"lado": {
+"img": "acervo/chapeu-xadrez/lado.webp",
+"vista": "chapeu"
+},
+"costas": {
+"img": "acervo/chapeu-xadrez/costas.webp",
+"vista": "chapeu-costas"
+},
+"tecido": {
+"img": "acervo/chapeu-xadrez/padrao.webp",
+"vista": "tecido"
+},
+"ficha técnica": {
+"img": "acervo/chapeu-xadrez/ficha.webp",
+"svg": "acervo/chapeu-xadrez/ficha.svg"
+}
+}
+},
+{
+"id": "tt-01",
+"title": "TT · Wada nº 170",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#B319AB",
+"#FFAB00",
+"#3400A3"
+],
+"note": "",
+"img": "acervo/tt-01/frente.webp",
+"thumb": "acervo/tt-01/thumb.webp",
+"back": "acervo/tt-01/costas.webp",
 "w": 1000,
-"h": 625,
-"thumb": "acervo/chapeu-xadrez/thumb.webp"
+"h": 784,
+"tile": "acervo/tt-01/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-01",
+"views": {
+"frente": {
+"img": "acervo/tt-01/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-01/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-01/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-02",
+"title": "Tt · Wada nº 300",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FF616B",
+"#FFB852",
+"#B5FFC2",
+"#80FFCC"
+],
+"note": "",
+"img": "acervo/tt-02/frente.webp",
+"thumb": "acervo/tt-02/thumb.webp",
+"back": "acervo/tt-02/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-02/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-02",
+"views": {
+"frente": {
+"img": "acervo/tt-02/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-02/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-02/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-03",
+"title": "tt · Wada nº 200",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#A10B2B",
+"#BCD382",
+"#66AB56"
+],
+"note": "",
+"img": "acervo/tt-03/frente.webp",
+"thumb": "acervo/tt-03/thumb.webp",
+"back": "acervo/tt-03/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-03/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-03",
+"views": {
+"frente": {
+"img": "acervo/tt-03/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-03/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-03/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-04",
+"title": "obg · Wada nº 282",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#E62E73",
+"#C2975A",
+"#94FF94",
+"#B875EB"
+],
+"note": "",
+"img": "acervo/tt-04/frente.webp",
+"thumb": "acervo/tt-04/thumb.webp",
+"back": "acervo/tt-04/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-04/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-04",
+"views": {
+"frente": {
+"img": "acervo/tt-04/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-04/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-04/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-05",
+"title": "TT · Wada nº 254",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FFA6D9",
+"#F5F5B8",
+"#718600",
+"#CC85D1"
+],
+"note": "",
+"img": "acervo/tt-05/frente.webp",
+"thumb": "acervo/tt-05/thumb.webp",
+"back": "acervo/tt-05/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-05/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-05",
+"views": {
+"frente": {
+"img": "acervo/tt-05/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-05/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-05/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-06",
+"title": "Tt · Wada nº 347",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#99B333",
+"#33FF7D",
+"#0057BA",
+"#B875EB"
+],
+"note": "",
+"img": "acervo/tt-06/frente.webp",
+"thumb": "acervo/tt-06/thumb.webp",
+"back": "acervo/tt-06/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-06/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-06",
+"views": {
+"frente": {
+"img": "acervo/tt-06/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-06/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-06/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-07",
+"title": "tt · Wada nº 220",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#B90078",
+"#D99E73",
+"#9C52F2"
+],
+"note": "",
+"img": "acervo/tt-07/frente.webp",
+"thumb": "acervo/tt-07/thumb.webp",
+"back": "acervo/tt-07/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-07/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-07",
+"views": {
+"frente": {
+"img": "acervo/tt-07/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-07/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-07/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-08",
+"title": "obg · Wada nº 53",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FF8C00",
+"#2D0060"
+],
+"note": "",
+"img": "acervo/tt-08/frente.webp",
+"thumb": "acervo/tt-08/thumb.webp",
+"back": "acervo/tt-08/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-08/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-08",
+"views": {
+"frente": {
+"img": "acervo/tt-08/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-08/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-08/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-09",
+"title": "TT · Wada nº 312",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#A93400",
+"#FF8C00",
+"#65A98F",
+"#0057BA"
+],
+"note": "",
+"img": "acervo/tt-09/frente.webp",
+"thumb": "acervo/tt-09/thumb.webp",
+"back": "acervo/tt-09/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-09/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-09",
+"views": {
+"frente": {
+"img": "acervo/tt-09/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-09/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-09/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-10",
+"title": "Tt · Wada nº 321",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#B08699",
+"#F5F5B8",
+"#172713",
+"#96BFE6"
+],
+"note": "",
+"img": "acervo/tt-10/frente.webp",
+"thumb": "acervo/tt-10/thumb.webp",
+"back": "acervo/tt-10/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-10/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-10",
+"views": {
+"frente": {
+"img": "acervo/tt-10/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-10/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-10/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-11",
+"title": "tt · Wada nº 324",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#A90636",
+"#4F8FE6",
+"#9C52F2",
+"#B5D1CC"
+],
+"note": "",
+"img": "acervo/tt-11/frente.webp",
+"thumb": "acervo/tt-11/thumb.webp",
+"back": "acervo/tt-11/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-11/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-11",
+"views": {
+"frente": {
+"img": "acervo/tt-11/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-11/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-11/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-12",
+"title": "obg · Wada nº 155",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FA2B00",
+"#00D973",
+"#000831"
+],
+"note": "",
+"img": "acervo/tt-12/frente.webp",
+"thumb": "acervo/tt-12/thumb.webp",
+"back": "acervo/tt-12/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-12/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-12",
+"views": {
+"frente": {
+"img": "acervo/tt-12/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-12/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-12/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-13",
+"title": "TT · Wada nº 266",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#F20000",
+"#EBD999",
+"#85B857",
+"#00D973"
+],
+"note": "",
+"img": "acervo/tt-13/frente.webp",
+"thumb": "acervo/tt-13/thumb.webp",
+"back": "acervo/tt-13/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-13/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-13",
+"views": {
+"frente": {
+"img": "acervo/tt-13/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-13/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-13/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-14",
+"title": "Tt · Wada nº 348",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#BCD382",
+"#328E13",
+"#172713",
+"#340059"
+],
+"note": "",
+"img": "acervo/tt-14/frente.webp",
+"thumb": "acervo/tt-14/thumb.webp",
+"back": "acervo/tt-14/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-14/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-14",
+"views": {
+"frente": {
+"img": "acervo/tt-14/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-14/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-14/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-15",
+"title": "tt · Wada nº 150",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FFCFC4",
+"#A6D40D",
+"#B3E8C2"
+],
+"note": "",
+"img": "acervo/tt-15/frente.webp",
+"thumb": "acervo/tt-15/thumb.webp",
+"back": "acervo/tt-15/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-15/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-15",
+"views": {
+"frente": {
+"img": "acervo/tt-15/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-15/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-15/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-16",
+"title": "obg · Wada nº 198",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#A93400",
+"#FFE600",
+"#40C945"
+],
+"note": "",
+"img": "acervo/tt-16/frente.webp",
+"thumb": "acervo/tt-16/thumb.webp",
+"back": "acervo/tt-16/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-16/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-16",
+"views": {
+"frente": {
+"img": "acervo/tt-16/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-16/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-16/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-17",
+"title": "TT · Wada nº 155",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FA2B00",
+"#00D973",
+"#000831"
+],
+"note": "",
+"img": "acervo/tt-17/frente.webp",
+"thumb": "acervo/tt-17/thumb.webp",
+"back": "acervo/tt-17/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-17/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-17",
+"views": {
+"frente": {
+"img": "acervo/tt-17/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-17/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-17/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-18",
+"title": "Tt · Wada nº 75",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#ABF5ED",
+"#202D85"
+],
+"note": "",
+"img": "acervo/tt-18/frente.webp",
+"thumb": "acervo/tt-18/thumb.webp",
+"back": "acervo/tt-18/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-18/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-18",
+"views": {
+"frente": {
+"img": "acervo/tt-18/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-18/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-18/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-19",
+"title": "tt · Wada nº 162",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#D94D99",
+"#85B857",
+"#B875EB"
+],
+"note": "",
+"img": "acervo/tt-19/frente.webp",
+"thumb": "acervo/tt-19/thumb.webp",
+"back": "acervo/tt-19/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-19/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-19",
+"views": {
+"frente": {
+"img": "acervo/tt-19/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-19/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-19/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-20",
+"title": "obg · Wada nº 34",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FF5EC4",
+"#B5D1CC"
+],
+"note": "",
+"img": "acervo/tt-20/frente.webp",
+"thumb": "acervo/tt-20/thumb.webp",
+"back": "acervo/tt-20/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-20/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-20",
+"views": {
+"frente": {
+"img": "acervo/tt-20/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-20/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-20/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-21",
+"title": "TT · Wada nº 319",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#B85E00",
+"#FFE600",
+"#FF8C00",
+"#328E13"
+],
+"note": "",
+"img": "acervo/tt-21/frente.webp",
+"thumb": "acervo/tt-21/thumb.webp",
+"back": "acervo/tt-21/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-21/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-21",
+"views": {
+"frente": {
+"img": "acervo/tt-21/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-21/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-21/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-22",
+"title": "Tt · Wada nº 63",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#5C2C45",
+"#29BDAD"
+],
+"note": "",
+"img": "acervo/tt-22/frente.webp",
+"thumb": "acervo/tt-22/thumb.webp",
+"back": "acervo/tt-22/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-22/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-22",
+"views": {
+"frente": {
+"img": "acervo/tt-22/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-22/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-22/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-23",
+"title": "tt · Wada nº 70",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#B85E00",
+"#405416"
+],
+"note": "",
+"img": "acervo/tt-23/frente.webp",
+"thumb": "acervo/tt-23/thumb.webp",
+"back": "acervo/tt-23/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-23/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-23",
+"views": {
+"frente": {
+"img": "acervo/tt-23/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-23/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-23/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-24",
+"title": "obg · Wada nº 196",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#A6D40D",
+"#ABF5ED",
+"#4733FF"
+],
+"note": "",
+"img": "acervo/tt-24/frente.webp",
+"thumb": "acervo/tt-24/thumb.webp",
+"back": "acervo/tt-24/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-24/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-24",
+"views": {
+"frente": {
+"img": "acervo/tt-24/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-24/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-24/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-25",
+"title": "TT · Wada nº 303",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FAED8F",
+"#FF3319",
+"#172713",
+"#B5D1CC"
+],
+"note": "",
+"img": "acervo/tt-25/frente.webp",
+"thumb": "acervo/tt-25/thumb.webp",
+"back": "acervo/tt-25/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-25/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-25",
+"views": {
+"frente": {
+"img": "acervo/tt-25/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-25/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-25/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-26",
+"title": "Tt · Wada nº 299",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#CC1A97",
+"#F59994",
+"#6EA900",
+"#008AA1"
+],
+"note": "",
+"img": "acervo/tt-26/frente.webp",
+"thumb": "acervo/tt-26/thumb.webp",
+"back": "acervo/tt-26/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-26/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-26",
+"views": {
+"frente": {
+"img": "acervo/tt-26/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-26/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-26/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-27",
+"title": "tt · Wada nº 249",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#681916",
+"#C0B490",
+"#D1BD19",
+"#417777"
+],
+"note": "",
+"img": "acervo/tt-27/frente.webp",
+"thumb": "acervo/tt-27/thumb.webp",
+"back": "acervo/tt-27/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-27/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-27",
+"views": {
+"frente": {
+"img": "acervo/tt-27/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-27/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-27/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-28",
+"title": "obg · Wada nº 171",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#730F1F",
+"#FF8C00",
+"#B3E8C2"
+],
+"note": "",
+"img": "acervo/tt-28/frente.webp",
+"thumb": "acervo/tt-28/thumb.webp",
+"back": "acervo/tt-28/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-28/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-28",
+"views": {
+"frente": {
+"img": "acervo/tt-28/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-28/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-28/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-29",
+"title": "TT · Wada nº 310",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#F5F5B8",
+"#F2AD78",
+"#718600",
+"#172713"
+],
+"note": "",
+"img": "acervo/tt-29/frente.webp",
+"thumb": "acervo/tt-29/thumb.webp",
+"back": "acervo/tt-29/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-29/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-29",
+"views": {
+"frente": {
+"img": "acervo/tt-29/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-29/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-29/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "tt-30",
+"title": "Tt · Wada nº 128",
+"cat": "TT · obg",
+"group": "Coleção TT obg",
+"kind": "flat",
+"colors": [
+"#FFA6D9",
+"#6BFFB3",
+"#9161F2"
+],
+"note": "",
+"img": "acervo/tt-30/frente.webp",
+"thumb": "acervo/tt-30/thumb.webp",
+"back": "acervo/tt-30/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/tt-30/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-tt-30",
+"views": {
+"frente": {
+"img": "acervo/tt-30/frente.webp",
+"vista": "frente"
+},
+"costas": {
+"img": "acervo/tt-30/costas.webp",
+"vista": "costas"
+},
+"tecido": {
+"img": "acervo/tt-30/padrao.webp",
+"vista": "tecido"
+}
+}
 }
 ]
