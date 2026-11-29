@@ -22,7 +22,7 @@ Página protegida por senha no navegador (só o hash SHA-256 fica no código, em
 
 - `index.html` — **board** estilo Miro: acervo na lateral (peças · símbolos · padrões · frases), zoom/pan, seleção, card de look, separar por categoria, trazer imagens, mixer.
 - `arquivo.html` — **arquivo**: ver tudo que foi produzido + ferramentas escrever, fundir, misturar.
-- `guarda-roupa.html` — **guarda-roupa**: um manequim de traço (personagem original) veste as peças clicadas; vista "card" de look; moldura com arte de fundo; filtro autoral / de outros.
+- `guarda-roupa.html` — **guarda-roupa**: personagem original (corpo inteiro, proporção de 8 cabeças, desenhado em SVG no próprio arquivo) veste as peças clicadas; as peças podem ser arrastadas e aumentadas por cima dele (alça, roda do mouse, duplo clique volta). Ao lado, um quadro com 3/4 da altura do personagem num cavalete, com a arte escolhida (peças da categoria arte). Vista "card" de look. Arrastar uma peça para uma categoria ou para "autoral"/"de outros" corrige a etiqueta (salva também no item do board).
 - `motor.js` — motor compartilhado (`window.Motor`): símbolos, padrões, misturas (`mixSVG`, vistas frente/costas/tecido/chapéu), marcas de texto, categorias (`SUBS`, `subNome`), armazenamento de imagens no IndexedDB (`imgs`), favoritos, divisórias arrastáveis.
 - `linguagem-dados.js` — dados da linguagem visual: `SIMBOLOS`, `PADROES`, `PALETAS` (Sanzo Wada), `CAMISETA`, `CHAPEU`, `MISTURAS_PRONTAS`. Caminhos SVG compactados (coordenadas relativas e inteiras nos padrões grandes).
 - `acervo.json` + `acervo.js` — catálogo de peças. **Os dois precisam ficar iguais**: `acervo.js` é `window.ACERVO = <json>;` gerado a partir do `acervo.json`.
@@ -35,14 +35,14 @@ Tipos de peça (`sub`), na ordem de `Motor.SUBS`: camiseta, camisa, regata, mole
 
 ### Onde ficam os dados do usuário
 Tudo é local ao navegador de quem usa:
-- `localStorage`: `dr.boards`, `dr.board.<id>`, `dr.lang` (símbolos/frases/misturas criados, favoritos), `dr.guarda` (look do guarda-roupa), `dr.autoral` (marcações autoral/de outros), `dr.div.*` (tamanho das divisórias), `dr.mini`.
+- `localStorage`: `dr.boards`, `dr.board.<id>`, `dr.lang` (símbolos/frases/misturas criados, favoritos), `dr.guarda` (look do guarda-roupa, com ajustes de posição/tamanho em `aj`), `dr.autoral` (marcações autoral/de outros), `dr.tags` (categorias corrigidas no guarda-roupa), `dr.div.*` (tamanho das divisórias), `dr.mini`.
 - IndexedDB `dr-imagens`: imagens grandes dos boards; no `localStorage` o item guarda só `idb:<chave>` (ver `Motor.imgs`).
 
 Ou seja: imagens importadas pelo usuário **não estão no repositório** e você não consegue vê-las daqui.
 
 ### Trazer imagens de fora
-- Arquivo `.txt` com uma imagem por linha, `categoria url` (ex.: `calça https://...`). Arrastar no board importa tudo em grade, já com categoria. O import tenta direto e depois por proxies de imagem (wsrv.nl, images.weserv.nl, corsproxy.io).
-- Favorito "→ design room" (código em `ferramentas/favorito-levar.js`, embutido no board no modal "trazer"): roda na página do Pinterest/Instagram, junta as imagens, chuta a categoria pelo texto alternativo e baixa o `.txt`.
+- Arquivo `.txt` com uma imagem por linha, `categoria [autoral] url` (ex.: `calça https://...` ou `calça autoral https://...`). Arrastar no board importa tudo em grade, já com categoria. O import tenta direto e depois por proxies de imagem (wsrv.nl, images.weserv.nl, corsproxy.io).
+- Favorito "→ design room" (código em `ferramentas/favorito-levar.js`, embutido no board no modal "trazer"): roda na página do Pinterest/Instagram, junta as imagens, chuta a categoria pela primeira peça citada no texto alternativo, marca `autoral` quando a página é do próprio Kaso (obrigadokaso/kasoraro) e baixa o `.txt`.
 - Miro: veja o comando `/importar-miro`. Os links de imagem do Miro vencem em ~45 min.
 - `.zip` / backup `.rtb` do Miro também são aceitos (imagens extraídas no navegador).
 
