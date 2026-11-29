@@ -14,7 +14,9 @@
 const C = window.NUVEM_CONFIG || {};
 const ativa = !!(C.url && C.chave && window.supabase && window.localStorage);
 const BUCKET = 'design-room';
-const SINC = k => typeof k==='string' && (k==='dr.boards' || k==='dr.lang' || k==='dr.guarda' || k==='dr.autoral' || k==='dr.tags' || k.startsWith('dr.board.'));
+/* sobe toda chave dr.* menos as que são do aparelho (login, tamanhos de painel, área de transferência, aba aberta) */
+const LOCAIS = /^dr\.(ok|nuvem\..*|div\..*|mini|nav|ver|lang\.ver|mix\.editar|clip.*)$/;
+const SINC = k => typeof k==='string' && k.startsWith('dr.') && !LOCAIS.test(k);
 
 if (!ativa){ window.Nuvem = { ativa:false }; return; }
 
