@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>guarda-roupa · design room</title>
+<style>
+:root{--preto:#111;--cinza:#8a8a8a;--claro:#ededed;--fundo:#fafafa;--texto:'Helvetica Neue',Helvetica,Arial,sans-serif;--pesada:'Arial Black','Archivo Black',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:13px/1.45 var(--texto);color:var(--preto);background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hide{display:none!important}
+#app{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(320px,44vw);height:100vh}
+/* coluna 1: categorias */
+#cats{padding:22px 0 22px 22px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#cats .topo{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+#cats .topo a{font-size:12px;color:var(--cinza)}
+#cats .topo a:hover{color:var(--preto)}
+#cats h1{font:15px/1 var(--pesada);letter-spacing:-.01em}
+#cats .cat{text-align:left;padding:3px 0;color:var(--cinza);display:flex;justify-content:space-between;padding-right:14px}
+#cats .cat small{font-size:10px;opacity:.6}
+#cats .cat:hover,#cats .cat.on{color:var(--preto)}
+#cats .cat.on{font-weight:700}
+#cats .gap{height:12px}
+/* coluna 2: peças */
+#pecas{overflow:auto;padding:22px 18px 40px}
+#filtro{display:flex;gap:14px;font-size:12px;color:var(--cinza);margin-bottom:16px;position:sticky;top:-22px;background:#fff;padding:22px 0 10px;margin-top:-22px;z-index:2}
+#filtro button.on{color:var(--preto);font-weight:700}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.pc{position:relative;aspect-ratio:1;background:var(--fundo);border-radius:6px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 110px}
+.pc img{width:100%;height:100%;object-fit:contain;padding:6px;display:block;transition:transform .2s}
+.pc:hover img{transform:scale(1.05)}
+.pc.on{box-shadow:inset 0 0 0 2px var(--preto)}
+.pc .au{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--preto);background:#fff;opacity:0;transition:opacity .15s}
+.pc .au.sim{background:var(--preto)}
+.pc:hover .au{opacity:1}
+#vazio{color:var(--cinza);padding:30px 0}
+/* coluna 3: palco */
+#palco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 26px 18px;gap:14px;background:#fff;border-left:1px solid var(--claro);min-height:0}
+.quadro{position:relative;width:min(100%,calc((100vh - 110px)*.62));aspect-ratio:.62;border:var(--t,22px) solid transparent;border-image:var(--m) 48 round;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.3)}
+.quadro::after{content:'';position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.45);pointer-events:none}
+.tela{position:absolute;inset:0;overflow:hidden;background:#fff}
+.tela .arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tela svg{position:absolute;inset:0;width:100%;height:100%}
+#card{background:#fff;display:flex;align-items:center;justify-content:center}
+#card canvas{width:100%;height:100%;display:block}
+#rodape{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--cinza);width:min(100%,calc((100vh - 110px)*.62))}
+#rodape .vista{display:flex;gap:12px}
+#rodape button.on{color:var(--preto);font-weight:700}
+#rodape .esp{flex:1}
+#rodape .ico{width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+#rodape .ico:hover{background:var(--fundo);color:var(--preto)}
+#rodape svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#moldura{width:16px;height:16px;border-radius:50%;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--preto);color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:auto;min-height:100vh}
+  #palco{order:-1;border-left:0;border-bottom:1px solid var(--claro)}
+  .quadro,#rodape{width:min(100%,360px)}
+  #cats{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:14px 16px;gap:14px}
+  #cats .topo{flex-direction:row;align-items:center;margin:0 6px 0 0}
+  #cats .cat{white-space:nowrap;padding-right:0}
+  #cats .cat small,#cats .gap{display:none}
+  #listaCats{display:flex;gap:14px}
+}
+</style>
+</head>
+<body>
+<div id="app" class="hide">
+  <nav id="cats" aria-label="Categorias">
+    <div class="topo"><a href="index.html">← board</a><h1>guarda-roupa</h1></div>
+    <div id="listaCats"></div>
+  </nav>
+  <main id="pecas">
+    <div id="filtro" role="group" aria-label="Autoria">
+      <button data-f="tudo" class="on">tudo</button><button data-f="autoral">autoral</button><button data-f="outros">de outros</button>
+    </div>
+    <div id="grade"></div>
+    <p id="vazio" class="hide">nada aqui ainda</p>
+  </main>
+  <section id="palco" aria-label="Look">
+    <div class="quadro" id="quadro">
+      <div class="tela" id="boneco"><img class="arte hide" id="arte" alt=""><svg id="cena" viewBox="0 0 400 1000" preserveAspectRatio="xMidYMid meet" aria-label="Personagem vestindo o look"></svg></div>
+      <div class="tela hide" id="card"><canvas id="cardCv" width="1240" height="2000"></canvas></div>
+    </div>
+    <div id="rodape">
+      <div class="vista"><button data-v="boneco" class="on">personagem</button><button data-v="card">card</button></div>
+      <span class="esp"></span>
+      <button class="ico" id="bMoldura" title="Trocar moldura" aria-label="Trocar moldura"><span id="moldura"></span></button>
+      <button class="ico" id="bLimpar" title="Tirar tudo" aria-label="Tirar todas as peças"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="ico" id="bBaixar" title="Baixar o card (png)" aria-label="Baixar o card"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="acervo.js"></script>
+<script src="linguagem-dados.js"></script>
+<script src="motor.js"></script>
+<script>
+(()=>{'use strict';
+const ok=(()=>{ try{ return sessionStorage.getItem('dr.ok')==='1'||localStorage.getItem('dr.ok')==='1'; }catch(e){ return false; } })();
+if(!ok){ location.replace('index.html'); return; }
+const Mo=window.Motor, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=Mo.store;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2000); }
+
+/* ---------- onde cada tipo de peça veste: caixa no desenho (400×1000) ---------- */
+const SLOT={camiseta:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',moletom:'cima',jaqueta:'cima',vestido:'vestido',
+  'calça':'pernas',short:'pernas',saia:'pernas',sapato:'pes',touca:'cabeca','boné':'cabeca','chapéu':'cabeca',
+  'óculos':'olhos',colar:'pescoco',brinco:'orelha',anel:'mao',bolsa:'bolsa',cinto:'cintura','acessório':'mao2'};
+const CAIXA={ // x,y,w,h, alinhamento vertical
+  pernas:[116,468,168,452,'top'], pes:[104,868,192,122,'bottom'], vestido:[92,166,216,600,'top'], tronco:[66,164,268,340,'top'],
+  cintura:[124,462,152,40,'center'], cima:[58,156,284,380,'top'], pescoco:[158,168,84,96,'top'], bolsa:[18,500,118,140,'top'],
+  mao:[292,548,46,46,'center'], mao2:[286,500,80,96,'center'], cabeca:[118,4,164,132,'bottom'], olhos:[146,84,108,40,'center'], orelha:[246,108,30,44,'center']};
+const ORDEM=['pernas','pes','vestido','tronco','cintura','cima','pescoco','bolsa','mao','mao2','cabeca','olhos','orelha'];
+const MOLDURAS=['ouro','preta','nogueira','branca','prata','ouro-velho','carvalho','laca'];
+const TM={ouro:22,preta:12,nogueira:20,branca:14,prata:16,'ouro-velho':20,carvalho:18,laca:16};
+
+/* personagem original: manequim de traço, sem rosto */
+const CORPO=`<g fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M152 562 C140 520 132 470 136 420 L128 300 C126 250 132 205 150 186 L250 186 C268 205 274 250 272 300 L264 420 C268 470 260 520 248 562 Z"/>
+  <path d="M150 190 C120 196 104 214 100 246 L88 400 C84 450 86 510 92 548 C94 560 104 564 108 552 C110 512 110 460 118 410 L134 270"/>
+  <path d="M250 190 C280 196 296 214 300 246 L312 400 C316 450 314 510 308 548 C306 560 296 564 292 552 C290 512 290 460 282 410 L266 270"/>
+  <path d="M150 556 C146 640 150 720 156 800 C158 850 156 900 152 950 C150 966 158 974 176 974 C190 974 194 966 192 952 L194 800 C196 720 198 640 200 590 C202 640 204 720 206 800 L208 952 C206 966 210 974 224 974 C242 974 250 966 248 950 C244 900 242 850 244 800 C250 720 254 640 250 556 Z"/>
+  <path d="M184 150 L184 186 L216 186 L216 150"/>
+  <ellipse cx="200" cy="98" rx="44" ry="56"/>
+  <path d="M186 186 C192 196 208 196 214 186" fill="none"/>
+</g>`;
+
+/* ---------- peças: acervo + imagens dos boards ---------- */
+const A=(window.ACERVO||[]);
+const AU=store.get('dr.autoral',{});           // escolhas manuais de autoria
+let PECAS=[];
+function montarPecas(){
+  const out=A.map(a=>({id:a.id,titulo:a.title,cat:a.sub||'camiseta',src:a.img,thumb:a.thumb||a.img,autoralPadrao:true,foto:a.kind==='foto'}));
+  const meta=store.get('dr.boards',{list:[]}), vistos=new Set();
+  (meta.list||[]).forEach(b=>{
+    const B=Mo.imgs.hidratar(store.get('dr.board.'+b.id,{items:[]}));
+    (B.items||[]).forEach(it=>{
+      if(it.type!=='img'||it.ref||!it.src||String(it.src).startsWith('idb:')) return;
+      const k=String(it.src).length+':'+String(it.src).slice(-60); if(vistos.has(k)) return; vistos.add(k);
+      out.push({id:'b:'+b.id+':'+it.id,titulo:it.titulo||(it.mix?'peça misturada':'imagem do board “'+b.name+'”'),cat:it.mix?'camiseta':(it.cat||'roupa'),src:it.src,thumb:it.src,autoralPadrao:!!it.mix,foto:!it.mix});
+    });
+  });
+  PECAS=out;
+}
+const autoral=p=>p.id in AU?!!AU[p.id]:p.autoralPadrao;
+
+/* ---------- estado ---------- */
+const E=Object.assign({look:{},extras:[],arte:null,moldura:'ouro',vista:'boneco',cat:null,filtro:'tudo'},store.get('dr.guarda',{}));
+const salvar=()=>store.set('dr.guarda',E);
+const porId=id=>PECAS.find(p=>p.id===id);
+
+/* ---------- recorte: tira fundo liso e corta as sobras (fica em memória) ---------- */
+const REC=new Map();
+function carregar(src){ return new Promise((res,rej)=>{ const im=new Image(); if(!src.startsWith('data:')) im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+async function recorte(p){
+  if(REC.has(p.id)) return REC.get(p.id);
+  const pr=(async()=>{
+    const im=await carregar(p.src), k=Math.min(1,700/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0,c.width,c.height);
+    const W=c.width,H=c.height,d=g.getImageData(0,0,W,H),px=d.data;
+    const cantos=[0,W-1,(H-1)*W,H*W-1], transp=cantos.every(i=>px[i*4+3]<20);
+    if(!transp){
+      const bord=[]; for(let x=0;x<W;x+=3){ bord.push(x,(H-1)*W+x); } for(let y=0;y<H;y+=3){ bord.push(y*W,y*W+W-1); }
+      const med=ch=>{ const v=bord.map(i=>px[i*4+ch]).sort((a,b)=>a-b); return v[v.length>>1]; }, bg=[med(0),med(1),med(2)];
+      const dist=i=>Math.hypot(px[i*4]-bg[0],px[i*4+1]-bg[1],px[i*4+2]-bg[2]);
+      const parecidos=bord.filter(i=>dist(i)<40).length/bord.length;
+      if(parecidos>.55){ // fundo liso: apaga a partir das bordas
+        const tol=40, seen=new Uint8Array(W*H), st=[];
+        for(let x=0;x<W;x++){ st.push(x,(H-1)*W+x); } for(let y=0;y<H;y++){ st.push(y*W,y*W+W-1); }
+        while(st.length){ const i=st.pop(); if(seen[i]) continue; seen[i]=1; const dd=dist(i); if(dd>tol) continue;
+          px[i*4+3]=dd<tol*.6?0:Math.round(255*(dd-tol*.6)/(tol*.4)); const x=i%W, y=(i/W)|0;
+          if(x>0) st.push(i-1); if(x<W-1) st.push(i+1); if(y>0) st.push(i-W); if(y<H-1) st.push(i+W); }
+        g.putImageData(d,0,0);
+      }
+    }
+    // corta as sobras
+    const d2=g.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=0,y1=0;
+    for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2){ if(d2[(y*W+x)*4+3]>24){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+    if(x1<=x0||y1<=y0){ x0=0;y0=0;x1=W-1;y1=H-1; }
+    const o=document.createElement('canvas'); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+    return {url:o.toDataURL('image/png'),w:o.width,h:o.height,canvas:o};
+  })();
+  REC.set(p.id,pr); pr.catch(()=>REC.delete(p.id)); return pr;
+}
+
+/* ---------- listas ---------- */
+const nomeCat=k=>k==='roupa'?'outras roupas':k==='arte'?'arte / design':k;
+function visiveis(){ return PECAS.filter(p=>E.filtro==='tudo'||(E.filtro==='autoral')===autoral(p)); }
+function desenharCats(){
+  const v=visiveis(), ordem=[...Mo.SUBS.filter(k=>k!=='fit'&&k!=='arte'),'roupa','fit','arte'];
+  const L=$('#listaCats'); L.innerHTML='';
+  const bt=(k,n,label)=>{ const b=document.createElement('button'); b.className='cat'+(E.cat===k?' on':''); b.innerHTML=`<span>${esc(label)}</span><small>${n}</small>`; b.onclick=()=>{ E.cat=k; salvar(); desenharCats(); desenharGrade(); }; L.appendChild(b); };
+  bt(null,v.length,'tudo');
+  ordem.forEach(k=>{ const n=v.filter(p=>p.cat===k).length; if(!n) return; if(k==='fit') L.appendChild(Object.assign(document.createElement('div'),{className:'gap'})); bt(k,n,nomeCat(k)); });
+}
+function vestido(p){ return Object.values(E.look).includes(p.id)||E.extras.includes(p.id)||E.arte===p.id; }
+function desenharGrade(){
+  const G=$('#grade'); G.innerHTML='';
+  const lista=visiveis().filter(p=>!E.cat||p.cat===E.cat);
+  $('#vazio').classList.toggle('hide',lista.length>0);
+  const frag=document.createDocumentFragment();
+  lista.forEach(p=>{
+    const d=document.createElement('button'); d.className='pc'+(vestido(p)?' on':''); d.title=p.titulo+' · '+nomeCat(p.cat);
+    d.innerHTML=`<img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.titulo)}"><span class="au${autoral(p)?' sim':''}" title="${autoral(p)?'autoral — clique p/ marcar como de outros':'de outros — clique p/ marcar como autoral'}"></span>`;
+    d.onclick=e=>{ if(e.target.classList.contains('au')){ AU[p.id]=!autoral(p); store.set('dr.autoral',AU); e.target.classList.toggle('sim',autoral(p)); toast(autoral(p)?'autoral':'de outros'); if(E.filtro!=='tudo'){ desenharCats(); desenharGrade(); } return; } escolher(p); };
+    frag.appendChild(d);
+  });
+  G.appendChild(frag);
+}
+
+/* ---------- vestir ---------- */
+function escolher(p){
+  if(p.cat==='arte'){ E.arte=E.arte===p.id?null:p.id; }
+  else if(p.cat==='fit'||!SLOT[p.cat]){ E.extras=E.extras.includes(p.id)?E.extras.filter(x=>x!==p.id):[...E.extras,p.id]; }
+  else { const s=SLOT[p.cat];
+    if(E.look[s]===p.id) delete E.look[s]; else { E.look[s]=p.id; if(s==='vestido'){ delete E.look.tronco; delete E.look.pernas; } if(s==='tronco'||s==='pernas') delete E.look.vestido; } }
+  salvar(); desenharGrade(); render();
+}
+async function render(){
+  const m=E.moldura; $('#quadro').style.setProperty('--m',`url('../img/molduras/${m}.webp')`); $('#quadro').style.setProperty('--t',TM[m]+'px');
+  $('#moldura').style.backgroundImage=`url('../img/molduras/${m}.webp')`;
+  const art=E.arte&&porId(E.arte), ai=$('#arte'); if(art){ ai.src=art.src; ai.classList.remove('hide'); } else ai.classList.add('hide');
+  $$('#rodape .vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===E.vista));
+  $('#boneco').classList.toggle('hide',E.vista!=='boneco'); $('#card').classList.toggle('hide',E.vista!=='card');
+  const meu=++render.n;
+  // personagem
+  const partes=[];
+  for(const s of ORDEM){ const id=E.look[s], p=id&&porId(id); if(!p) continue;
+    try{ const r=await recorte(p); if(meu!==render.n) return; const [x,y,w,h,al]=CAIXA[s];
+      let k=Math.min(w/r.w,h/r.h); if(s==='pernas'||s==='vestido'){ k=h/r.h; if(r.w*k>w*1.5) k=w*1.5/r.w; } const iw=r.w*k, ih=r.h*k;
+      const ix=x+(w-iw)/2, iy=al==='top'?y:al==='bottom'?y+h-ih:y+(h-ih)/2;
+      partes.push(`<image href="${r.url}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"/>`);
+    }catch(e){} }
+  if(meu!==render.n) return;
+  $('#cena').innerHTML=(art?'':'<rect width="400" height="1000" fill="#fff"/>')+`<g transform="translate(0 6)">${CORPO}${partes.join('')}</g>`;
+  if(E.vista==='card') desenharCard();
+}
+render.n=0;
+
+/* ---------- card de look ---------- */
+function itensDoCard(){ return [...ORDEM.map(s=>E.look[s]).filter(Boolean),...E.extras].map(porId).filter(Boolean); }
+async function desenharCard(cv){
+  cv=cv||$('#cardCv'); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  const its=itensDoCard(); if(!its.length){ g.fillStyle='#bbb'; g.font='28px Helvetica, Arial'; g.textAlign='center'; g.fillText('escolha peças à esquerda',W/2,H/2); return; }
+  const rs=[]; for(const p of its){ try{ rs.push(p.foto&&p.cat==='fit'?await fotoInteira(p):await recorte(p)); }catch(e){} }
+  const n=rs.length, pad=W*.07; let best=null;
+  for(let cols=1;cols<=n;cols++){ const rows=Math.ceil(n/cols), cw=(W-pad*2)/cols, ch=(H-pad*2)/rows; let a=0; rs.forEach(r=>{ const q=Math.min(cw*.86/r.w,ch*.86/r.h); a+=r.w*r.h*q*q; }); if(!best||a>best.a*1.001) best={cols,cw,ch,a}; }
+  const {cols,cw,ch}=best; g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  rs.forEach((r,i)=>{ const row=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,n-row*cols), off=(cols-inRow)*cw/2, q=Math.min(cw*.86/r.w,ch*.86/r.h), w=r.w*q, h=r.h*q;
+    g.drawImage(r.canvas,pad+off+c*cw+(cw-w)/2,pad+row*ch+(ch-h)/2,w,h); });
+}
+async function fotoInteira(p){ const im=await carregar(p.src), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); return {canvas:c,w:c.width,h:c.height}; }
+
+/* ---------- controles ---------- */
+$$('#filtro button').forEach(b=>b.onclick=()=>{ E.filtro=b.dataset.f; salvar(); $$('#filtro button').forEach(x=>x.classList.toggle('on',x===b)); desenharCats(); desenharGrade(); });
+$$('#rodape .vista button').forEach(b=>b.onclick=()=>{ E.vista=b.dataset.v; salvar(); render(); });
+$('#bMoldura').onclick=()=>{ E.moldura=MOLDURAS[(MOLDURAS.indexOf(E.moldura)+1)%MOLDURAS.length]; salvar(); render(); };
+$('#bLimpar').onclick=()=>{ E.look={}; E.extras=[]; salvar(); desenharGrade(); render(); };
+$('#bBaixar').onclick=async()=>{ const c=document.createElement('canvas'); c.width=1600; c.height=2000; await desenharCard(c);
+  try{ c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='look.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); }catch(e){ toast('uma imagem bloqueou o download'); } };
+
+/* ---------- começar ---------- */
+$('#app').classList.remove('hide');
+$$('#filtro button').forEach(x=>x.classList.toggle('on',x.dataset.f===E.filtro));
+montarPecas(); desenharCats(); desenharGrade(); render();
+Mo.imgs.init().then(()=>{ montarPecas(); desenharCats(); desenharGrade(); render(); });
+})();
+</script>
+</body>
+</html>
