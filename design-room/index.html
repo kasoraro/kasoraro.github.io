@@ -163,6 +163,9 @@ svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .item .cad{position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;display:none;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .item.sel .cad{display:grid}
 .item .cad svg{width:10px;height:10px}
+.item .num{position:absolute;left:-14px;top:-14px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--azul);color:#fff;font-size:13px;font-weight:700;display:none;place-items:center;transform-origin:50% 50%;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.item.sel[data-n] .num{display:grid}
+#viewport.multi .item{cursor:copy}
 #guias{position:absolute;left:0;top:0;pointer-events:none;z-index:99999}
 #guias i{position:absolute;background:var(--magenta)}
 #viewport.caneta{cursor:crosshair}
@@ -247,6 +250,7 @@ svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 
     <nav id="ferramentas" class="vidro" aria-label="Ferramentas">
       <button class="pilula ico on" id="tSel" aria-label="Selecionar" title="Selecionar (V) — arraste no vazio para selecionar várias"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+      <button class="pilula ico" id="tMulti" aria-label="Seleção de várias peças" title="Seleção (S) — clique nas peças uma por uma, na ordem; depois organize"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 17.5l2 2 4-4.5"/></svg></button>
       <button class="pilula ico" id="tMao" aria-label="Mover a tela" title="Mover a tela (H) — ou segure espaço"><svg class="i" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 013 0v6M11 11V4a1.5 1.5 0 013 0v7M14 11V6a1.5 1.5 0 013 0v8c0 4-2.5 7-6 7s-5-2-6.5-4.5L3 13a1.5 1.5 0 012.5-1.5L8 14"/></svg></button>
       <button class="pilula ico" id="tPen" aria-label="Caneta" title="Caneta (P)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></button>
       <span class="sepv"></span>
@@ -303,7 +307,7 @@ svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stro
       <dt>trackpad</dt><dd>dois dedos: anda · pinça: zoom (troque o modo no botão do mouse)</dd>
       <dt>espaço + arrastar</dt><dd>mover a tela (ou botão do meio/direito, ou ferramenta mão H)</dd>
       <dt>Ctrl + / Ctrl −</dt><dd>zoom · Shift+1: ver tudo · Shift+2: ir para a seleção · Ctrl+0: ver tudo</dd>
-      <dt>V · H · P</dt><dd>selecionar · mão · caneta</dd>
+      <dt>V · S · H · P</dt><dd>selecionar · seleção de várias (clique uma por uma, na ordem) · mão · caneta</dd>
       <dt>N · T · R · C · F</dt><dd>nota · texto · retângulo · círculo · frame</dd>
       <dt>clique / Shift+clique</dt><dd>seleciona / soma à seleção · arrastar no vazio: caixa de seleção · Ctrl+A: tudo</dd>
       <dt>Alt + arrastar</dt><dd>duplica enquanto arrasta · segure Alt também para soltar sem ímã</dd>
@@ -387,7 +391,7 @@ function init(){
       card.innerHTML=`<div class="foto"><img loading="lazy" src="${a.thumb}" alt="">
           <span class="dots">${a.colors.slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}</span></div>
         <h3>${esc(a.title)}</h3><p>${esc(a.cat)}</p>
-        <button type="button" class="marca-sel" title="Marcar para colocar várias de uma vez" aria-label="Marcar ${esc(a.title)}" aria-pressed="${marked.has(a.id)}">${ICON_OK}</button>`;
+        <button type="button" class="marca-sel" title="Marcar para colocar várias de uma vez" aria-label="Marcar ${esc(a.title)}" aria-pressed="${marked.has(a.id)}">${marked.has(a.id)?'<b style="font-size:11px">'+([...marked].indexOf(a.id)+1)+'</b>':ICON_OK}</button>`;
       card.addEventListener('dragstart',e=>{
         const ids = marked.has(a.id) && marked.size>1 ? [...marked] : [a.id];
         e.dataTransfer.setData('text/dr-items', JSON.stringify(ids)); e.dataTransfer.effectAllowed='copy';
@@ -463,8 +467,9 @@ function init(){
   const vp=$('#viewport'), world=$('#world'), ctxBar=$('#ctx');
   const els=new Map(); const sel=new Set();
   let tool='sel', spaceDown=false;
-  function setTool(t){ tool=t; $('#tSel').classList.toggle('on',t==='sel'); $('#tMao').classList.toggle('on',t==='mao'); $('#tPen').classList.toggle('on',t==='pen');
-    vp.classList.toggle('mao',t==='mao'); vp.classList.toggle('caneta',t==='pen'); if(t==='pen') setSel([]); }
+  function setTool(t){ tool=t; $('#tSel').classList.toggle('on',t==='sel'); $('#tMulti').classList.toggle('on',t==='multi'); $('#tMao').classList.toggle('on',t==='mao'); $('#tPen').classList.toggle('on',t==='pen');
+    vp.classList.toggle('mao',t==='mao'); vp.classList.toggle('caneta',t==='pen'); vp.classList.toggle('multi',t==='multi'); if(t==='pen') setSel([]); }
+  $('#tMulti').onclick=()=>{ if(tool==='multi'){ setTool('sel'); return; } setTool('multi'); toast('clique nas camisetas que quer, na ordem — depois “organizar”'); };
   $('#tSel').onclick=()=>setTool('sel'); $('#tMao').onclick=()=>setTool('mao'); $('#tPen').setAttribute('data-menu','1');
   $('#tPen').onclick=e=>{ if(tool!=='pen'){ setTool('pen'); toast('caneta: clique de novo no botão para cor e espessura · Esc sai'); return; }
     menu(e.currentTarget,[{cores:PALETA,fn:c=>{ pen.color=c; }},['fino','',()=>pen.w=2],['médio','',()=>pen.w=4],['grosso','',()=>pen.w=10],'-',['sair da caneta','Esc',()=>setTool('sel')]]); };
@@ -477,7 +482,7 @@ function init(){
   setNav(nav);
   $('#bNav').onclick=()=>{ setNav(nav==='mouse'?'trackpad':'mouse'); toast(nav==='mouse'?'modo mouse: a roda dá zoom':'modo trackpad: dois dedos andam, pinça dá zoom'); };
 
-  function applyView(){ const v=B.view; world.querySelectorAll('.ftitle').forEach(t=>t.style.transform=`scale(${1/v.z})`); world.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`; $('#zoomlbl').textContent=Math.round(v.z*100)+'%'; drawDots(); placeCtx(); miniSoon(); }
+  function applyView(){ const v=B.view; world.querySelectorAll('.ftitle').forEach(t=>t.style.transform=`scale(${1/v.z})`); world.querySelectorAll('.num').forEach(t=>t.style.transform=`scale(${1/v.z})`); world.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`; $('#zoomlbl').textContent=Math.round(v.z*100)+'%'; drawDots(); placeCtx(); miniSoon(); }
   /* minimapa */
   let miniRaf=0; function miniSoon(){ if(!miniRaf) miniRaf=requestAnimationFrame(()=>{ miniRaf=0; drawMini(); }); }
   let miniMap=null;
@@ -574,7 +579,7 @@ function init(){
   function addPieces(ids, at){
     if(!ids.length) return; snap();
     const made=ids.filter(id=>byId[id]).map(id=>addItem(pieceItem(byId[id],'img'), at||center(), {noSnap:true,batch:true}));
-    renderAll(); setSel(made.map(i=>i.id)); arrange(made, at||center(), true); save();
+    renderAll(); setSel(made.map(i=>i.id)); arrange(made, at||center(), true, true); save();
     toast(made.length+' peça'+(made.length>1?'s':'')+' no board');
   }
   function addSwatch(c,at){ return addItem({type:'swatch', color:c, w:120, h:150},at); }
@@ -606,7 +611,7 @@ function init(){
     else if(it.type==='frame') inner=`<div class="frame"></div><div class="ftitle"></div>`;
     else if(it.type==='shape') inner=`<svg class="forma" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${SHAPES[it.shape]||SHAPES.rect}"/></svg>`;
     else if(it.type==='draw') inner=`<svg class="traco" viewBox="0 0 ${it.ow} ${it.oh}" preserveAspectRatio="none"><path d="${it.d}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    return inner+'<span class="cad" title="travado"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="h br" data-h="br"></span><span class="h rot" data-h="rot"></span>';
+    return inner+'<span class="num"></span><span class="cad" title="travado"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="h br" data-h="br"></span><span class="h rot" data-h="rot"></span>';
   }
   function styleEl(el,it){
     el.style.width=it.w+'px'; el.style.height=it.h+'px'; el.style.zIndex=it.z;
@@ -631,19 +636,21 @@ function init(){
       styleEl(el,it); world.appendChild(el); els.set(it.id,el);
     });
     for(const id of [...sel]) if(!els.has(id)) sel.delete(id);
-    $('#empty').classList.toggle('hide',B.items.length>0); applyView(); drawCtx();
+    $('#empty').classList.toggle('hide',B.items.length>0); applyView(); refreshSel();
   }
   function setSel(ids){ sel.clear(); ids.forEach(i=>sel.add(i)); refreshSel(); }
   function toggleSel(id){ sel.has(id)?sel.delete(id):sel.add(id); refreshSel(); }
-  function refreshSel(){ B.items.forEach(it=>{ const el=els.get(it.id); if(el){ el.classList.toggle('sel',sel.has(it.id)); el.classList.toggle('unico',sel.size===1); } }); drawCtx(); }
+  function selOrdered(){ return [...sel].map(get).filter(Boolean); }
+  function refreshSel(){ const ord=[...sel]; B.items.forEach(it=>{ const el=els.get(it.id); if(el){ const n=ord.indexOf(it.id);
+      if(sel.size>1&&n>=0){ el.dataset.n=n+1; const s=el.querySelector('.num'); s.textContent=n+1; s.style.transform=`scale(${1/B.view.z})`; } else delete el.dataset.n; el.classList.toggle('sel',sel.has(it.id)); el.classList.toggle('unico',sel.size===1); } }); drawCtx(); }
 
   /* ---------- organizar lado a lado ---------- */
-  function arrange(items, anchor, centerOn){
+  function arrange(items, anchor, centerOn, keep){
     items=(items||selItems()).filter(i=>i.type!=='frame'&&!i.locked); if(!items.length){ items=B.items.filter(i=>i.type!=='frame'&&!i.locked); }
     if(items.length<1) return;
     const H=Math.round(items.reduce((s,i)=>s+i.h,0)/items.length) || 300, gap=Math.round(H*.12)+16;
     // tudo com a mesma altura, sem rotação, na ordem da esquerda para a direita
-    const list=[...items].sort((a,b)=>(a.y+a.h/2>b.y+b.h/2+H*.6)-(b.y+b.h/2>a.y+a.h/2+H*.6)||a.x-b.x||0);
+    const list=keep?[...items]:[...items].sort((a,b)=>(a.y+a.h/2>b.y+b.h/2+H*.6)-(b.y+b.h/2>a.y+a.h/2+H*.6)||a.x-b.x||0);
     const widths=list.map(i=>i.type==='img'||i.type==='swatch'?i.w*H/i.h:Math.min(H*1.2,i.w*H/i.h));
     const total=widths.reduce((s,w)=>s+w,0)+gap*(list.length-1);
     const rowsN=Math.max(1,Math.round(Math.sqrt(total/(H*2.6)))); const target=total/rowsN;
@@ -652,14 +659,19 @@ function init(){
     const b=bounds(items); let startX=b.x0, startY=b.y0;
     const blockW=Math.max(...rows.map(r=>r.reduce((s,k)=>s+widths[k],0)+gap*(r.length-1))), blockH=rows.length*H+(rows.length-1)*gap;
     if(centerOn){ startX=anchor.x-blockW/2; startY=anchor.y-blockH/2; }
+    else { // se o bloco organizado cair em cima de outras peças, leva para um espaço livre ao lado
+      const ids=new Set(items.map(i=>i.id)), others=B.items.filter(i=>!ids.has(i.id)&&i.type!=='frame');
+      const hits=x=>others.some(o=>{ const q=bounds([o]); return q.x1>x&&q.x0<x+blockW&&q.y1>startY&&q.y0<startY+blockH; });
+      if(hits(startX)){ const ob=bounds(others); startX=ob.x1+gap*2; }
+    }
     items.forEach(i=>{ const el=els.get(i.id); if(el){ el.classList.add('anim'); } });
     rows.forEach((r,ri)=>{ const rowW=r.reduce((s,k)=>s+widths[k],0)+gap*(r.length-1); let x=startX+(blockW-rowW)/2;
       r.forEach(k=>{ const it=list[k]; it.rot=0; it.h=H; it.w=widths[k]; it.x=x; it.y=startY+ri*(H+gap); x+=widths[k]+gap; styleEl(els.get(it.id),it); }); });
     setTimeout(()=>{ items.forEach(i=>{ const el=els.get(i.id); if(el) el.classList.remove('anim'); }); placeCtx(); },480);
     placeCtx(); save();
   }
-  $('#bOrg').onclick=()=>{ const it=selItems().filter(i=>i.type!=='frame'); if(it.length<2 && B.items.length<2){ toast('selecione duas ou mais peças'); return; }
-    snap(); const alvo=it.length>1?it:B.items.filter(i=>i.type!=='frame'&&!i.locked); arrange(alvo); setSel(alvo.map(i=>i.id)); toast('organizado'); setTimeout(()=>fit(selItems()),500); };
+  $('#bOrg').onclick=()=>{ const it=selOrdered().filter(i=>i.type!=='frame'); if(it.length<2){ setTool('multi'); toast('primeiro clique nas camisetas que quer organizar (ex.: só 4), depois em organizar'); return; }
+    snap(); arrange(it,null,false,true); toast(it.length+' peças organizadas na ordem que você clicou'); setTimeout(()=>fit(selItems()),500); };
 
   /* ---------- barra contextual ---------- */
   const PALETA=['#111111','#ffffff','#ff2a9d','#5a22e0','#2b3cff','#c9f4ff','#e4f20b','#e6e6e6'];
@@ -678,7 +690,7 @@ function init(){
     const it=items.length===1?items[0]:null, allLocked=items.every(i=>i.locked), grouped=items.length>1&&items.every(i=>i.g&&i.g===items[0].g);
     let h='';
     if(!it){ h+=`<span class="info">${items.length} selecionadas</span><button class="pilula preta" data-k="org">organizar lado a lado</button><button class="pilula" data-k="row">em linha</button>${ib('align','Alinhar e distribuir')}`;
-      h+=`<button class="pilula" data-k="${grouped?'ungroup':'group'}">${grouped?'desagrupar':'agrupar'}</button>`; }
+      h+=`<button class="pilula" data-k="${grouped?'ungroup':'group'}">${grouped?'desagrupar':'agrupar'}</button><button class="pilula" data-k="clear">limpar seleção</button>`; }
     if(it&&it.type==='pattern') h+='<button class="pilula" data-k="ts-">padrão −</button><button class="pilula" data-k="ts+">padrão +</button>';
     if(it&&['note','text','shape','draw','frame'].includes(it.type)) h+=`<button class="pilula ico" data-k="cor" data-menu="1" title="Cor" aria-label="Cor"><span style="width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.2);background:${it.type==='shape'||it.type==='frame'?(it.fill||'#fff'):(it.color||'#111')}"></span></button>`;
     if(it&&it.type==='draw') h+='<button class="pilula" data-k="sw-">traço −</button><button class="pilula" data-k="sw+">traço +</button>';
@@ -725,8 +737,9 @@ function init(){
     else if(k==='ts+'||k==='ts-'){ snap(); it.ts=Math.max(.1,Math.min(6,it.ts*(k==='ts+'?1.25:.8))); styleEl(els.get(it.id),it); save(); }
     else if(k==='sw+'||k==='sw-'){ snap(); it.sw=Math.max(1,Math.min(60,it.sw*(k==='sw+'?1.4:.7))); styleEl(els.get(it.id),it); save(); }
     else if(k==='mix') openMixer(it.ref);
-    else if(k==='org'){ snap(); arrange(items); }
-    else if(k==='row'){ snap(); arrangeRow(free.filter(i=>i.type!=='frame')); }
+    else if(k==='org'){ snap(); arrange(selOrdered(),null,false,true); }
+    else if(k==='row'){ snap(); arrangeRow(selOrdered().filter(i=>i.type!=='frame'&&!i.locked)); }
+    else if(k==='clear'){ setSel([]); }
     else if(k==='align') menu(btn,[['alinhar à esquerda','',()=>align('l')],['centralizar na horizontal','',()=>align('cx')],['alinhar à direita','',()=>align('r')],'-',
         ['alinhar no topo','',()=>align('t')],['centralizar na vertical','',()=>align('cy')],['alinhar embaixo','',()=>align('b')],'-',
         ['distribuir na horizontal','',()=>align('dh')],['distribuir na vertical','',()=>align('dv')]]);
@@ -744,7 +757,7 @@ function init(){
   }
   function arrangeRow(items){
     const H=Math.round(items.reduce((s,i)=>s+i.h,0)/items.length), gap=Math.round(H*.12)+16, b=bounds(items);
-    const list=[...items].sort((a,c)=>a.x-c.x); let x=b.x0; const y=(b.y0+b.y1)/2-H/2;
+    const list=[...items]; let x=b.x0; const y=(b.y0+b.y1)/2-H/2;
     list.forEach(it=>{ const el=els.get(it.id); el.classList.add('anim'); it.rot=0; it.w=it.w*H/it.h; it.h=H; it.x=x; it.y=y; x+=it.w+gap; styleEl(el,it); });
     setTimeout(()=>{ list.forEach(i=>els.get(i.id).classList.remove('anim')); placeCtx(); },480); save();
   }
@@ -788,7 +801,7 @@ function init(){
     }
     if(itemEl){
       const id=itemEl.dataset.id;
-      if(e.shiftKey||e.ctrlKey||e.metaKey){ const grp=groupOf(id); const on=sel.has(id); grp.forEach(x=>on?sel.delete(x):sel.add(x)); refreshSel(); mode=null; return; }
+      if(tool==='multi'||e.shiftKey||e.ctrlKey||e.metaKey){ const grp=groupOf(id); const on=sel.has(id); grp.forEach(x=>on?sel.delete(x):sel.add(x)); refreshSel(); mode=null; return; }
       if(!sel.has(id)) setSel(expand([id]));
       const it=get(id), w=toWorld(e.clientX,e.clientY);
       if(it.locked){ mode=null; return; }
@@ -803,7 +816,7 @@ function init(){
       mode='move'; st={w, orig:moving.map(i=>({i,x:i.x,y:i.y})), moved:false, b:bounds(moving), others:otherBounds(ex).slice(0,400)};
       world.appendChild(guias);
     } else {
-      mode='laco'; st={w:toWorld(e.clientX,e.clientY), add:e.shiftKey||e.ctrlKey||e.metaKey, base:new Set(sel), sx:e.clientX, sy:e.clientY};
+      mode='laco'; st={w:toWorld(e.clientX,e.clientY), add:tool==='multi'||e.shiftKey||e.ctrlKey||e.metaKey, base:new Set(sel), sx:e.clientX, sy:e.clientY};
       if(!st.add) setSel([]);
       vp.appendChild(laco); Object.assign(laco.style,{left:'0',top:'0',width:'0',height:'0'});
     }
@@ -826,7 +839,8 @@ function init(){
       B.items.forEach(it=>{ if(it.locked) return; const b=bounds([it]);
         if(it.type==='frame'){ if(b.x0>=bx0&&b.x1<=bx1&&b.y0>=by0&&b.y1<=by1) hit.push(it.id); }   // frame só entra se estiver inteiro dentro
         else if(b.x1>bx0&&b.x0<bx1&&b.y1>by0&&b.y0<by1) hit.push(it.id); });
-      expand(hit).forEach(i=>sel.add(i)); refreshSel(); return;
+      const H0=hit.map(get).filter(Boolean).sort((a,b)=>(Math.round((a.y+a.h/2)/200)-Math.round((b.y+b.h/2)/200))||(a.x-b.x)).map(i=>i.id);
+      expand(H0).forEach(i=>sel.add(i)); refreshSel(); return;
     }
     if(mode==='move'){ let dx=w.x-st.w.x, dy=w.y-st.w.y; if(Math.abs(dx)+Math.abs(dy)>.5) st.moved=true;
       [dx,dy]=snapMove(dx,dy,e);
@@ -947,6 +961,7 @@ function init(){
     else if(e.key==='Escape'){ if(tool!=='sel') setTool('sel'); setSel([]); closeMenu(); }
     else if(k==='o') $('#bOrg').click();
     else if(k==='v') setTool('sel');
+    else if(k==='s') $('#tMulti').click();
     else if(k==='h') setTool('mao');
     else if(k==='p') setTool('pen');
     else if(k==='n') $('#bNote').click();

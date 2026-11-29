@@ -19,6 +19,9 @@ O QUE TEM
 - Vários boards, desfazer (Ctrl+Z), exportar PNG e salvar/abrir .json.
 
 SELECIONAR E ORGANIZAR
+- ferramenta Seleção (ícone de quadradinhos com check, tecla S): clique nas peças
+  que quer, uma por uma — cada uma ganha um número (1, 2, 3...) — e depois em
+  "organizar lado a lado" ou "em linha": só elas são organizadas, nessa ordem
 - clique numa peça do board: seleciona · Shift/Ctrl+clique: soma à seleção
 - arraste no fundo vazio: caixa de seleção · Ctrl+A: seleciona tudo
 - com várias selecionadas: "organizar lado a lado" (grade) ou "em linha"
