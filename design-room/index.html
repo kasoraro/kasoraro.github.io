@@ -79,6 +79,7 @@ svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .item .vec svg{width:100%;height:100%;display:block;overflow:visible}
 #search{height:32px;border:1px solid var(--preto);border-radius:20px;padding:0 14px;outline:none;background:var(--branco);width:100%}
 #search:focus{box-shadow:0 0 0 3px var(--gelo)}
+.rotulo-chips{flex:none;align-self:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#999;padding-right:2px}
 .linha-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .linha-chips::-webkit-scrollbar{display:none}
 .linha-chips button.etiqueta:hover{background:#d6d6d6}
@@ -254,6 +255,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <label class="hide" for="search">buscar</label>
       <input id="search" type="search" placeholder="buscar peça, cor (#ff..), coleção">
       <div class="linha-chips" id="cats"></div>
+      <div class="linha-chips" id="estampas"></div>
       <div class="linha-chips" id="groups"></div>
     </div>
     <div id="grid"></div>
@@ -278,6 +280,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <span class="sep"></span>
       <a class="pilula" href="arquivo.html" title="Arquivo: tudo que foi produzido + ferramentas de escrever, fundir e misturar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M10 11h4"/></svg>arquivo</a>
       <span class="sep"></span>
+      <button class="pilula" id="bTrazer" title="Trazer imagens do Pinterest, Instagram, Miro…"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>trazer</button>
       <button class="pilula" id="bCats" title="Separa tudo em frames: roupa, fit e arte (com seleção, só as selecionadas)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/></svg>separar</button>
       <button class="pilula" id="bLook" title="Montar um card de look com as selecionadas (L)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><rect x="7" y="6" width="4" height="5"/><rect x="13" y="6" width="4" height="5"/><rect x="7" y="13" width="4" height="5"/><rect x="13" y="13" width="4" height="5"/></svg>card</button>
       <button class="pilula" id="bOrg" title="Organizar as selecionadas lado a lado (O)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="7"/><rect x="10" y="4" width="5" height="7"/><rect x="17" y="4" width="4" height="7"/><rect x="3" y="14" width="5" height="7"/><rect x="10" y="14" width="5" height="7"/></svg>organizar</button>
@@ -341,15 +344,18 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 
 <div id="toast" role="status"></div>
 <div id="menu" class="menu vidro hide" role="menu"></div>
-<div id="miroAjuda" class="hide" role="dialog" aria-label="Trazer imagens do Miro"><div class="caixa vidro">
+<div id="miroAjuda" class="hide" role="dialog" aria-label="Trazer imagens de outros sites"><div class="caixa vidro">
   <button class="pilula ico fechar" aria-label="Fechar" onclick="this.closest('#miroAjuda').classList.add('hide')"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3>trazer imagens do miro</h3>
-  <p>O Ctrl+C normal do Miro guarda as imagens num formato fechado, que só o próprio Miro lê. Dois jeitos que funcionam:</p>
+  <h3>trazer imagens</h3>
+  <p><b>Pinterest, Instagram ou qualquer site</b> — uma vez só, arraste este botão pra sua barra de favoritos:</p>
+  <p style="text-align:center;margin:14px 0"><a id="bmk" class="pilula preta" href="#" onclick="return false" title="Arraste pra barra de favoritos">→ design room</a></p>
   <ol>
-    <li><b>Várias imagens separadas:</b> no Miro, copie as imagens pra um board novo e vazio → menu do board › <i>Board › Export/Save as backup</i> (arquivo <code>.rtb</code>) → arraste o <code>.rtb</code> aqui. Cada imagem entra separada, em grade.</li>
-    <li><b>Tudo numa imagem só:</b> selecione no Miro e aperte <b>Ctrl+Shift+C</b> (copiar como imagem) → volte aqui e Ctrl+V.</li>
+    <li>Abra a pasta do Pinterest (ou o perfil do Instagram, ou qualquer página) e clique no favorito <b>→ design room</b>.</li>
+    <li>Ele rola a página sozinho, junta as imagens, já chuta a categoria pelo título de cada pin (calça, sapato, jaqueta…) e baixa um <code>.txt</code>.</li>
+    <li>Arraste o <code>.txt</code> aqui no board. As imagens entram em grade, com categoria. Pasta com “design” no nome entra como arte.</li>
   </ol>
-  <p class="nota">Também dá pra arrastar várias fotos de uma pasta ou um .zip de imagens de uma vez.</p>
+  <p><b>Miro</b> — me mande o link do board no chat que eu gero o <code>.txt</code> (os links do Miro vencem em ~45 min). Ou, no plano pago, baixe o backup <code>.rtb</code> e arraste aqui.</p>
+  <p class="nota">Também dá pra arrastar fotos de uma pasta, um .zip, ou arrastar uma imagem direto de outra aba.</p>
 </div></div>
 <div id="ajuda" class="hide" role="dialog" aria-modal="true" aria-labelledby="ajudaT">
   <div class="box">
@@ -432,8 +438,9 @@ function init(){
     chip(c,'todos',A.length,!fCat&&!fTipo,()=>{fCat=null;fTipo=null;drawChips();drawGrid();});
     Mo.SUBS.filter(k=>A.some(a=>a.sub===k)).forEach(k=>chip(c,Mo.subNome(k),A.filter(a=>a.sub===k).length,fTipo===k,()=>{fTipo=fTipo===k?null:k;drawChips();drawGrid();}));
     if(Mo.L.favs.length) chip(c,'★ favoritas',Mo.L.favs.filter(id=>byId[id]).length,fCat==='★',()=>{fCat=fCat==='★'?null:'★';drawChips();drawGrid();});
-    cats.forEach(k=>chip(c,k,A.filter(a=>a.cat===k).length,fCat===k,()=>{fCat=fCat===k?null:k;drawChips();drawGrid();}));
-    const g=$('#groups'); g.innerHTML='';
+    const e=$('#estampas'); e.innerHTML='<span class="rotulo-chips">estampa</span>';
+    cats.filter(k=>!['Arte / design','Roupa','Fit'].includes(k)).forEach(k=>chip(e,k,A.filter(a=>a.cat===k).length,fCat===k,()=>{fCat=fCat===k?null:k;drawChips();drawGrid();}));
+    const g=$('#groups'); g.innerHTML='<span class="rotulo-chips">coleção</span>';
     groups.forEach(k=>chip(g,k,null,fGroup===k,()=>{fGroup=fGroup===k?null:k;drawChips();drawGrid();}));
   }
   function filtered(){
@@ -443,7 +450,7 @@ function init(){
   /* ---- abas do acervo: peças · símbolos · padrões · frases (vêm do arquivo) ---- */
   const Mo=window.Motor; let aba='pecas';
   $$('.abas-ac button').forEach(b=>b.onclick=()=>{ aba=b.dataset.aba; $$('.abas-ac button').forEach(x=>x.classList.toggle('on',x===b));
-    $('#cats').classList.toggle('hide',aba!=='pecas'); $('#groups').classList.toggle('hide',aba!=='pecas'); $('#detail').classList.add('hide');
+    $('#cats').classList.toggle('hide',aba!=='pecas'); $('#groups').classList.toggle('hide',aba!=='pecas'); $('#estampas').classList.toggle('hide',aba!=='pecas'); $('#detail').classList.add('hide');
     $('#search').placeholder=aba==='pecas'?'buscar peça, cor (#ff..), coleção':aba==='simbolos'?'buscar símbolo por nome ou número':aba==='padroes'?'buscar padrão':'buscar frase';
     drawGrid(); drawLote(); });
   function dragObj(el,obj){ el.draggable=true; el.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/dr-obj',JSON.stringify(obj)); e.dataTransfer.effectAllowed='copy'; }); }
@@ -1234,6 +1241,8 @@ function init(){
     return out;
   }
   function avisoMiro(){ $('#miroAjuda').classList.remove('hide'); }
+  $('#bmk').href='javascript:'+encodeURIComponent("(async()=>{const G=[['jaqueta',/jaquet|jacket|blazer|casaco|\\bcoat\\b|parka|bomber|corta.?vento|windbreaker|puffer/],['moletom',/moletom|hoodie|sweatshirt|crewneck|su[e\u00e9]ter|sweater|tricot|cardigan/],['regata',/regata|tank ?top|singlet/],['camiseta',/camiseta|t-?shirt|\\btee\\b|baby ?look|longsleeve|manga longa|jersey/],['camisa',/camisa|button.?(up|down)|\\bshirt\\b|polo/],['cal\u00e7a',/cal[\u00e7c]a|jeans|pants|trousers|cargo|denim/],['short',/shorts?\\b|bermuda/],['saia',/saia|skirt/],['vestido',/vestido|dress/],['sapato',/sapato|t[e\u00ea]nis|sneaker|shoe|\\bbotas?\\b|boots?\\b|loafer|chinelo|sand[a\u00e1]lia|sandal|\\bmules?\\b|clog/],['touca',/touca|beanie|gorro|balaclava/],['bon\u00e9',/bon[e\u00e9]|\\bcap\\b|trucker/],['chap\u00e9u',/chap[e\u00e9]u|\\bhats?\\b|bucket/],['\u00f3culos',/[o\u00f3]culos|sunglass|glasses|shades/],['anel',/\\ban[e\u00e9]is\\b|\\banel\\b|\\brings?\\b/],['colar',/colar|necklace|corrente|\\bchains?\\b|pingente|pendant/],['brinco',/brincos?|earrings?|piercing/],['bolsa',/bolsa|\\bbags?\\b|backpack|mochila|tote|purse|pochete/],['cinto',/cinto|\\bbelt\\b/],['fit',/outfit|\\bfits?\\b|\\blooks?\\b|street ?style|lookbook|editorial/]];const pg=(location.pathname+' '+document.title).toLowerCase();const def=/design|arte|\\bart\\b|graphic|gr[a\u00e1]fic|poster|logo|tipogra|typo|ilustra/.test(pg)?'arte':/\\bfits?\\b|look|outfit|style/.test(pg)?'fit':'roupa';const V=new Map();const big=u=>u.replace(/\\/\\d+x(\\d+)?\\//,'/736x/');const col=()=>document.querySelectorAll('img').forEach(i=>{let u=i.currentSrc||i.src;if(!/^https?:/.test(u))return;const r=i.getBoundingClientRect();if(Math.max(r.width,i.naturalWidth||0)<120||Math.max(r.height,i.naturalHeight||0)<120)return;if(/pinimg\\.com/.test(u))u=big(u);if(!V.has(u)){const a=i.closest('a');V.set(u,[i.alt,a&&a.getAttribute('aria-label'),a&&a.title].filter(Boolean).join(' '));}});const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;top:16px;right:16px;background:#111;color:#fff;font:600 13px Helvetica,Arial;padding:12px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.3)';document.body.appendChild(box);let parado=0;const t0=Date.now();while(parado<4&&V.size<300&&Date.now()-t0<90000){col();const a=V.size;box.textContent='design room: juntando imagens\u2026 '+a;scrollBy(0,innerHeight*.85);await new Promise(r=>setTimeout(r,1000));col();parado=V.size===a?parado+1:0;}const L=[...V].map(([u,t])=>{const s=(t||'').toLowerCase();const g=G.find(([,re])=>re.test(s));return(g?g[0]:def)+' '+u;});const txt=L.join('\\n');try{await navigator.clipboard.writeText(txt);}catch(e){}const b=new Blob([txt],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='design-room-'+(location.pathname.split('/').filter(Boolean).pop()||'imagens')+'.txt';document.body.appendChild(a);a.click();box.textContent=L.length+' imagens \u00b7 baixei o .txt \u2014 arraste ele no board do design room';setTimeout(()=>box.remove(),9000);})();");
+  $('#bTrazer').onclick=avisoMiro;
   function readImg(file,at){
     const fr=new FileReader();
     fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const m=1200, s=Math.min(1,m/Math.max(im.width,im.height)), c=document.createElement('canvas');

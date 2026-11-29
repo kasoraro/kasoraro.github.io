@@ -175,6 +175,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 .pk .estrela{top:8px;left:auto;right:8px}
 #favBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-6px 0 16px}
 @media (max-width:900px){ #dvMix{display:none} .dupla,#mix{grid-template-columns:minmax(0,1fr)} #detalhe{left:16px;right:16px;width:auto} }
+.rotulo-chips{flex:none;align-self:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#999;padding:0 2px 0 8px}
 </style>
 </head>
 <body>
@@ -683,7 +684,7 @@ $('#impIn').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().the
 /* ================= PEÇAS ================= */
 const A=window.ACERVO||[];
 const TIPOS={}; Mo.SUBS.filter(k=>A.some(a=>a.sub===k)).forEach(k=>TIPOS[Mo.subNome(k)]=k); const pCats=['todos','★ favoritas',...Object.keys(TIPOS),...new Set(A.map(a=>a.cat))]; let pCat='todos', pQ='';
-function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); const n=k==='todos'?A.length:k==='★ favoritas'?L.favs.filter(id=>A.some(a=>a.id===id)).length:(TIPOS[k]?A.filter(a=>a.sub===TIPOS[k]).length:A.filter(a=>a.cat===k).length); b.innerHTML=`${esc(k)} <small>${n}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; c.appendChild(b); });
+function desenharPec(){ const c=$('#pCats'); c.innerHTML=''; pCats.forEach(k=>{ const b=document.createElement('button'); b.className='etiqueta'+(pCat===k?' on':''); const n=k==='todos'?A.length:k==='★ favoritas'?L.favs.filter(id=>A.some(a=>a.id===id)).length:(TIPOS[k]?A.filter(a=>a.sub===TIPOS[k]).length:A.filter(a=>a.cat===k).length); b.innerHTML=`${esc(k)} <small>${n}</small>`; b.onclick=()=>{pCat=k;desenharPec();}; if(k===Object.keys(TIPOS)[0]||k===pCats[2+Object.keys(TIPOS).length]){ const r=document.createElement('span'); r.className='rotulo-chips'; r.textContent=k===Object.keys(TIPOS)[0]?'peça':'estampa · coleção'; c.appendChild(r); } c.appendChild(b); });
   const g=$('#pecGrid'); g.innerHTML=''; const q=pQ.toLowerCase();
   A.filter(a=>(pCat==='todos'||(pCat==='★ favoritas'?Mo.isFav(a.id):TIPOS[pCat]?a.sub===TIPOS[pCat]:a.cat===pCat))&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q))).forEach(a=>{
     const b=document.createElement('button'); b.type='button'; b.className='pk'; b.innerHTML=`<div class="q"><img loading="lazy" src="${a.thumb}" alt=""></div><b>${esc(a.title)}</b><small>${esc(a.cat)} · ${esc(a.group)}</small><span class="estrela${Mo.isFav(a.id)?' on':''}" role="button" tabindex="0" title="Favoritar" aria-label="Favoritar ${esc(a.title)}" aria-pressed="${Mo.isFav(a.id)}">★</span>`;
