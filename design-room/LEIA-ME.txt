@@ -64,7 +64,9 @@ ATALHOS
 TROCAR A SENHA
 Abra o console do navegador (F12) e rode:
   crypto.subtle.digest('SHA-256', new TextEncoder().encode('NOVA_SENHA')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))
-Copie o resultado e troque o valor de PASS_HASH no index.html.
+Copie o resultado e troque o valor de PASS_HASH no index.html e no arquivo.html
+(os dois precisam ter o mesmo valor). Use uma senha longa: o hash fica público
+e uma senha curta pode ser descoberta por tentativa.
 
 SOBRE SER SECRETA
 A página não aparece no menu, pede senha e avisa o Google para não indexar.
