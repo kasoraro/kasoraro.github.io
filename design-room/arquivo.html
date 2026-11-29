@@ -126,7 +126,10 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 .pc small{font-size:10.5px;font-style:italic;color:#555}
 #mix{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 #mixPrev{background:var(--fundo);position:relative}
-#mixPrev svg{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto}
+#mix>div:first-child{position:sticky;top:70px;align-self:start}
+#mixPrev{display:grid}
+#mixPrev>div{grid-area:1/1}
+#mixPrev svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);margin:0 auto}
 .camada{border:1px solid var(--cinza-claro);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .camada.on{border-color:var(--preto)}
 .camada .topo{display:flex;align-items:center;gap:8px}
@@ -306,7 +309,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
         <div class="lado">
           <div class="titulo"><h2>mistura</h2><span>até 3 camadas</span></div>
           <div id="mixCamadas" class="lado"></div>
-          <div class="linha"><button class="botao" id="mAdd">+ camada</button><button class="botao" id="mSorte">misturar ao acaso</button></div>
+          <div class="linha"><button class="botao" id="mAdd">+ camada</button><button class="botao cheio" id="mSorte" title="Troca padrões, frases e paleta — mantém os textos">gerar ao acaso</button></div>
           <div class="linha"><label class="campo">fundo <input type="color" id="mFundo" value="#ffffff"></label></div>
           <div class="titulo" style="margin:4px 0 0"><h2>texto e estampas na peça</h2><span id="mkVista"></span></div>
           <div id="marcas" class="lado"></div>
@@ -557,7 +560,9 @@ function desenharPadGrid(){ const g=$('#padGrid'); g.innerHTML='';
 if(!M.layers.length) M.layers=[novaCamada({id:'bolhas',cor:'#2b3cff'}),novaCamada({tipo:'simbolo',id:(BASE[39]||BASE[0]).id,cor:'#ff2a9d',esc:.6,gap:60,arr:'meio'})];
 function renderMix(m,W,H){ return Mo.renderMix(m,W,H); }
 function mixSVG(){ return Mo.mixSVG(M,verMix); }
-function desenharMix(){ $('#mixPrev').innerHTML=mixSVG().svg; }
+let mixRaf=0;
+function desenharMix(){ if(mixRaf) return; mixRaf=requestAnimationFrame(()=>{ mixRaf=0; const box=$('#mixPrev'); const n=document.createElement('div'); n.innerHTML=mixSVG().svg; box.appendChild(n);
+  const velhos=[...box.children].slice(0,-1); setTimeout(()=>velhos.forEach(v=>v.remove()),180); }); }
 /* textos e estampas posicionados (camiseta e chapéu) */
 let mkSel=0;
 function desenharMarcas(){
@@ -621,11 +626,7 @@ function aplicarPaleta(cols){ const c=[...cols]; M.fundo=c[0]; $('#mFundo').valu
 function desenharPaletas(lista){ const box=$('#mPaletas'); box.innerHTML=''; lista.forEach(([n,cols])=>{ const b=document.createElement('button'); b.type='button'; b.title='Sanzo Wada nº '+n; b.innerHTML=cols.map(c=>`<i style="background:${c}"></i>`).join(''); b.onclick=()=>aplicarPaleta(cols); box.appendChild(b); }); }
 function sortearPaletas(){ const a=[...PALETAS].sort(()=>Math.random()-.5).slice(0,12); desenharPaletas(a); }
 $('#mPalSorte').onclick=sortearPaletas;
-$('#mSorte').onclick=()=>{ const P=PAD_BASE, S=ALL(); const pal=PALETAS[Math.floor(Math.random()*PALETAS.length)][1];
-  M={fundo:pal[0],layers:[novaCamada({tipo:'padrao',id:P[Math.floor(Math.random()*P.length)].id,cor:pal[1%pal.length],esc:.6+Math.random()*1.2,tr:2+Math.random()*3,gap:Math.floor(Math.random()*40)}),
-    novaCamada({tipo:'simbolo',id:S[Math.floor(Math.random()*S.length)].id,cor:pal[2%pal.length],esc:.3+Math.random()*.6,gap:20+Math.floor(Math.random()*120),arr:['faixa','meio','alterna'][Math.floor(Math.random()*3)],rot:Math.random()<.3?90:0})]};
-  if(Math.random()<.5) M.layers.splice(1,0,novaCamada({tipo:'padrao',id:P[Math.floor(Math.random()*P.length)].id,cor:pal[3%pal.length]||pal[0],esc:.5+Math.random(),rot:[0,90,45][Math.floor(Math.random()*3)],op:.8}));
-  $('#mFundo').value=M.fundo; mSel=0; desenharMixUI(); };
+$('#mSorte').onclick=()=>{ const n=Mo.misturaAoAcaso(M); M.fundo=n.fundo; M.layers=n.layers; M.marcas=n.marcas; $('#mFundo').value=M.fundo; mSel=0; desenharMixUI(); toast(M.marcas.length?'nova estampa — textos mantidos':'nova estampa'); };
 $('#mSalvar').onclick=()=>{ if(!M.layers.length) return toast('ponha pelo menos uma camada'); const m=JSON.parse(JSON.stringify(M)); m.id='m'+Date.now().toString(36); m.name=$('#mNome').value.trim()||('mistura '+(L.mixes.length+1));
   L.mixes.unshift(m); salvarL(); $('#mNome').value=''; fPad='todos'; desenharPadCats(); desenharPadGrid(); toast('padrão “'+m.name+'” salvo'); };
 $('#mSvg').onclick=()=>{ const r=mixSVG(); baixar(r.svg,'padrao-'+verMix+'.svg','image/svg+xml'); };

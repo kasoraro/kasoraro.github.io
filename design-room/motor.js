@@ -101,6 +101,23 @@ function mixSVG(m,vista,W,H){
   const x0=vb[0]-10,y0=vb[1]-10,x1=vb[0]+vb[2]+10,y1=vb[1]+vb[3]+10;
   return {W:vb[2],H:vb[3],svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]*1.5}" height="${vb[3]*1.5}"><defs>${ds.filter(Boolean).map(d=>d.def).join('')}<clipPath id="tee${uid}">${(Array.isArray(V.clip)?V.clip:[V.clip]).map(c=>`<path d="${c}"/>`).join("")}</clipPath></defs><g clip-path="url(#tee${uid})"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${m.fundo&&m.fundo!=='transparent'?m.fundo:'#ffffff'}"/>${ds.map((d,i)=>d?`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${d.fill}" opacity="${m.layers[i].op??1}"/>`:'').join('')}${marcas}</g>${V.linhas()}</svg>`};
 }
+/* mistura ao acaso: troca padrões, frases miúdas e paleta, mas mantém os textos (marcas) e ajusta o contraste deles */
+function lum(h){ if(!/^#[0-9a-f]{6}$/i.test(h||'')) return 1; const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; }
+function misturaAoAcaso(base){
+  const r=Math.random, pick=a=>a[Math.floor(r()*a.length)];
+  const S=BASE.filter(x=>!['camisas','cruzes'].includes(x.name)), P=PAD_BASE.filter(p=>p.id!=='lacosmao');
+  const frase=n=>{ const t=[]; for(let i=0;i<n;i++) t.push(r()<.14?{sp:1}:{s:pick(S).id}); return t; };
+  const c=[...paletaAoAcaso()], cor=k=>c[k%c.length];
+  const layers=[novaCamada({tipo:'padrao',id:pick(P).id,cor:cor(1),esc:+(0.35+r()*0.9).toFixed(2),tr:+(1.5+r()*2.5).toFixed(1),gap:Math.floor(r()*30),rot:pick([0,0,0,90,45])})];
+  const q=r();
+  if(q<.75) layers.push(novaCamada({tipo:'frase',t:frase(90+Math.floor(r()*160)),cor:cor(2),esc:+(0.045+r()*0.09).toFixed(3),tr:+(2+r()*2).toFixed(1),gap:Math.floor(4+r()*14),arr:pick(['faixa','meio'])}));
+  else layers.push(novaCamada({tipo:'simbolo',id:pick(S).id,cor:cor(2),esc:+(0.25+r()*0.5).toFixed(2),gap:20+Math.floor(r()*100),arr:pick(['faixa','meio','alterna'])}));
+  if(r()<.55) layers.push(novaCamada({tipo:'frase',t:frase(60+Math.floor(r()*120)),cor:cor(3),esc:+(0.03+r()*0.05).toFixed(3),tr:2,gap:Math.floor(2+r()*10),rot:pick([0,90,45,-30]),op:.85}));
+  const m={fundo:c[0],layers,marcas:JSON.parse(JSON.stringify((base&&base.marcas)||[]))};
+  const escuro=lum(m.fundo)<.32;
+  m.marcas.forEach(mc=>{ if(mc.tipo==='frase') return; if(mc.contorno||mc.cor==='#000000'||mc.cor==='#ffffff'||mc.cor==='#111111'){ mc.cor=escuro?'#ffffff':'#000000'; if(mc.contorno) mc.contorno=escuro?'#000000':'#ffffff'; } });
+  return m;
+}
 function paletaAoAcaso(){ return PALETAS[Math.floor(Math.random()*PALETAS.length)][1]; }
 function aplicarPaleta(m,cols){ m.fundo=cols[0]; m.layers.forEach((l,i)=>l.cor=cols[(i+1)%cols.length]); return m; }
 function novoNumero(){ return Math.max(0,...ALL().map(s=>s.n))+1; }
@@ -136,5 +153,5 @@ function paraBoard(item){
   return store.set('dr.board.'+meta.cur,B) ? ((meta.list.find(b=>b.id===meta.cur)||{}).name||'board') : null;
 }
 
-window.Motor={VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+window.Motor={misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();
