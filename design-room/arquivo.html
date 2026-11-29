@@ -88,7 +88,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 #papel .ln{display:flex;flex-wrap:wrap;align-items:flex-end;min-height:var(--t,64px)}
 #papel .tk{width:var(--t,64px);height:var(--t,64px);margin-right:var(--esp,0px);position:relative;flex:none}
 #papel .tk.sp{width:calc(var(--t,64px)*.5)}
-#papel .tk.sel svg{background:rgba(43,60,255,.08)}
+#papel .tk.sel{background:rgba(43,60,255,.22)}
 #papel .cur{width:2px;height:var(--t,64px);background:var(--azul);animation:pisca 1s steps(1) infinite;flex:none;margin-right:var(--esp,0px)}
 @keyframes pisca{50%{opacity:0}}
 #entrada{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
@@ -181,6 +181,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
       <button class="pilula on" data-v="vSimb">símbolos</button>
       <button class="pilula" data-v="vPad">padrões</button>
       <button class="pilula" data-v="vFra">frases</button>
+      <button class="pilula" data-v="vBrd" title="O que está nos seus boards">do board</button>
       <span class="sep"></span>
       <span class="rot">ferramentas</span>
       <button class="pilula" data-v="vEsc">escrever</button>
@@ -210,6 +211,13 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
       <div id="fraGrid"></div>
     </section>
 
+    <!-- DO BOARD -->
+    <section id="vBrd" class="vista hide">
+      <div class="cab"><h1>do board</h1><p>tudo que você montou nos boards — camisetas, padrões misturados, símbolos e frases. clique para ver grande, trocar entre tecido e camiseta e baixar em SVG ou PNG.</p></div>
+      <div class="linha" style="margin-bottom:16px"><label class="campo" style="flex-direction:row;align-items:center;gap:8px">board <select id="brdSel"></select></label><span id="brdConta" style="font-size:11px;color:#888"></span></div>
+      <div id="brdGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 12px"></div>
+    </section>
+
     <!-- SÍMBOLOS -->
     <section id="vSimb" class="vista">
       <div class="cab"><h1>símbolos</h1><p>o alfabeto desenhado, vetorizado e numerado. clique num símbolo para escrever com ele, fundir com outro, virar padrão ou ganhar uma tecla.</p></div>
@@ -230,7 +238,7 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
         </div>
         <div class="lado">
           <div class="titulo"><h2>ajustes</h2><span id="contaTk"></span></div>
-          <label class="campo">tamanho <input type="range" id="eTam" min="24" max="160" value="64"></label>
+          <label class="campo">tamanho <input type="range" id="eTam" min="6" max="160" value="64"></label>
           <label class="campo">espaço entre símbolos <input type="range" id="eEsp" min="-30" max="40" value="0"></label>
           <label class="campo">espessura do traço <input type="range" id="eTr" min="2" max="14" value="6"></label>
           <div class="linha"><label class="campo">traço <input type="color" id="eCor" value="#111111"></label><label class="campo">fundo <input type="color" id="eFundo" value="#ffffff"></label></div>
@@ -241,6 +249,12 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
             <button class="botao" id="eSvg">baixar svg</button>
             <button class="botao" id="ePng">baixar png</button>
             <button class="botao" id="eLimpa">limpar</button>
+          </div>
+          <div class="linha">
+            <button class="botao" id="eTudo" title="Ctrl+A">selecionar tudo</button>
+            <button class="botao" id="eCop" title="Ctrl+C">copiar</button>
+            <button class="botao" id="eCol" title="Ctrl+V">colar</button>
+            <button class="botao" id="eRep" title="Repete a seleção (ou a frase inteira) várias vezes">repetir ×</button>
           </div>
           <div class="titulo" style="margin:8px 0 0"><h2>frases salvas</h2><span></span></div>
           <div id="frases"></div>
@@ -340,7 +354,7 @@ window.addEventListener('storage',e=>{ if(e.key==='dr.lang'){ Mo.carregar(); tud
 
 /* ================= navegação ================= */
 function ver(v){ if(v==='vPad'){ desenharPadCats(); desenharPadGrid(); } if(v==='vFra') desenharFraGrid(); $$('.vista').forEach(x=>x.classList.toggle('hide',x.id!==v)); $$('#topo [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('#detalhe').classList.add('hide'); if(v==='vEsc') focarPapel(); if(v==='vMix') desenharMixUI(); scrollTo(0,0); Mo.store.set('dr.lang.ver',v); }
+  $('#detalhe').classList.add('hide'); if(v==='vEsc') focarPapel(); if(v==='vMix') desenharMixUI(); scrollTo(0,0); Mo.store.set('dr.lang.ver',v); if(v==='vBrd') desenharBrd(); }
 $$('#topo [data-v]').forEach(b=>b.onclick=()=>ver(b.dataset.v));
 
 /* ================= SÍMBOLOS ================= */
@@ -370,7 +384,7 @@ function detalhe(s){
     if(a==='esc'){ inserir({s:s.id}); ver('vEsc'); }
     if(a==='fun'){ addCamada(s.id); ver('vFun'); }
     if(a==='board') enviar({type:'sym',sid:s.id,cor:'#111111',sw:6,w:220,h:220});
-    if(a==='pad'){ M.layers.push(novaCamada({tipo:'simbolo',id:s.id})); if(M.layers.length>3) M.layers.shift(); ver('vMix'); }
+    if(a==='pad'){ M.layers.push(novaCamada({tipo:'simbolo',id:s.id})); if(M.layers.length>3) M.layers.shift(); mSel=M.layers.length-1; ver('vMix'); }
     if(a==='tec'){ b.textContent='aperte uma tecla…'; const h=e=>{ e.preventDefault(); window.removeEventListener('keydown',h,true);
         if(e.key.length!==1||e.key===' '){ toast('use uma letra, número ou sinal'); detalhe(s); return; }
         Object.keys(L.keys).forEach(x=>{ if(L.keys[x]===s.id) delete L.keys[x]; }); L.keys[e.key]=s.id; salvarL(); desenharSimb(); detalhe(s); desenharPaleta(); toast('tecla '+e.key+' → '+s.name); };
@@ -382,34 +396,57 @@ function detalhe(s){
 }
 
 /* ================= ESCREVER ================= */
-let T=L.texto, cur=T.length;
+let T=L.texto, cur=T.length, anc=null;   // anc = início da seleção (null = sem seleção)
 const E={tam:64,esp:0,tr:6,cor:'#111111',fundo:'#ffffff'};
-function inserir(tk){ T.splice(cur,0,tk); cur++; desenharTexto(); salvarTexto(); }
+const selR=()=>anc===null||anc===cur?null:[Math.min(anc,cur),Math.max(anc,cur)];
+function apagarSel(){ const r=selR(); if(!r) return false; T.splice(r[0],r[1]-r[0]); cur=r[0]; anc=null; return true; }
+function inserir(tk){ apagarSel(); T.splice(cur,0,tk); cur++; anc=null; desenharTexto(); salvarTexto(); }
+function inserirVarios(tks){ apagarSel(); T.splice(cur,0,...tks); cur+=tks.length; anc=null; desenharTexto(); salvarTexto(); }
 function salvarTexto(){ L.texto=T; salvarL(); }
 function tkSVG(tk){ const s=byId(tk.s); return s?symSVG(s,{cor:E.cor,sw:E.tr}):''; }
 function desenharTexto(){
   const box=$('#linhas'); box.innerHTML=''; const p=$('#papel'); p.style.setProperty('--t',E.tam+'px'); p.style.setProperty('--esp',E.esp+'px'); p.style.background=E.fundo;
-  let ln=document.createElement('div'); ln.className='ln'; box.appendChild(ln);
+  let ln=document.createElement('div'); ln.className='ln'; box.appendChild(ln); const r=selR();
   const pushCur=()=>{ const c=document.createElement('span'); c.className='cur'; ln.appendChild(c); };
-  T.forEach((tk,i)=>{ if(i===cur) pushCur();
+  T.forEach((tk,i)=>{ if(i===cur&&!r) pushCur();
     if(tk.nl){ ln=document.createElement('div'); ln.className='ln'; box.appendChild(ln); return; }
-    const sp=document.createElement('span'); sp.className='tk glifo'+(tk.sp?' sp':''); if(!tk.sp) sp.innerHTML=tkSVG(tk);
-    sp.onclick=e=>{ e.stopPropagation(); cur=i+1; desenharTexto(); focarPapel(); }; ln.appendChild(sp); });
-  if(cur>=T.length) pushCur();
-  $('#contaTk').textContent=T.filter(t=>t.s).length+' símbolos';
+    const sp=document.createElement('span'); sp.className='tk glifo'+(tk.sp?' sp':'')+(r&&i>=r[0]&&i<r[1]?' sel':''); if(!tk.sp) sp.innerHTML=tkSVG(tk);
+    sp.onmousedown=e=>{ e.preventDefault(); e.stopPropagation(); const at=e.offsetX>sp.offsetWidth/2?i+1:i; if(e.shiftKey){ if(anc===null) anc=cur; } else anc=at; cur=at; arrasto=true; desenharTexto(); focarPapel(); };
+    sp.onmouseenter=()=>{ if(arrasto){ cur=i>=anc?i+1:i; desenharTexto(); } };
+    ln.appendChild(sp); });
+  if(cur>=T.length&&!r) pushCur();
+  $('#contaTk').textContent=T.filter(t=>t.s).length+' símbolos'+(r?` · ${r[1]-r[0]} selecionados`:'');
 }
+let arrasto=false; window.addEventListener('mouseup',()=>arrasto=false);
 function focarPapel(){ const i=$('#entrada'); i.focus({preventScroll:true}); $('#papel').classList.add('foco'); }
 $('#papel').addEventListener('click',()=>focarPapel());
 $('#entrada').addEventListener('blur',()=>$('#papel').classList.remove('foco'));
+/* área de transferência: guarda os símbolos e também um texto com as teclas, para colar em outros lugares */
+const MARCA='DRSIMB:';
+function textoDe(tks){ return tks.map(t=>t.nl?'\n':t.sp?' ':(keyOf(t.s)||'')).join(''); }
+function copiarSel(cortar){ const r=selR()||[0,T.length]; const tks=JSON.parse(JSON.stringify(T.slice(r[0],r[1]))); if(!tks.length) return null;
+  Mo.store.set('dr.clipFrase',tks); if(cortar){ anc=r[0]; cur=r[1]; apagarSel(); desenharTexto(); salvarTexto(); }
+  toast((cortar?'recortados ':'copiados ')+tks.filter(t=>t.s).length+' símbolos'); return tks; }
+function colarTexto(txt){
+  if(txt&&txt.startsWith(MARCA)){ try{ return inserirVarios(JSON.parse(txt.slice(MARCA.length))); }catch(e){} }
+  if(txt){ const tks=[]; [...txt].forEach(ch=>{ if(ch==='\n') tks.push({nl:1}); else if(ch===' ') tks.push({sp:1}); else if(L.keys[ch]) tks.push({s:L.keys[ch]}); }); if(tks.length) return inserirVarios(tks); }
+  const c=Mo.store.get('dr.clipFrase',null); if(c&&c.length) inserirVarios(c);
+}
+$('#entrada').addEventListener('copy',e=>{ const tks=copiarSel(false); if(tks){ e.preventDefault(); e.clipboardData.setData('text/plain',MARCA+JSON.stringify(tks)); } });
+$('#entrada').addEventListener('cut',e=>{ const tks=copiarSel(true); if(tks){ e.preventDefault(); e.clipboardData.setData('text/plain',MARCA+JSON.stringify(tks)); } });
+$('#entrada').addEventListener('paste',e=>{ e.preventDefault(); colarTexto(e.clipboardData.getData('text/plain')); });
 $('#entrada').addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey) return;
-  const k=e.key;
-  if(k==='Backspace'){ e.preventDefault(); if(cur>0){ T.splice(cur-1,1); cur--; desenharTexto(); salvarTexto(); } return; }
-  if(k==='Delete'){ e.preventDefault(); if(cur<T.length){ T.splice(cur,1); desenharTexto(); salvarTexto(); } return; }
-  if(k==='ArrowLeft'){ e.preventDefault(); cur=Math.max(0,cur-1); desenharTexto(); return; }
-  if(k==='ArrowRight'){ e.preventDefault(); cur=Math.min(T.length,cur+1); desenharTexto(); return; }
-  if(k==='Home'){ e.preventDefault(); cur=0; desenharTexto(); return; }
-  if(k==='End'){ e.preventDefault(); cur=T.length; desenharTexto(); return; }
+  const k=e.key, mod=e.ctrlKey||e.metaKey;
+  if(mod&&k.toLowerCase()==='a'){ e.preventDefault(); anc=0; cur=T.length; desenharTexto(); return; }
+  if(mod) return;   // copiar/colar/recortar chegam pelos eventos copy/paste/cut
+  const mover=(n)=>{ e.preventDefault(); if(e.shiftKey){ if(anc===null) anc=cur; } else if(selR()&&(k==='ArrowLeft'||k==='ArrowRight')){ const r=selR(); cur=k==='ArrowLeft'?r[0]:r[1]; anc=null; desenharTexto(); return; } else anc=null; cur=Math.max(0,Math.min(T.length,n)); desenharTexto(); };
+  if(k==='Backspace'){ e.preventDefault(); if(!apagarSel()&&cur>0){ T.splice(cur-1,1); cur--; } desenharTexto(); salvarTexto(); return; }
+  if(k==='Delete'){ e.preventDefault(); if(!apagarSel()&&cur<T.length) T.splice(cur,1); desenharTexto(); salvarTexto(); return; }
+  if(k==='ArrowLeft') return mover(cur-1);
+  if(k==='ArrowRight') return mover(cur+1);
+  if(k==='Home') return mover(0);
+  if(k==='End') return mover(T.length);
+  if(k==='Escape'){ anc=null; desenharTexto(); return; }
   if(k==='Enter'){ e.preventDefault(); inserir({nl:1}); return; }
   if(k===' '){ e.preventDefault(); inserir({sp:1}); return; }
   if(k.length===1){ e.preventDefault(); const id=L.keys[k]; if(id&&byId(id)) inserir({s:id}); else toast('a tecla '+k+' ainda não tem símbolo — dê uma tecla na aba símbolos'); }
@@ -418,7 +455,12 @@ $('#entrada').addEventListener('input',e=>{ e.target.value=''; }); // celular: t
 function desenharPaleta(){ const p=$('#paleta'); p.innerHTML=''; ALL().forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.title=s.name; b.className='glifo';
   const k=keyOf(s.id); b.innerHTML=symSVG(s,{fit:true})+(k?`<kbd>${esc(k)}</kbd>`:''); b.onclick=()=>{ inserir({s:s.id}); focarPapel(); }; p.appendChild(b); }); }
 [['eTam','tam'],['eEsp','esp'],['eTr','tr'],['eCor','cor'],['eFundo','fundo']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{ E[k]=e.target.type==='range'?+e.target.value:e.target.value; desenharTexto(); }));
-$('#eLimpa').onclick=()=>{ if(T.length&&!confirm('apagar o texto?')) return; T.length=0; cur=0; desenharTexto(); salvarTexto(); };
+$('#eTudo').onclick=()=>{ anc=0; cur=T.length; desenharTexto(); focarPapel(); };
+$('#eCop').onclick=()=>{ copiarSel(false); focarPapel(); };
+$('#eCol').onclick=()=>{ colarTexto(''); focarPapel(); };
+$('#eRep').onclick=()=>{ const r=selR()||[0,T.length]; const tks=T.slice(r[0],r[1]); if(!tks.length) return toast('escreva algo primeiro'); const n=parseInt(prompt('repetir quantas vezes?','5'),10); if(!(n>1)) return;
+  const add=[]; for(let i=1;i<n;i++) add.push({sp:1},...JSON.parse(JSON.stringify(tks))); cur=r[1]; anc=null; T.splice(cur,0,...add); cur+=add.length; desenharTexto(); salvarTexto(); focarPapel(); };
+$('#eLimpa').onclick=()=>{ if(T.length&&!confirm('apagar o texto?')) return; T.length=0; cur=0; anc=null; desenharTexto(); salvarTexto(); };
 function fraseSVG(tokens,o){ return Mo.fraseSVG(tokens,Object.assign({tam:100,esp:E.esp*100/E.tam,cor:E.cor,sw:E.tr,fundo:E.fundo},o||{})); }
 $('#eSvg').onclick=()=>{ if(!T.length) return toast('escreva algo primeiro'); baixar(fraseSVG(T).svg,'frase.svg','image/svg+xml'); };
 $('#ePng').onclick=async()=>{ if(!T.length) return toast('escreva algo primeiro'); const f=fraseSVG(T); baixarPNG(f.svg,(f.W+20)*3,(f.H+20)*3,'frase.png'); };
@@ -429,11 +471,11 @@ function desenharFrases(){ const box=$('#frases'); box.innerHTML=''; if(!L.frase
     r.innerHTML=`<div class="mini">${f.t.filter(t=>t.s).slice(0,12).map(t=>{ const s=byId(t.s); return s?`<span class="glifo">${symSVG(s,{fit:true,sw:8})}</span>`:''; }).join('')}</div>
       <button class="pilula" data-a="abrir" title="abrir no papel">abrir</button><button class="pilula" data-a="pad" title="virar padrão">padrão</button><button class="pilula" data-a="del" aria-label="apagar">✕</button>`;
     r.querySelector('[data-a=abrir]').onclick=()=>{ T.length=0; f.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; desenharTexto(); salvarTexto(); focarPapel(); };
-    r.querySelector('[data-a=pad]').onclick=()=>{ M.layers.push(novaCamada({tipo:'frase',fid:f.id})); if(M.layers.length>3) M.layers.shift(); ver('vMix'); };
+    r.querySelector('[data-a=pad]').onclick=()=>{ M.layers.push(novaCamada({tipo:'frase',fid:f.id,esc:.15,gap:16})); if(M.layers.length>3) M.layers.shift(); mSel=M.layers.length-1; ver('vMix'); };
     r.querySelector('[data-a=del]').onclick=()=>{ if(!confirm('apagar a frase?')) return; L.frases=L.frases.filter(x=>x!==f); salvarL(); desenharFrases(); };
     r.title=f.name; box.appendChild(r); }); }
 $('#ePad').onclick=()=>{ if(!T.length) return toast('escreva algo primeiro'); const id='f'+Date.now(); L.frases.unshift({id,name:'frase '+(L.frases.length+1),t:JSON.parse(JSON.stringify(T))}); salvarL(); desenharFrases();
-  M.layers.push(novaCamada({tipo:'frase',fid:id})); if(M.layers.length>3) M.layers.shift(); ver('vMix'); };
+  M.layers.push(novaCamada({tipo:'frase',fid:id,esc:.15,gap:16})); if(M.layers.length>3) M.layers.shift(); mSel=M.layers.length-1; ver('vMix'); };
 $('#eBoard').onclick=()=>{ if(!T.length) return toast('escreva algo primeiro'); const f=fraseSVG(T,{fundo:'transparent'}); const w=Math.min(700,(f.W+20)*.6); enviar({type:'frase',t:JSON.parse(JSON.stringify(T)),cor:E.cor,sw:E.tr,esp:E.esp*100/E.tam,w,h:w*(f.H+20)/(f.W+20)}); };
 
 /* ================= FUNDIR ================= */
@@ -523,7 +565,7 @@ function desenharMixUI(){
     const temArr=l.tipo!=='padrao';
     d.innerHTML=`<div class="topo"><input type="color" value="${l.cor}" data-k="cor" aria-label="cor da camada"><b>${esc(nomeCamada(l))}</b>
         <button class="pilula" data-a="troca">trocar</button><button class="pilula" data-a="del" aria-label="tirar camada">✕</button></div>
-      ${i===mSel?`<label class="campo">tamanho <input type="range" min="0.15" max="4" step="0.05" value="${l.esc}" data-k="esc"></label>
+      ${i===mSel?`<label class="campo">tamanho <span class="linha" style="flex-wrap:nowrap"><input type="range" min="-4.6" max="1.4" step="0.01" value="${Math.log(l.esc)}" data-k="lesc" style="flex:1"><input type="number" min="1" max="400" step="1" value="${Math.round(l.esc*100)}" data-k="pesc" style="width:64px;height:28px;border:1px solid var(--cinza-claro);border-radius:14px;padding:0 8px" aria-label="tamanho em %">%</span></label>
       <label class="campo">espessura <input type="range" min="0.5" max="12" step="0.5" value="${l.tr}" data-k="tr"></label>
       <label class="campo">espaço entre repetições <input type="range" min="-20" max="200" value="${l.gap}" data-k="gap"></label>
       <label class="campo">girar <input type="range" min="0" max="180" value="${l.rot}" data-k="rot"></label>
@@ -531,7 +573,10 @@ function desenharMixUI(){
       <label class="campo">transparência <input type="range" min="0.1" max="1" step="0.05" value="${l.op??1}" data-k="op"></label>
       ${temArr?`<div class="linha">${[['faixa','em linha'],['meio','meio passo'],['alterna','espelhado']].map(([k,t])=>`<button class="botao${l.arr===k?' on':''}" data-arr="${k}">${t}</button>`).join('')}</div>`:''}`:''}`;
     d.onclick=e=>{ if(e.target.closest('input,button')) return; mSel=i; desenharMixUI(); };
-    d.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',e=>{ const k=inp.dataset.k; l[k]=inp.type==='color'?inp.value:+inp.value; desenharMix(); }));
+    d.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',e=>{ const k=inp.dataset.k;
+      if(k==='lesc'){ l.esc=Math.round(Math.exp(+inp.value)*1000)/1000; const n=d.querySelector('[data-k=pesc]'); if(n) n.value=Math.round(l.esc*100); }
+      else if(k==='pesc'){ const v=+inp.value; if(v>0){ l.esc=v/100; const r=d.querySelector('[data-k=lesc]'); if(r) r.value=Math.log(l.esc); } }
+      else l[k]=inp.type==='color'?inp.value:+inp.value; desenharMix(); }));
     d.querySelectorAll('[data-arr]').forEach(b=>b.onclick=()=>{ l.arr=b.dataset.arr; desenharMixUI(); });
     d.querySelector('[data-a=del]').onclick=()=>{ M.layers.splice(i,1); desenharMixUI(); };
     d.querySelector('[data-a=troca]').onclick=()=>escolher('trocar camada',{simbolos:true,padroes:true,frases:true},it=>{ Object.assign(l,it.tipo==='frase'?{tipo:'frase',fid:it.id}:{tipo:it.tipo,id:it.id}); desenharMixUI(); });
@@ -606,14 +651,55 @@ function desenharFraGrid(){ const g=$('#fraGrid'); g.innerHTML='';
   L.frases.forEach(f=>{ const fs=Mo.fraseSVG(f.t,{cor:'#111'}); const d=document.createElement('div'); d.className='fz';
     d.innerHTML=`<div class="linha" style="justify-content:space-between"><b>${esc(f.name)}</b><span style="font-size:11px;color:#888">${f.t.filter(t=>t.s).length} símbolos</span></div>
       <div class="lin">${fs.svg.replace('<svg ','<svg style="height:70px;width:auto;display:block" ')}</div>
-      <div class="linha"><button class="botao cheio" data-a="ab">editar</button><button class="botao" data-a="pad">virar padrão</button><button class="botao" data-a="board">mandar pro board</button><button class="botao" data-a="svg">baixar svg</button><button class="botao" data-a="ren">renomear</button><button class="botao" data-a="del">apagar</button></div>`;
+      <div class="linha"><button class="botao cheio" data-a="ab">editar</button><button class="botao" data-a="pad">virar padrão</button><button class="botao" data-a="board">mandar pro board</button><button class="botao" data-a="svg">baixar svg</button><button class="botao" data-a="cop">copiar</button><button class="botao" data-a="ren">renomear</button><button class="botao" data-a="del">apagar</button></div>`;
+    d.querySelector('[data-a=cop]').onclick=()=>{ Mo.store.set('dr.clipFrase',JSON.parse(JSON.stringify(f.t))); toast('frase copiada — cole com Ctrl+V em escrever'); };
     d.querySelector('[data-a=ab]').onclick=()=>{ T.length=0; f.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; salvarTexto(); desenharTexto(); ver('vEsc'); };
-    d.querySelector('[data-a=pad]').onclick=()=>{ M.layers.push(novaCamada({tipo:'frase',fid:f.id})); if(M.layers.length>3) M.layers.shift(); ver('vMix'); };
+    d.querySelector('[data-a=pad]').onclick=()=>{ M.layers.push(novaCamada({tipo:'frase',fid:f.id,esc:.15,gap:16})); if(M.layers.length>3) M.layers.shift(); mSel=M.layers.length-1; ver('vMix'); };
     d.querySelector('[data-a=board]').onclick=()=>{ const w=Math.min(700,(fs.W+20)*.6); enviar({type:'frase',t:JSON.parse(JSON.stringify(f.t)),cor:'#111111',sw:6,esp:0,w,h:w*(fs.H+20)/(fs.W+20)}); };
     d.querySelector('[data-a=svg]').onclick=()=>Mo.baixar(fs.svg,f.name+'.svg','image/svg+xml');
     d.querySelector('[data-a=ren]').onclick=()=>{ const n=prompt('novo nome',f.name); if(n){ f.name=n; salvarL(); desenharFraGrid(); desenharFrases(); } };
     d.querySelector('[data-a=del]').onclick=()=>{ if(!confirm('apagar a frase?')) return; L.frases=L.frases.filter(x=>x!==f); salvarL(); desenharFraGrid(); desenharFrases(); };
     g.appendChild(d); }); }
+
+/* ================= DO BOARD ================= */
+let brdId=null;
+const tipoNome={mix:'padrão',sym:'símbolo',frase:'frase',img:'imagem'};
+function boardsMeta(){ return Mo.store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); }
+function itensBoard(id){ return (Mo.store.get('dr.board.'+id,{items:[]}).items||[]).filter(i=>['mix','sym','frase','img'].includes(i.type)); }
+function desenharBrd(){
+  const meta=boardsMeta(); if(!brdId||!meta.list.some(b=>b.id===brdId)) brdId=meta.cur;
+  const s=$('#brdSel'); s.innerHTML=meta.list.map(b=>`<option value="${b.id}"${b.id===brdId?' selected':''}>${esc(b.name)}</option>`).join(''); s.onchange=()=>{ brdId=s.value; desenharBrd(); };
+  const its=itensBoard(brdId), g=$('#brdGrid'); g.innerHTML=''; $('#brdConta').textContent=its.length+' itens';
+  if(!its.length) g.innerHTML='<p style="color:#888">esse board ainda não tem camisetas, padrões, símbolos ou frases.</p>';
+  its.forEach(it=>{ const r=Mo.itemSVG(it); if(!r) return; const b=document.createElement('button'); b.type='button'; b.className='pk';
+    const nome=it.type==='mix'?(it.vista==='tecido'?'padrão (tecido)':'camiseta '+it.vista):it.type==='sym'?((byId(it.sid)||{}).name||'símbolo'):tipoNome[it.type];
+    b.innerHTML=`<div class="q" style="aspect-ratio:4/3;display:grid;place-items:center">${it.type==='img'?`<img src="${it.src}" alt="">`:r.svg.replace('<svg ','<svg style="width:100%;height:100%" ').replace(/ width="[\d.]+" height="[\d.]+"/,'')}</div><b>${esc(nome)}</b><small>${tipoNome[it.type]}${it.type==='mix'?' · '+it.mix.layers.length+' camadas':''}</small>`;
+    b.onclick=()=>detalheBrd(it); g.appendChild(b); });
+  const ver=Mo.store.get('dr.ver',null); if(ver){ try{ localStorage.removeItem('dr.ver'); }catch(e){} const it=itensBoard(ver.board).find(i=>i.id===ver.id); if(it){ if(ver.board!==brdId){ brdId=ver.board; return desenharBrd(); } detalheBrd(it); } }
+}
+function detalheBrd(it){
+  const d=$('#detalhe'); d.classList.remove('hide'); let vis=it.type==='mix'?it.vista:null;
+  const r0=()=>Mo.itemSVG(it,vis);
+  const draw=()=>{ const r=r0(); d.querySelector('.big').innerHTML=it.type==='img'?`<img src="${it.src}" alt="" style="width:100%;height:100%;object-fit:contain">`:r.svg.replace('<svg ','<svg style="width:100%;height:100%" ').replace(/ width="[\d.]+" height="[\d.]+"/,''); };
+  d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${it.type==='mix'?'padrão do board':tipoNome[it.type]+' do board'}</h3><div class="meta">${esc((boardsMeta().list.find(b=>b.id===brdId)||{}).name||'')}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
+    <div class="big" style="padding:0;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center"></div>
+    ${it.type==='mix'?'<div class="linha"><button class="botao" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button></div>':''}
+    <div class="linha">${it.type!=='img'?'<button class="botao cheio" data-a="svg">baixar svg</button>':''}<button class="botao${it.type==='img'?' cheio':''}" data-a="png">baixar png</button>
+      ${it.type==='mix'?'<button class="botao" data-a="salvar">salvar em padrões</button><button class="botao" data-a="editar">editar camadas</button>':''}
+      ${it.type==='frase'?'<button class="botao" data-a="salvarf">salvar em frases</button><button class="botao" data-a="editf">editar texto</button>':''}</div>`;
+  const marca=()=>d.querySelectorAll('[data-vis]').forEach(x=>x.classList.toggle('on',x.dataset.vis===vis));
+  draw(); marca();
+  d.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{ vis=b.dataset.vis; marca(); draw(); });
+  d.querySelector('[data-a=x]').onclick=()=>d.classList.add('hide');
+  const nomeArq=()=>'board-'+(it.type==='mix'?(vis==='tecido'?'padrao':'camiseta-'+vis):tipoNome[it.type]);
+  const sv=d.querySelector('[data-a=svg]'); if(sv) sv.onclick=async()=>{ const r=r0(); Mo.baixar(await Mo.embedImagens(r.svg),nomeArq()+'.svg','image/svg+xml'); };
+  d.querySelector('[data-a=png]').onclick=async()=>{ const r=r0(); const k=Math.max(1,3000/Math.max(r.W,r.H)); const u=await Mo.svgParaPNG(r.svg,r.W*k,r.H*k,4000); const a=document.createElement('a'); a.href=u; a.download=nomeArq()+'.png'; a.click(); };
+  const sl=d.querySelector('[data-a=salvar]'); if(sl) sl.onclick=()=>{ const n=prompt('nome do padrão','mistura '+(L.mixes.length+1)); if(n==null) return; const m=JSON.parse(JSON.stringify(it.mix)); m.id='m'+Date.now().toString(36); m.name=n||'mistura'; L.mixes.unshift(m); salvarL(); toast('salvo em padrões'); };
+  const ed=d.querySelector('[data-a=editar]'); if(ed) ed.onclick=()=>{ M=JSON.parse(JSON.stringify(it.mix)); $('#mFundo').value=M.fundo&&M.fundo!=='transparent'?M.fundo:'#ffffff'; mSel=0; verMix=vis||'tecido'; ver('vMix'); };
+  const sf=d.querySelector('[data-a=salvarf]'); if(sf) sf.onclick=()=>{ const n=prompt('nome da frase','frase '+(L.frases.length+1)); if(n==null) return; L.frases.unshift({id:'f'+Date.now(),name:n||'frase',t:JSON.parse(JSON.stringify(it.t))}); salvarL(); toast('salva em frases'); };
+  const ef=d.querySelector('[data-a=editf]'); if(ef) ef.onclick=()=>{ T.length=0; it.t.forEach(x=>T.push(JSON.parse(JSON.stringify(x)))); cur=T.length; anc=null; salvarTexto(); desenharTexto(); ver('vEsc'); };
+}
+window.addEventListener('storage',e=>{ if(e.key&&e.key.startsWith('dr.board')&&!$('#vBrd').classList.contains('hide')) desenharBrd(); });
 
 function tudo(){ desenharPec(); desenharFraGrid(); desenharCats(); desenharSimb(); desenharPaleta(); desenharTexto(); desenharFrases(); desenharFundir(); desenharMiniPal(); desenharPadCats(); desenharPadGrid(); sortearPaletas(); desenharMixUI(); }
 tudo();

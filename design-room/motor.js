@@ -75,11 +75,26 @@ function aplicarPaleta(m,cols){ m.fundo=cols[0]; m.layers.forEach((l,i)=>l.cor=c
 function novoNumero(){ return Math.max(0,...ALL().map(s=>s.n))+1; }
 
 /* imagem */
-function svgParaPNG(svg,w,h,max){ return new Promise((res,rej)=>{ const im=new Image(); const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+const cacheImg={};
+async function embedImagens(svg){
+  const urls=[...new Set([...svg.matchAll(/href="([^"#][^"]*)"/g)].map(m=>m[1]).filter(u=>!u.startsWith('data:')))];
+  for(const u of urls){ if(!cacheImg[u]){ try{ const b=await (await fetch(u)).blob(); cacheImg[u]=await new Promise(r=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); }); }catch(e){ cacheImg[u]=u; } }
+    svg=svg.split(`href="${u}"`).join(`href="${cacheImg[u]}"`); }
+  return svg;
+}
+async function svgParaPNG(svg,w,h,max){ svg=await embedImagens(svg); return new Promise((res,rej)=>{ const im=new Image(); const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   im.onload=()=>{ const c=document.createElement('canvas'); const k=Math.min(1,(max||4000)/Math.max(w,h)); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/png')); };
   im.onerror=e=>{ URL.revokeObjectURL(u); rej(e); }; im.src=u; }); }
 function baixar(txt,nome,tipo){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:tipo})); a.download=nome; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); }
 
+/* um item do board como svg independente: {W,H,svg} */
+function itemSVG(it,vista){
+  if(it.type==='mix') return mixSVG(it.mix,vista||it.vista,vista&&vista!==it.vista?900:Math.round(it.w),vista&&vista!==it.vista?560:Math.round(it.h));
+  if(it.type==='sym'){ const s=byId(it.sid); if(!s) return null; return {W:600,H:600,svg:symSVG(s,{fit:true,cor:it.cor,sw:it.sw,xmlns:true}).replace('<svg ','<svg width="600" height="600" ')}; }
+  if(it.type==='frase'){ const f=fraseSVG(it.t,{cor:it.cor,sw:it.sw,esp:it.esp||0}); return {W:f.W+20,H:f.H+20,svg:f.svg}; }
+  if(it.type==='img'){ const W=Math.round(it.w*2),H=Math.round(it.h*2); return {W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><image href="${it.src}" width="${W}" height="${H}"/></svg>`,src:it.src}; }
+  return null;
+}
 /* board: colocar um item no board atual (usado pelo arquivo) */
 function paraBoard(item){
   const meta=store.get('dr.boards',null)||{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}; store.set('dr.boards',meta);
@@ -90,5 +105,5 @@ function paraBoard(item){
   return store.set('dr.board.'+meta.cur,B) ? ((meta.list.find(b=>b.id===meta.cur)||{}).name||'board') : null;
 }
 
-window.Motor={store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+window.Motor={itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();
