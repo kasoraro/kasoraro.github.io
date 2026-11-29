@@ -1,6 +1,5 @@
 -- Design room na nuvem (Supabase)
 -- Cole tudo no "SQL Editor" do projeto e clique em Run. Pode rodar de novo sem estragar nada.
--- Depois do primeiro login com o Google, rode o bloco "DONO" lá no fim (uma vez só).
 
 -- 1. quem pode usar: só quem estiver nesta lista
 create table if not exists public.donos (
@@ -46,5 +45,26 @@ create policy "design room: dono" on storage.objects for all to authenticated
   using (bucket_id = 'design-room' and public.e_dono())
   with check (bucket_id = 'design-room' and public.e_dono());
 
--- DONO: depois de entrar uma vez com o Google no design room, troque o e-mail abaixo pelo seu e rode só esta linha.
--- insert into public.donos (user_id) select id from auth.users where email = 'SEU-EMAIL@gmail.com' on conflict do nothing;
+-- 4. porta fechada: a PRIMEIRA conta que entrar fica sendo a conta do design room; qualquer conta nova depois disso é recusada.
+--    (Por isso o primeiro login tem que ser o seu, logo depois de ligar a nuvem.)
+create or replace function public.so_um_dono() returns trigger
+language plpgsql security definer set search_path = public as
+$$ begin
+  if exists (select 1 from public.donos) then
+    raise exception 'design room: cadastro fechado';
+  end if;
+  return new;
+end $$;
+create or replace function public.primeiro_dono() returns trigger
+language plpgsql security definer set search_path = public as
+$$ begin
+  insert into public.donos (user_id) values (new.id) on conflict do nothing;
+  return new;
+end $$;
+drop trigger if exists so_um_dono on auth.users;
+create trigger so_um_dono before insert on auth.users for each row execute function public.so_um_dono();
+drop trigger if exists primeiro_dono on auth.users;
+create trigger primeiro_dono after insert on auth.users for each row execute function public.primeiro_dono();
+
+-- Se algum dia precisar trocar de conta do Google, rode no SQL Editor:
+--   delete from public.donos;   -- e entre com a conta nova
