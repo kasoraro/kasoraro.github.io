@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 600 470" width="600" height="470">
+<defs><clipPath id="body"><path d="M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 C342,106 258,106 250,58 Z"/><path d="M250,58 Q300,70 350,58 L350,58 C342,106 258,106 250,58Z"/></clipPath></defs>
+<g clip-path="url(#body)"></g>
+<path d="M250,58 Q300,70 350,58 C342,106 258,106 250,58Z" fill="#000" opacity=".38"/>
+<path d="M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 C342,106 258,106 250,58 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M80,198 L152,248" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M84,193 L156,243" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M520,198 L448,248" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M516,193 L444,243" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M170,80 Q186,150 178,214" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+<path d="M430,80 Q414,150 422,214" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+<path d="M173,464 L427,464" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M173,469 L427,469" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M250,58 Q300,70 350,58" fill="none" stroke="#1b1b1b" stroke-width="1.6"/>
+<path d="M263,61 C271,92 329,92 337,61" fill="none" stroke="#1b1b1b" stroke-width="1.4"/>
+<path d="M256,60 C264,99 336,99 344,60" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<rect x="283" y="64" width="34" height="13" rx="1.5" fill="#111"/>
+<text x="300" y="73.3" font-family="Georgia,serif" font-size="7" fill="#f3f3f3" text-anchor="middle" letter-spacing=".6">H.L.K.Y</text>
+<rect x="296.5" y="77" width="7" height="6" fill="#eee" stroke="#555" stroke-width=".5"/>
+</svg>

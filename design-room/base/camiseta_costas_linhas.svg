@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 600 470" width="600" height="470">
+<defs><clipPath id="body"><path d="M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 Q300,50 250,58 Z"/></clipPath></defs>
+<g clip-path="url(#body)"></g>
+<path d="M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 Q300,50 250,58 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M80,198 L152,248" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M84,193 L156,243" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M520,198 L448,248" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M516,193 L444,243" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M170,80 Q186,150 178,214" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+<path d="M430,80 Q414,150 422,214" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+<path d="M173,464 L427,464" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M173,469 L427,469" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+<path d="M262,60 Q300,64 338,60" fill="none" stroke="#1b1b1b" stroke-width="1.4"/>
+<path d="M256,59 Q300,59 344,59" fill="none" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4 3" opacity=".9"/>
+</svg>

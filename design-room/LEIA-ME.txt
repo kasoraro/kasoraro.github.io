@@ -1,0 +1,39 @@
+DESIGN ROOM · R.L.K.T
+=====================
+
+COMO COLOCAR NO SITE (GitHub Pages)
+1. Copie a pasta "design-room" inteira para a raiz do repositório do site
+   (o mesmo lugar onde está o index.html principal).
+2. Faça commit e push.
+3. Acesse: https://kasoraro.github.io/design-room/
+4. Senha inicial: kaso
+
+O QUE TEM
+- Acervo com todas as peças feitas no chat, separadas por pattern
+  (losango, xadrez, check, poá, tartan, vichy, pied-de-poule, príncipe de gales,
+  marinheiro, paisley, floral, onça, zebra, camuflado, tie-dye, chevron,
+  espinha de peixe, tropical, artes fear/ela e acessórios).
+- Board estilo Miro: arraste peças do acervo, mova, gire, redimensione,
+  notas, textos, cores, tecidos (padrão em repetição) e imagens do seu computador.
+- Mixer: aplica qualquer padrão do acervo numa camiseta nova.
+- Vários boards, desfazer (Ctrl+Z), exportar PNG e salvar/abrir .json.
+
+ATALHOS
+- roda do mouse: zoom · arrastar o fundo: mover · Ctrl+0: enquadrar
+- Delete: apagar · Ctrl+D: duplicar · [ ]: trás/frente · setas: mover
+- N: nota · T: texto · duplo clique na nota/texto: editar
+- Shift ao redimensionar: deforma livre · Shift ao girar: sem ímã
+
+TROCAR A SENHA
+Abra o console do navegador (F12) e rode:
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode('NOVA_SENHA')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))
+Copie o resultado e troque o valor de PASS_HASH no index.html.
+
+SOBRE SER SECRETA
+A página não aparece no menu, pede senha e avisa o Google para não indexar.
+Mas o GitHub Pages é público: quem souber o endereço do repositório consegue
+ver os arquivos (imagens e código). A senha esconde, não protege de verdade.
+
+ONDE FICAM OS BOARDS
+Ficam salvos no navegador de cada aparelho. Para levar para outro aparelho,
+use o botão de exportar .json e depois importar no outro.
