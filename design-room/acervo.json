@@ -5567,5 +5567,630 @@
 "vista": "tecido"
 }
 }
+},
+{
+"id": "longa-01",
+"title": "manga longa · Wada nº 170",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#B319AB",
+"#FFAB00",
+"#3400A3"
+],
+"note": "",
+"img": "acervo/longa-01/frente.webp",
+"thumb": "acervo/longa-01/thumb.webp",
+"back": "acervo/longa-01/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-01/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-01",
+"views": {
+"frente": {
+"img": "acervo/longa-01/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-01/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-01/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-02",
+"title": "manga longa · Wada nº 42",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#E0B81F",
+"#2619D1"
+],
+"note": "",
+"img": "acervo/longa-02/frente.webp",
+"thumb": "acervo/longa-02/thumb.webp",
+"back": "acervo/longa-02/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-02/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-02",
+"views": {
+"frente": {
+"img": "acervo/longa-02/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-02/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-02/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-03",
+"title": "manga longa · Wada nº 43",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#FFA6D9",
+"#9C52F2"
+],
+"note": "",
+"img": "acervo/longa-03/frente.webp",
+"thumb": "acervo/longa-03/thumb.webp",
+"back": "acervo/longa-03/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-03/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-03",
+"views": {
+"frente": {
+"img": "acervo/longa-03/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-03/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-03/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-04",
+"title": "manga longa · Wada nº 82",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#681916",
+"#2D0060"
+],
+"note": "",
+"img": "acervo/longa-04/frente.webp",
+"thumb": "acervo/longa-04/thumb.webp",
+"back": "acervo/longa-04/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-04/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-04",
+"views": {
+"frente": {
+"img": "acervo/longa-04/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-04/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-04/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-05",
+"title": "manga longa · Wada nº 216",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#FA2B00",
+"#40C945",
+"#000000"
+],
+"note": "",
+"img": "acervo/longa-05/frente.webp",
+"thumb": "acervo/longa-05/thumb.webp",
+"back": "acervo/longa-05/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-05/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-05",
+"views": {
+"frente": {
+"img": "acervo/longa-05/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-05/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-05/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-06",
+"title": "manga longa · Wada nº 285",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#B08699",
+"#A93400",
+"#FF3319",
+"#B5FFC2"
+],
+"note": "",
+"img": "acervo/longa-06/frente.webp",
+"thumb": "acervo/longa-06/thumb.webp",
+"back": "acervo/longa-06/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-06/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-06",
+"views": {
+"frente": {
+"img": "acervo/longa-06/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-06/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-06/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-07",
+"title": "manga longa · Wada nº 323",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#FFBF6E",
+"#A6D40D",
+"#651300",
+"#000000"
+],
+"note": "",
+"img": "acervo/longa-07/frente.webp",
+"thumb": "acervo/longa-07/thumb.webp",
+"back": "acervo/longa-07/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-07/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-07",
+"views": {
+"frente": {
+"img": "acervo/longa-07/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-07/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-07/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "longa-08",
+"title": "manga longa · Wada nº 201",
+"cat": "Manga longa",
+"group": "Manga longa",
+"kind": "flat",
+"sub": "camiseta",
+"tipo": "roupa",
+"peca": "manga-longa",
+"colors": [
+"#FF616B",
+"#718600",
+"#94FF94"
+],
+"note": "",
+"img": "acervo/longa-08/frente.webp",
+"thumb": "acervo/longa-08/thumb.webp",
+"back": "acervo/longa-08/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/longa-08/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-longa-08",
+"views": {
+"frente": {
+"img": "acervo/longa-08/frente.webp",
+"vista": "longa-frente"
+},
+"costas": {
+"img": "acervo/longa-08/costas.webp",
+"vista": "longa-costas"
+},
+"tecido": {
+"img": "acervo/longa-08/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-01",
+"title": "polo manga longa · Wada nº 170",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#B319AB",
+"#FFAB00",
+"#3400A3"
+],
+"note": "",
+"img": "acervo/polo-longa-01/frente.webp",
+"thumb": "acervo/polo-longa-01/thumb.webp",
+"back": "acervo/polo-longa-01/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-01/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-01",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-01/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-01/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-01/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-02",
+"title": "polo manga longa · Wada nº 192",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#FFB852",
+"#362304",
+"#5C7287"
+],
+"note": "",
+"img": "acervo/polo-longa-02/frente.webp",
+"thumb": "acervo/polo-longa-02/thumb.webp",
+"back": "acervo/polo-longa-02/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-02/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-02",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-02/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-02/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-02/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-03",
+"title": "polo manga longa · Wada nº 35",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#B08699",
+"#A10B2B"
+],
+"note": "",
+"img": "acervo/polo-longa-03/frente.webp",
+"thumb": "acervo/polo-longa-03/thumb.webp",
+"back": "acervo/polo-longa-03/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-03/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-03",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-03/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-03/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-03/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-04",
+"title": "polo manga longa · Wada nº 186",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#681916",
+"#D99E73",
+"#0D75FF"
+],
+"note": "",
+"img": "acervo/polo-longa-04/frente.webp",
+"thumb": "acervo/polo-longa-04/thumb.webp",
+"back": "acervo/polo-longa-04/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-04/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-04",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-04/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-04/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-04/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-05",
+"title": "polo manga longa · Wada nº 257",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#F20000",
+"#FFAB00",
+"#0D75FF",
+"#9C52F2"
+],
+"note": "",
+"img": "acervo/polo-longa-05/frente.webp",
+"thumb": "acervo/polo-longa-05/thumb.webp",
+"back": "acervo/polo-longa-05/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-05/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-05",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-05/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-05/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-05/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-06",
+"title": "polo manga longa · Wada nº 217",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#730F1F",
+"#D99E73",
+"#1B8E13"
+],
+"note": "",
+"img": "acervo/polo-longa-06/frente.webp",
+"thumb": "acervo/polo-longa-06/thumb.webp",
+"back": "acervo/polo-longa-06/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-06/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-06",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-06/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-06/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-06/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-07",
+"title": "polo manga longa · Wada nº 274",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#FF3319",
+"#7E8743",
+"#4F8FE6",
+"#9161F2"
+],
+"note": "",
+"img": "acervo/polo-longa-07/frente.webp",
+"thumb": "acervo/polo-longa-07/thumb.webp",
+"back": "acervo/polo-longa-07/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-07/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-07",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-07/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-07/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-07/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-longa-08",
+"title": "polo manga longa · Wada nº 348",
+"cat": "Polo manga longa",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo-longa",
+"colors": [
+"#BCD382",
+"#328E13",
+"#172713",
+"#340059"
+],
+"note": "",
+"img": "acervo/polo-longa-08/frente.webp",
+"thumb": "acervo/polo-longa-08/thumb.webp",
+"back": "acervo/polo-longa-08/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-longa-08/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-longa-08",
+"views": {
+"frente": {
+"img": "acervo/polo-longa-08/frente.webp",
+"vista": "polo-longa-frente"
+},
+"costas": {
+"img": "acervo/polo-longa-08/costas.webp",
+"vista": "polo-longa-costas"
+},
+"tecido": {
+"img": "acervo/polo-longa-08/padrao.webp",
+"vista": "tecido"
+}
+}
 }
 ]

@@ -73,8 +73,7 @@ const VISTAS={
   'chapeu-costas':{nome:'chapéu costas',vb:(CHAPEU['chapeu-costas']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-costas']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-costas']||{}).overlay||''},
   chapeu:{nome:'chapéu lado',vb:(CHAPEU.chapeu||{}).vb||[126,112,262,490],clip:(CHAPEU.chapeu||{}).clip||'',linhas:()=>(CHAPEU.chapeu||{}).overlay||''},
   'chapeu-frente':{nome:'chapéu frente',vb:(CHAPEU['chapeu-frente']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-frente']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-frente']||{}).overlay||''},
-  'polo-frente':{nome:'polo frente',vb:(POLO['polo-frente']||{}).vb||[0,30,600,470],clip:(POLO['polo-frente']||{}).clip||'',linhas:()=>(POLO['polo-frente']||{}).overlay||''},
-  'polo-costas':{nome:'polo costas',vb:(POLO['polo-costas']||{}).vb||[0,30,600,480],clip:(POLO['polo-costas']||{}).clip||'',linhas:()=>(POLO['polo-costas']||{}).overlay||''}
+  ...Object.fromEntries(Object.keys(POLO).map(k=>[k,{nome:{'polo-frente':'polo frente','polo-costas':'polo costas','polo-longa-frente':'polo manga longa frente','polo-longa-costas':'polo manga longa costas','longa-frente':'manga longa frente','longa-costas':'manga longa costas'}[k]||k,vb:POLO[k].vb,clip:POLO[k].clip,linhas:()=>POLO[k].overlay||''}]))
 };
 const PRESETS={
   frente:[['peito',50,36],['peito esquerdo',62,30],['centro',50,55],['barra',50,86],['manga',14,48]],
@@ -83,6 +82,10 @@ const PRESETS={
   'chapeu-frente':[['testa',50,16],['aba esquerda',20,70],['aba direita',80,70]],
   'polo-frente':[['peito esquerdo',64,34],['centro',50,55],['barra',50,86],['manga',14,48]],
   'polo-costas':[['nuca',50,22],['centro',50,50],['barra',50,86]],
+  'polo-longa-frente':[['peito esquerdo',64,34],['centro',50,55],['barra',50,86],['manga',12,62]],
+  'polo-longa-costas':[['nuca',50,22],['centro',50,50],['barra',50,86]],
+  'longa-frente':[['peito',50,36],['peito esquerdo',62,30],['centro',50,55],['barra',50,86],['manga',12,62]],
+  'longa-costas':[['nuca',50,22],['centro',50,50],['barra',50,86]],
   'chapeu-costas':[['nuca',50,22],['aba esquerda',20,70],['aba direita',80,70]]
 };
 function tamVista(v){ if(!v||v==='tecido') return {w:520,h:360}; const b=VISTAS[v].vb, k=(v.startsWith('chapeu')?520:423)/b[3]; return {w:Math.round(b[2]*k),h:Math.round(b[3]*k)}; }
@@ -205,6 +208,6 @@ function divisoria(handle,o){
   handle.addEventListener('keydown',e=>{ const s=e.shiftKey?40:12; let d=0; if(e.key==='ArrowLeft'||e.key==='ArrowUp') d=-s; if(e.key==='ArrowRight'||e.key==='ArrowDown') d=s; if(!d) return; e.preventDefault(); const v=aplicar(o.atual()+d*(o.inverso?-1:1)); store.set(k,v); o.mudou&&o.mudou(v); });
 }
 /* vista de uma peça do acervo: camiseta, chapéu ou polo */
-function vistaDe(a,lado){ const c=lado==='costas'||lado==='back'; if(a&&a.peca==='chapeu') return c?'chapeu-costas':'chapeu-frente'; if(a&&a.peca==='polo') return c?'polo-costas':'polo-frente'; return c?'costas':'frente'; }
+function vistaDe(a,lado){ const c=lado==='costas'||lado==='back'; if(a&&a.peca==='chapeu') return c?'chapeu-costas':'chapeu-frente'; if(a&&a.peca==='polo') return c?'polo-costas':'polo-frente'; if(a&&a.peca==='polo-longa') return c?'polo-longa-costas':'polo-longa-frente'; if(a&&a.peca==='manga-longa') return c?'longa-costas':'longa-frente'; return c?'costas':'frente'; }
 window.Motor={vistaDe,looks,SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();

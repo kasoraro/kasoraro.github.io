@@ -70,8 +70,39 @@ costas_over=f'''<path d="{COSTAS_OUT}" fill="none" {S}/>
 <path d="M176,480 C240,488 360,488 424,480" {F}/>
 <path d="M175,494 L176,456" fill="none" {S}/><path d="M425,494 L424,456" fill="none" {S}/>
 <path d="M172,80 C176,120 178,160 180,206" {F}/><path d="M428,80 C424,120 422,160 420,206" {F}/>'''
+
+# ---------- manga longa ----------
+def manga_longa(contorno_curto_e, contorno_curto_d):
+    return contorno_curto_e, contorno_curto_d
+ML_E="L172,80 C124,150 76,296 44,432 L106,452 C126,362 152,272 180,206"
+ML_D="L420,206 C448,272 474,362 494,452 L556,432 C524,296 476,150 428,80"
+POLO_L_FR=FR_OUT.replace("L172,80 L84,194 L148,244 L180,206",ML_E).replace("L420,206 L452,244 L516,194 L428,80",ML_D)
+POLO_L_CO=COSTAS_OUT.replace("L172,80 L84,194 L148,244 L180,206",ML_E).replace("L420,206 L452,244 L516,194 L428,80",ML_D)
+TEE_L_FR="M250,58 L170,80 C122,150 74,296 42,432 L104,452 C124,362 150,272 178,214 L174,484 C240,490 360,490 426,484 L422,214 C450,272 476,362 496,452 L558,432 C526,296 478,150 430,80 L350,58 C342,106 258,106 250,58 Z"
+TEE_L_CO="M250,58 L170,80 C122,150 74,296 42,432 L104,452 C124,362 150,272 178,214 L174,484 C240,490 360,490 426,484 L422,214 C450,272 476,362 496,452 L558,432 C526,296 478,150 430,80 L350,58 Q300,50 250,58 Z"
+def punho_longo():
+    out=''
+    for (a,b,c,d) in [((44,432),(106,452),(50,408),(111,428)),((556,432),(494,452),(550,408),(489,428))]:
+        out+=f'<path d="M{c[0]},{c[1]} L{d[0]},{d[1]}" fill="none" {S}/>'
+        out+=''.join(f'<path d="M{a[0]+(b[0]-a[0])*t:.1f},{a[1]+(b[1]-a[1])*t:.1f} L{c[0]+(d[0]-c[0])*t:.1f},{c[1]+(d[1]-c[1])*t:.1f}" stroke="#1b1b1b" stroke-width=".7" opacity=".55"/>' for t in [i/12 for i in range(1,12)])
+    return out
+costura_ombro=f'<path d="M172,80 C176,120 178,160 180,206" {F}/><path d="M428,80 C424,120 422,160 420,206" {F}/>'
+def sem_manga_curta(o): # tira punho curto e costura do over da polo curta
+    import re as r2
+    o=r2.sub(r'<path d="M(95|505),180 L(157|443),230"[^>]*/>','',o)
+    o=r2.sub(r'<path d="M\d+\.\d,\d+\.\d L\d+\.\d,\d+\.\d" stroke="#1b1b1b" stroke-width="\.7" opacity="\.55"/>','',o)
+    return o
+polo_l_fr_over=sem_manga_curta(frente_over).replace(FR_OUT,POLO_L_FR)+punho_longo()
+polo_l_co_over=sem_manga_curta(costas_over).replace(COSTAS_OUT,POLO_L_CO)+punho_longo()
+GOLA_RIB='M262,64 C272,98 328,98 338,64'
+tee_l_fr_over=f'<path d="{TEE_L_FR}" fill="none" {S}/><path d="{GOLA_RIB}" fill="none" {S}/><path d="M256,62 C266,100 334,100 344,62" {F}/>'+punho_longo()+f'<path d="M176,470 C240,476 360,476 424,470" {F}/><path d="M170,80 C174,120 176,170 178,214" {F}/><path d="M430,80 C426,120 424,170 422,214" {F}/>'
+tee_l_co_over=f'<path d="{TEE_L_CO}" fill="none" {S}/><path d="M256,62 Q300,54 344,62" {F}/><rect x="290" y="68" width="20" height="10" fill="#fff" stroke="#1b1b1b" stroke-width="1"/>'+punho_longo()+f'<path d="M176,470 C240,476 360,476 424,470" {F}/><path d="M170,80 C174,120 176,170 178,214" {F}/><path d="M430,80 C426,120 424,170 422,214" {F}/>'
 POLO={'polo-frente':{'vb':[0,30,600,470],'clip':[unir(FR_OUT,GOLA_TRAS,DECOTE,GOLA_E,GOLA_D)],'overlay':frente_over},
-      'polo-costas':{'vb':[0,30,600,480],'clip':[unir(COSTAS_OUT,GOLA_COSTAS)],'overlay':costas_over}}
+      'polo-costas':{'vb':[0,30,600,480],'clip':[unir(COSTAS_OUT,GOLA_COSTAS)],'overlay':costas_over},
+      'polo-longa-frente':{'vb':[0,30,600,470],'clip':[unir(POLO_L_FR,GOLA_TRAS,DECOTE,GOLA_E,GOLA_D)],'overlay':polo_l_fr_over},
+      'polo-longa-costas':{'vb':[0,30,600,480],'clip':[unir(POLO_L_CO,GOLA_COSTAS)],'overlay':polo_l_co_over},
+      'longa-frente':{'vb':[0,30,600,470],'clip':[unir(TEE_L_FR,'M250,58 C280,50 320,50 350,58 C342,106 258,106 250,58 Z')],'overlay':tee_l_fr_over},
+      'longa-costas':{'vb':[0,30,600,470],'clip':[unir(TEE_L_CO)],'overlay':tee_l_co_over}}
 import os; AQUI=os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(AQUI,'saida'),exist_ok=True); json.dump(POLO,open(os.path.join(AQUI,'saida','polo.json'),'w'),ensure_ascii=False)
 for k,v in POLO.items():
     vb=v['vb']; clip=''.join(f'<path d="{c}"/>' for c in v['clip'])
