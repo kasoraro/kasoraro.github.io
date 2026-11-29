@@ -101,7 +101,7 @@
   let pe = 1;
   function carimbar(x, y) {
     const img = document.createElement('img');
-    img.src = 'img/atelie/pegada.png';
+    img.src = 'img/atelie/pegada.webp';
     img.style.left = (x - 32) + 'px';
     img.style.top = (y - 10 + pe * 3) + 'px';
     img.style.transform = `scale(${profundidade(y) * 0.62}) rotate(${sorteio(-4, 4)}deg)`;
@@ -114,7 +114,7 @@
     const m = { x: p.x + p.dir * ALCANCE.x * s, y: p.y - ALCANCE.y * s };
     if (!itemEm(m)) return;
     const img = document.createElement('img');
-    img.src = Math.random() < .5 ? 'img/atelie/rastro-1.png' : 'img/atelie/rastro-2.png';
+    img.src = Math.random() < .5 ? 'img/atelie/rastro-1.webp' : 'img/atelie/rastro-2.webp';
     img.style.left = (m.x - 35 + sorteio(-16, 16)) + 'px';
     img.style.top = (m.y - 30 + sorteio(-16, 16)) + 'px';
     img.style.rotate = sorteio(-30, 30) + 'deg';

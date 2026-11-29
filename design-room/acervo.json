@@ -4158,7 +4158,7 @@
 "#FEFFFE"
 ],
 "note": "",
-"img": "../img/arte-01.jpg",
+"img": "../img/arte-01.webp",
 "w": 1050,
 "h": 1400,
 "thumb": "acervo/port-arte-01/thumb.webp",
@@ -4177,7 +4177,7 @@
 "#B2AFC4"
 ],
 "note": "",
-"img": "../img/arte-02.jpg",
+"img": "../img/arte-02.webp",
 "w": 1120,
 "h": 1400,
 "thumb": "acervo/port-arte-02/thumb.webp",
@@ -4215,7 +4215,7 @@
 "#CBDCE1"
 ],
 "note": "",
-"img": "../img/arte-04.jpg",
+"img": "../img/arte-04.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-04/thumb.webp",
@@ -4234,7 +4234,7 @@
 "#F6D89A"
 ],
 "note": "",
-"img": "../img/arte-05.jpg",
+"img": "../img/arte-05.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-05/thumb.webp",
@@ -4272,7 +4272,7 @@
 "#EDBAB8"
 ],
 "note": "",
-"img": "../img/arte-07.jpg",
+"img": "../img/arte-07.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-07/thumb.webp",
@@ -4291,7 +4291,7 @@
 "#7E6864"
 ],
 "note": "",
-"img": "../img/arte-08.jpg",
+"img": "../img/arte-08.webp",
 "w": 1400,
 "h": 1400,
 "thumb": "acervo/port-arte-08/thumb.webp",
@@ -4310,7 +4310,7 @@
 "#373346"
 ],
 "note": "",
-"img": "../img/arte-09.jpg",
+"img": "../img/arte-09.webp",
 "w": 1400,
 "h": 1400,
 "thumb": "acervo/port-arte-09/thumb.webp",
@@ -4348,7 +4348,7 @@
 "#CEC298"
 ],
 "note": "",
-"img": "../img/arte-11.jpg",
+"img": "../img/arte-11.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-11/thumb.webp",
@@ -4367,7 +4367,7 @@
 "#7DDAC9"
 ],
 "note": "",
-"img": "../img/arte-12.jpg",
+"img": "../img/arte-12.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-12/thumb.webp",
@@ -4424,7 +4424,7 @@
 "#A587B7"
 ],
 "note": "",
-"img": "../img/arte-fear.jpg",
+"img": "../img/arte-fear.webp",
 "w": 1080,
 "h": 1080,
 "thumb": "acervo/port-arte-fear/thumb.webp",
@@ -4443,7 +4443,7 @@
 "#FFFFFD"
 ],
 "note": "",
-"img": "../img/quadro-amarelo.jpg",
+"img": "../img/quadro-amarelo.webp",
 "w": 376,
 "h": 273,
 "thumb": "acervo/port-quadro-amarelo/thumb.webp",
@@ -4481,7 +4481,7 @@
 "#E8E9E9"
 ],
 "note": "",
-"img": "../img/quadro-ping-mal.jpg",
+"img": "../img/quadro-ping-mal.webp",
 "w": 1280,
 "h": 720,
 "thumb": "acervo/port-quadro-ping-mal/thumb.webp",
@@ -4500,7 +4500,7 @@
 "#786159"
 ],
 "note": "",
-"img": "../img/madmag.jpg",
+"img": "../img/madmag.webp",
 "w": 1124,
 "h": 1400,
 "thumb": "acervo/port-madmag/thumb.webp",
@@ -4519,7 +4519,7 @@
 "#ABB3AF"
 ],
 "note": "",
-"img": "../img/seeker.jpg",
+"img": "../img/seeker.webp",
 "w": 800,
 "h": 451,
 "thumb": "acervo/port-seeker/thumb.webp",
@@ -4538,7 +4538,7 @@
 "#B48376"
 ],
 "note": "",
-"img": "../img/lovecore.jpg",
+"img": "../img/lovecore.webp",
 "w": 1057,
 "h": 1400,
 "thumb": "acervo/port-lovecore/thumb.webp",
@@ -4557,7 +4557,7 @@
 "#1E2126"
 ],
 "note": "",
-"img": "../img/lovecore2.jpg",
+"img": "../img/lovecore2.webp",
 "w": 1400,
 "h": 789,
 "thumb": "acervo/port-lovecore2/thumb.webp",
@@ -4576,7 +4576,7 @@
 "#F5F5F5"
 ],
 "note": "",
-"img": "../img/atelie/obra-1.jpg",
+"img": "../img/atelie/obra-1.webp",
 "w": 677,
 "h": 354,
 "thumb": "acervo/port-atelie-obra-1/thumb.webp",
@@ -4595,7 +4595,7 @@
 "#545853"
 ],
 "note": "",
-"img": "../img/atelie/obra-2.jpg",
+"img": "../img/atelie/obra-2.webp",
 "w": 398,
 "h": 382,
 "thumb": "acervo/port-atelie-obra-2/thumb.webp",
@@ -4614,7 +4614,7 @@
 "#FFFFFE"
 ],
 "note": "",
-"img": "../img/bolsa.jpg",
+"img": "../img/bolsa.webp",
 "w": 607,
 "h": 809,
 "thumb": "acervo/port-bolsa/thumb.webp",
@@ -4633,7 +4633,7 @@
 "#FEFFFF"
 ],
 "note": "",
-"img": "../img/calca-tingida.jpg",
+"img": "../img/calca-tingida.webp",
 "w": 607,
 "h": 809,
 "thumb": "acervo/port-calca-tingida/thumb.webp",
@@ -4652,7 +4652,7 @@
 "#FEFFFF"
 ],
 "note": "",
-"img": "../img/camiseta-listrada.jpg",
+"img": "../img/camiseta-listrada.webp",
 "w": 607,
 "h": 809,
 "thumb": "acervo/port-camiseta-listrada/thumb.webp",
@@ -4671,7 +4671,7 @@
 "#FEFFFE"
 ],
 "note": "",
-"img": "../img/camiseta-mad-branca.jpg",
+"img": "../img/camiseta-mad-branca.webp",
 "w": 628,
 "h": 836,
 "thumb": "acervo/port-camiseta-mad-branca/thumb.webp",
@@ -4690,7 +4690,7 @@
 "#FFFFFE"
 ],
 "note": "",
-"img": "../img/camiseta-mad-laranja.jpg",
+"img": "../img/camiseta-mad-laranja.webp",
 "w": 628,
 "h": 836,
 "thumb": "acervo/port-camiseta-mad-laranja/thumb.webp",
@@ -4709,7 +4709,7 @@
 "#FFFFFD"
 ],
 "note": "",
-"img": "../img/camiseta-mad-preta.jpg",
+"img": "../img/camiseta-mad-preta.webp",
 "w": 628,
 "h": 836,
 "thumb": "acervo/port-camiseta-mad-preta/thumb.webp",
@@ -4728,7 +4728,7 @@
 "#8F90A4"
 ],
 "note": "",
-"img": "../img/camiseta-mad-rosto.jpg",
+"img": "../img/camiseta-mad-rosto.webp",
 "w": 628,
 "h": 836,
 "thumb": "acervo/port-camiseta-mad-rosto/thumb.webp",
@@ -4747,7 +4747,7 @@
 "#1B1A20"
 ],
 "note": "",
-"img": "../img/camiseta-pb.jpg",
+"img": "../img/camiseta-pb.webp",
 "w": 607,
 "h": 809,
 "thumb": "acervo/port-camiseta-pb/thumb.webp",
@@ -4766,7 +4766,7 @@
 "#FDFFFF"
 ],
 "note": "",
-"img": "../img/camiseta-rosto-branca.jpg",
+"img": "../img/camiseta-rosto-branca.webp",
 "w": 607,
 "h": 809,
 "thumb": "acervo/port-camiseta-rosto-branca/thumb.webp",
@@ -4785,7 +4785,7 @@
 "#D5D9D4"
 ],
 "note": "",
-"img": "../img/gorro.jpg",
+"img": "../img/gorro.webp",
 "w": 452,
 "h": 678,
 "thumb": "acervo/port-gorro/thumb.webp",
@@ -4804,7 +4804,7 @@
 "#343634"
 ],
 "note": "",
-"img": "../img/matue.jpg",
+"img": "../img/matue.webp",
 "w": 1050,
 "h": 1400,
 "thumb": "acervo/port-matue/thumb.webp",
@@ -4823,7 +4823,7 @@
 "#F5F1E2"
 ],
 "note": "",
-"img": "../img/autoral.jpg",
+"img": "../img/autoral.webp",
 "w": 1024,
 "h": 683,
 "thumb": "acervo/port-autoral/thumb.webp",
@@ -4842,7 +4842,7 @@
 "#131324"
 ],
 "note": "",
-"img": "../img/dudda.jpg",
+"img": "../img/dudda.webp",
 "w": 884,
 "h": 706,
 "thumb": "acervo/port-dudda/thumb.webp",
@@ -4861,7 +4861,7 @@
 "#CDC6C2"
 ],
 "note": "",
-"img": "../img/mad.jpg",
+"img": "../img/mad.webp",
 "w": 1080,
 "h": 1350,
 "thumb": "acervo/port-mad/thumb.webp",
@@ -4880,7 +4880,7 @@
 "#C3BBAE"
 ],
 "note": "",
-"img": "../img/mochakk.jpg",
+"img": "../img/mochakk.webp",
 "w": 720,
 "h": 960,
 "thumb": "acervo/port-mochakk/thumb.webp",
@@ -4899,7 +4899,7 @@
 "#B1BCC6"
 ],
 "note": "",
-"img": "../img/pendr6gon.jpg",
+"img": "../img/pendr6gon.webp",
 "w": 1186,
 "h": 1400,
 "thumb": "acervo/port-pendr6gon/thumb.webp",
@@ -4918,7 +4918,7 @@
 "#86A1CB"
 ],
 "note": "",
-"img": "../img/retrato.jpg",
+"img": "../img/retrato.webp",
 "w": 1050,
 "h": 1400,
 "thumb": "acervo/port-retrato/thumb.webp",
@@ -4937,7 +4937,7 @@
 "#242B32"
 ],
 "note": "",
-"img": "../img/rider.jpg",
+"img": "../img/rider.webp",
 "w": 1120,
 "h": 1400,
 "thumb": "acervo/port-rider/thumb.webp",

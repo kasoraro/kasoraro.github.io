@@ -51,7 +51,7 @@
 /* parede escura do PSD, perto do chão; some pra cima */
 .parede {
   position: absolute; left: 0; width: 1080px; height: 120px;
-  background: url('img/atelie/parede.jpg') repeat-x;
+  background: url('img/atelie/parede.webp') repeat-x;
   -webkit-mask-image: linear-gradient(transparent, #000 75%), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(transparent, #000 75%), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -110,7 +110,7 @@
 .obra::before {                              /* textura de grunge do PSD */
   content: '';
   position: absolute; inset: 0;
-  background: url('img/atelie/textura.jpg') center / cover;
+  background: url('img/atelie/textura.webp') center / cover;
   mix-blend-mode: multiply;
   opacity: .55;
   pointer-events: none;
