@@ -4942,5 +4942,630 @@
 "h": 1400,
 "thumb": "acervo/port-rider/thumb.webp",
 "sub": "fit"
+},
+{
+"id": "polo-01",
+"title": "polo · Wada nº 170",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#B319AB",
+"#FFAB00",
+"#3400A3"
+],
+"note": "",
+"img": "acervo/polo-01/frente.webp",
+"thumb": "acervo/polo-01/thumb.webp",
+"back": "acervo/polo-01/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-01/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-01",
+"views": {
+"frente": {
+"img": "acervo/polo-01/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-01/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-01/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-02",
+"title": "polo · Wada nº 240",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FF788C",
+"#FFFF00",
+"#29BDAD"
+],
+"note": "",
+"img": "acervo/polo-02/frente.webp",
+"thumb": "acervo/polo-02/thumb.webp",
+"back": "acervo/polo-02/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-02/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-02",
+"views": {
+"frente": {
+"img": "acervo/polo-02/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-02/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-02/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-03",
+"title": "polo · Wada nº 51",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#A10B2B",
+"#0D75FF"
+],
+"note": "",
+"img": "acervo/polo-03/frente.webp",
+"thumb": "acervo/polo-03/thumb.webp",
+"back": "acervo/polo-03/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-03/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-03",
+"views": {
+"frente": {
+"img": "acervo/polo-03/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-03/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-03/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-04",
+"title": "polo · Wada nº 326",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#F5F5B8",
+"#FF3319",
+"#A6FF47",
+"#7AFF00"
+],
+"note": "",
+"img": "acervo/polo-04/frente.webp",
+"thumb": "acervo/polo-04/thumb.webp",
+"back": "acervo/polo-04/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-04/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-04",
+"views": {
+"frente": {
+"img": "acervo/polo-04/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-04/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-04/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-05",
+"title": "polo · Wada nº 175",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#F2AD78",
+"#BCD382",
+"#4733FF"
+],
+"note": "",
+"img": "acervo/polo-05/frente.webp",
+"thumb": "acervo/polo-05/thumb.webp",
+"back": "acervo/polo-05/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-05/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-05",
+"views": {
+"frente": {
+"img": "acervo/polo-05/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-05/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-05/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-06",
+"title": "polo · Wada nº 207",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#9B5348",
+"#B3E8C2",
+"#000000"
+],
+"note": "",
+"img": "acervo/polo-06/frente.webp",
+"thumb": "acervo/polo-06/thumb.webp",
+"back": "acervo/polo-06/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-06/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-06",
+"views": {
+"frente": {
+"img": "acervo/polo-06/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-06/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-06/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-07",
+"title": "polo · Wada nº 206",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FFA6D9",
+"#FA9442",
+"#C2612C"
+],
+"note": "",
+"img": "acervo/polo-07/frente.webp",
+"thumb": "acervo/polo-07/thumb.webp",
+"back": "acervo/polo-07/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-07/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-07",
+"views": {
+"frente": {
+"img": "acervo/polo-07/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-07/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-07/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-08",
+"title": "polo · Wada nº 322",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#F20000",
+"#A32100",
+"#BF36E0",
+"#4733FF"
+],
+"note": "",
+"img": "acervo/polo-08/frente.webp",
+"thumb": "acervo/polo-08/thumb.webp",
+"back": "acervo/polo-08/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-08/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-08",
+"views": {
+"frente": {
+"img": "acervo/polo-08/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-08/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-08/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-09",
+"title": "polo · Wada nº 213",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#F59994",
+"#FFE600",
+"#ABF5ED"
+],
+"note": "",
+"img": "acervo/polo-09/frente.webp",
+"thumb": "acervo/polo-09/thumb.webp",
+"back": "acervo/polo-09/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-09/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-09",
+"views": {
+"frente": {
+"img": "acervo/polo-09/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-09/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-09/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-10",
+"title": "polo · Wada nº 6",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FF616B",
+"#000831"
+],
+"note": "",
+"img": "acervo/polo-10/frente.webp",
+"thumb": "acervo/polo-10/thumb.webp",
+"back": "acervo/polo-10/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-10/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-10",
+"views": {
+"frente": {
+"img": "acervo/polo-10/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-10/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-10/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-11",
+"title": "polo · Wada nº 281",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FFF59E",
+"#00D973",
+"#94FF94",
+"#008AA1"
+],
+"note": "",
+"img": "acervo/polo-11/frente.webp",
+"thumb": "acervo/polo-11/thumb.webp",
+"back": "acervo/polo-11/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-11/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-11",
+"views": {
+"frente": {
+"img": "acervo/polo-11/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-11/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-11/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-12",
+"title": "polo · Wada nº 257",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#F20000",
+"#FFAB00",
+"#0D75FF",
+"#9C52F2"
+],
+"note": "",
+"img": "acervo/polo-12/frente.webp",
+"thumb": "acervo/polo-12/thumb.webp",
+"back": "acervo/polo-12/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-12/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-12",
+"views": {
+"frente": {
+"img": "acervo/polo-12/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-12/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-12/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-13",
+"title": "polo · Wada nº 69",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#9CB29E",
+"#000000"
+],
+"note": "",
+"img": "acervo/polo-13/frente.webp",
+"thumb": "acervo/polo-13/thumb.webp",
+"back": "acervo/polo-13/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-13/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-13",
+"views": {
+"frente": {
+"img": "acervo/polo-13/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-13/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-13/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-14",
+"title": "polo · Wada nº 197",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FF5EC4",
+"#4D52DE",
+"#B5D1CC"
+],
+"note": "",
+"img": "acervo/polo-14/frente.webp",
+"thumb": "acervo/polo-14/thumb.webp",
+"back": "acervo/polo-14/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-14/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-14",
+"views": {
+"frente": {
+"img": "acervo/polo-14/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-14/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-14/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-15",
+"title": "polo · Wada nº 211",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#FF7340",
+"#99B333",
+"#000831"
+],
+"note": "",
+"img": "acervo/polo-15/frente.webp",
+"thumb": "acervo/polo-15/thumb.webp",
+"back": "acervo/polo-15/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-15/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-15",
+"views": {
+"frente": {
+"img": "acervo/polo-15/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-15/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-15/padrao.webp",
+"vista": "tecido"
+}
+}
+},
+{
+"id": "polo-16",
+"title": "polo · Wada nº 228",
+"cat": "Polo",
+"group": "Polos",
+"kind": "flat",
+"sub": "polo",
+"tipo": "roupa",
+"peca": "polo",
+"colors": [
+"#A10B2B",
+"#FFF59E",
+"#B5D1CC"
+],
+"note": "",
+"img": "acervo/polo-16/frente.webp",
+"thumb": "acervo/polo-16/thumb.webp",
+"back": "acervo/polo-16/costas.webp",
+"w": 1000,
+"h": 784,
+"tile": "acervo/polo-16/padrao.webp",
+"tw": 900,
+"th": 560,
+"mix": "pr-polo-16",
+"views": {
+"frente": {
+"img": "acervo/polo-16/frente.webp",
+"vista": "polo-frente"
+},
+"costas": {
+"img": "acervo/polo-16/costas.webp",
+"vista": "polo-costas"
+},
+"tecido": {
+"img": "acervo/polo-16/padrao.webp",
+"vista": "tecido"
+}
+}
 }
 ]

@@ -66,18 +66,23 @@ const OUT={frente:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L
   costas:'M250,58 L170,80 L72,206 L146,258 L178,214 L172,480 L428,480 L422,214 L454,258 L528,206 L430,80 L350,58 Q300,50 250,58 Z'};
 /* vistas de peça: camiseta frente/costas e chapéu lateral/frente */
 const CHAPEU=window.CHAPEU||{};
+const POLO=window.POLO||{};
 const VISTAS={
   frente:{nome:'camiseta frente',vb:[0,30,600,470],clip:OUT.frente,linhas:()=>CAMISETA.frente||''},
   costas:{nome:'camiseta costas',vb:[0,30,600,470],clip:OUT.costas,linhas:()=>CAMISETA.costas||''},
   'chapeu-costas':{nome:'chapéu costas',vb:(CHAPEU['chapeu-costas']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-costas']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-costas']||{}).overlay||''},
   chapeu:{nome:'chapéu lado',vb:(CHAPEU.chapeu||{}).vb||[126,112,262,490],clip:(CHAPEU.chapeu||{}).clip||'',linhas:()=>(CHAPEU.chapeu||{}).overlay||''},
-  'chapeu-frente':{nome:'chapéu frente',vb:(CHAPEU['chapeu-frente']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-frente']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-frente']||{}).overlay||''}
+  'chapeu-frente':{nome:'chapéu frente',vb:(CHAPEU['chapeu-frente']||{}).vb||[130,96,240,494],clip:(CHAPEU['chapeu-frente']||{}).clip||'',linhas:()=>(CHAPEU['chapeu-frente']||{}).overlay||''},
+  'polo-frente':{nome:'polo frente',vb:(POLO['polo-frente']||{}).vb||[0,30,600,470],clip:(POLO['polo-frente']||{}).clip||'',linhas:()=>(POLO['polo-frente']||{}).overlay||''},
+  'polo-costas':{nome:'polo costas',vb:(POLO['polo-costas']||{}).vb||[0,30,600,480],clip:(POLO['polo-costas']||{}).clip||'',linhas:()=>(POLO['polo-costas']||{}).overlay||''}
 };
 const PRESETS={
   frente:[['peito',50,36],['peito esquerdo',62,30],['centro',50,55],['barra',50,86],['manga',14,48]],
   costas:[['nuca',50,22],['centro',50,50],['barra',50,86]],
   chapeu:[['lateral',52,22],['aba',50,72]],
   'chapeu-frente':[['testa',50,16],['aba esquerda',20,70],['aba direita',80,70]],
+  'polo-frente':[['peito esquerdo',64,34],['centro',50,55],['barra',50,86],['manga',14,48]],
+  'polo-costas':[['nuca',50,22],['centro',50,50],['barra',50,86]],
   'chapeu-costas':[['nuca',50,22],['aba esquerda',20,70],['aba direita',80,70]]
 };
 function tamVista(v){ if(!v||v==='tecido') return {w:520,h:360}; const b=VISTAS[v].vb, k=(v.startsWith('chapeu')?520:423)/b[3]; return {w:Math.round(b[2]*k),h:Math.round(b[3]*k)}; }
@@ -169,7 +174,7 @@ const imgs=(()=>{
   return {init,desidratar,hidratar,hidratarItem,get ok(){ return !!db; }};
 })();
 /* categorias de peça */
-const SUBS=['camiseta','camisa','regata','moletom','jaqueta','calça','short','saia','vestido','sapato','touca','boné','chapéu','óculos','anel','colar','brinco','bolsa','cinto','acessório','fit','arte'];
+const SUBS=['camiseta','polo','camisa','regata','moletom','jaqueta','calça','short','saia','vestido','sapato','touca','boné','chapéu','óculos','anel','colar','brinco','bolsa','cinto','acessório','fit','arte'];
 const subNome=k=>k==='arte'?'arte / design':k==='roupa'?'roupa (geral)':k;
 /* looks salvos no guarda-roupa (imagem no IndexedDB, resto no localStorage) */
 const looks={
@@ -199,5 +204,7 @@ function divisoria(handle,o){
   handle.addEventListener('dblclick',()=>{ alvo.style.removeProperty(o.var); try{ localStorage.removeItem(k); }catch(e){} o.mudou&&o.mudou(); });
   handle.addEventListener('keydown',e=>{ const s=e.shiftKey?40:12; let d=0; if(e.key==='ArrowLeft'||e.key==='ArrowUp') d=-s; if(e.key==='ArrowRight'||e.key==='ArrowDown') d=s; if(!d) return; e.preventDefault(); const v=aplicar(o.atual()+d*(o.inverso?-1:1)); store.set(k,v); o.mudou&&o.mudou(v); });
 }
-window.Motor={looks,SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
+/* vista de uma peça do acervo: camiseta, chapéu ou polo */
+function vistaDe(a,lado){ const c=lado==='costas'||lado==='back'; if(a&&a.peca==='chapeu') return c?'chapeu-costas':'chapeu-frente'; if(a&&a.peca==='polo') return c?'polo-costas':'polo-frente'; return c?'costas':'frente'; }
+window.Motor={vistaDe,looks,SUBS,subNome,imgs,isFav,fav,divisoria,misturaAoAcaso,lum,VISTAS,PRESETS,tamVista,marcaSVG,itemSVG,embedImagens,store,L,carregar,salvar,BASE,PAD_BASE,PALETAS,CAMISETA,SW,ALL,byId,keyOf,symInner,vb,symSVG,bboxCustom,fraseById,fraseSVG,PAD,padById,padTile,novaCamada,layerDefs,renderMix,mixSVG,OUT,paletaAoAcaso,aplicarPaleta,novoNumero,svgParaPNG,baixar,paraBoard};
 })();

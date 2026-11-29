@@ -13,7 +13,7 @@ atelie.html/.css/.js                ateliê interativo (cenário com quadros e p
 img/                                imagens do site (WebP; os .jpg originais ficam guardados)
 img/molduras/                       molduras fatiadas usadas com border-image (--m, --t)
 design-room/                        página "secreta" de criação (detalhes abaixo)
-ferramentas/                        scripts de apoio (gerar peças, chapéu, favorito). Saída em ferramentas/saida/ (ignorada)
+ferramentas/                        scripts de apoio (gerar peças TT, polos — polo-flat.py, gerar-polos.js, adicionar-polos.py —, chapéu, favorito). Saída em ferramentas/saida/ (ignorada)
 ```
 
 ## Design room (`design-room/`)
@@ -24,14 +24,14 @@ Página protegida por senha no navegador (só o hash SHA-256 fica no código, em
 - `arquivo.html` — **arquivo**: ver tudo que foi produzido (inclusive **looks** salvos no guarda-roupa: ver grande, renomear, baixar, apagar, reabrir no guarda-roupa) + ferramentas escrever, fundir, misturar.
 - `guarda-roupa.html` — **guarda-roupa**: personagem original (corpo inteiro, 8 cabeças, SVG no próprio arquivo, com unhas de cor escolhível) veste as peças; ao lado, quadro num cavalete (3/4 da altura do personagem; clicar no quadro seleciona o cavalete para mover/diminuir). Camadas: SVG de trás (fundo — cor ou arte — e cavalete), quadro em HTML (moldura fatiada), SVG da frente (personagem e peças, sempre na frente do cavalete). Sem limite por categoria; peças mudam de tamanho/posição/ordem no personagem e no card (alça, roda, `[` `]`, duplo clique volta). Tesoura: contorno à mão por peça (`dr.cortes`, pontos normalizados) vale nas duas vistas. Arraste da grade: personagem (veste no ponto), quadro (arte do cavalete), bolinha do fundo (arte de fundo), card, categoria ou autoral/de outros (corrige etiqueta, salva também no board). Imagens do computador (arrastadas ou coladas com Ctrl+V — arquivo, imagem copiada ou link) vão para um board "guarda-roupa" e já entram no personagem (ou no card, se a vista for card). Baixa PNG da cena ou do card. O marcador (salvar) guarda o look em `Motor.looks` (`dr.looks` no localStorage + imagem no IndexedDB, com o estado completo para reabrir).
 - `motor.js` — motor compartilhado (`window.Motor`): símbolos, padrões, misturas (`mixSVG`, vistas frente/costas/tecido/chapéu), marcas de texto, categorias (`SUBS`, `subNome`), armazenamento de imagens no IndexedDB (`imgs`), favoritos, divisórias arrastáveis.
-- `linguagem-dados.js` — dados da linguagem visual: `SIMBOLOS`, `PADROES`, `PALETAS` (Sanzo Wada), `CAMISETA`, `CHAPEU`, `MISTURAS_PRONTAS`. Caminhos SVG compactados (coordenadas relativas e inteiras nos padrões grandes).
+- `linguagem-dados.js` — dados da linguagem visual: `SIMBOLOS`, `PADROES`, `PALETAS` (Sanzo Wada), `CAMISETA`, `CHAPEU`, `POLO` (vistas `polo-frente`/`polo-costas`: contorno de recorte num caminho só — o rsvg erra com vários — e linhas por cima), `MISTURAS_PRONTAS`. Caminhos SVG compactados (coordenadas relativas e inteiras nos padrões grandes).
 - `acervo.json` + `acervo.js` — catálogo de peças. **Os dois precisam ficar iguais**: `acervo.js` é `window.ACERVO = <json>;` gerado a partir do `acervo.json`.
 - `acervo/<id>/` — imagens de cada peça (`thumb.webp`, `frente.webp`, `costas.webp`, `padrao.*`).
 
 ### Campos de uma peça do acervo
-`id, title, cat (estampa/coleção), group, kind (flat|foto|arte|mockup), sub (tipo de peça), tipo (roupa|fit|arte), colors, img, thumb, w, h` e opcionais `back, tile, tw, th, mix, views, peca`.
+`id, title, cat (estampa/coleção), group, kind (flat|foto|arte|mockup), sub (tipo de peça), tipo (roupa|fit|arte), colors, img, thumb, w, h` e opcionais `back, tile, tw, th, mix, views, peca` (`peca`: `chapeu` ou `polo`; `Motor.vistaDe(a,lado)` escolhe a vista certa).
 
-Tipos de peça (`sub`), na ordem de `Motor.SUBS`: camiseta, camisa, regata, moletom, jaqueta, calça, short, saia, vestido, sapato, touca, boné, chapéu, óculos, anel, colar, brinco, bolsa, cinto, acessório, fit, arte (+ `roupa` = genérico).
+Tipos de peça (`sub`), na ordem de `Motor.SUBS`: camiseta, polo, camisa, regata, moletom, jaqueta, calça, short, saia, vestido, sapato, touca, boné, chapéu, óculos, anel, colar, brinco, bolsa, cinto, acessório, fit, arte (+ `roupa` = genérico).
 
 ### Nuvem (Supabase)
 - `nuvem-config.js` (url + chave anon/publishable do Supabase; vazio = desligado, volta a senha antiga), `nuvem.js` (login Google, sincronização, imagens, backup, envio do acervo), `sw.js` (service worker que serve `acervo/`, `acervo.js` e `acervo.json` da pasta privada, com cache). Banco e regras: `ferramentas/supabase.sql`.

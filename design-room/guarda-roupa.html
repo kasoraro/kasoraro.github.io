@@ -152,7 +152,7 @@ const UNHAS=(()=>{ const m=[[340,601],[347,606],[355,603],[362,594]], p=[[213,98
   m.forEach(([x,y])=>{ s+=`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="3.2"/><ellipse cx="${400-x}" cy="${y}" rx="2.6" ry="3.2"/>`; });
   p.forEach(([x,y],i)=>{ const r=i?2.2:3; s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}"/><ellipse cx="${400-x}" cy="${y}" rx="${r}" ry="${r*.8}"/>`; }); return s; })();
 
-const SLOT={camiseta:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',moletom:'cima',jaqueta:'cima',vestido:'vestido',
+const SLOT={camiseta:'tronco',polo:'tronco',camisa:'tronco',regata:'tronco',roupa:'tronco',moletom:'cima',jaqueta:'cima',vestido:'vestido',
   'calça':'pernas',short:'curto',saia:'curto',sapato:'pes',touca:'cabeca','boné':'cabeca','chapéu':'cabeca',
   'óculos':'olhos',colar:'pescoco',brinco:'orelha',anel:'mao',bolsa:'bolsa',cinto:'cintura','acessório':'mao2'};
 const CAIXA={pernas:[112,470,176,490,'top','alto'], curto:[112,470,176,250,'top'], pes:[118,918,164,76,'bottom'], vestido:[82,152,236,580,'top','alto'],

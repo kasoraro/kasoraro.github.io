@@ -350,7 +350,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
       <div id="mix">
         <div>
           <div class="linha" style="margin-bottom:10px">
-            <button class="botao on" data-ver="tecido">tecido</button><button class="botao" data-ver="frente">camiseta frente</button><button class="botao" data-ver="costas">camiseta costas</button><button class="botao" data-ver="chapeu-frente">chapéu frente</button><button class="botao" data-ver="chapeu">chapéu lado</button><button class="botao" data-ver="chapeu-costas">chapéu costas</button>
+            <button class="botao on" data-ver="tecido">tecido</button><button class="botao" data-ver="frente">camiseta frente</button><button class="botao" data-ver="costas">camiseta costas</button><button class="botao" data-ver="polo-frente">polo frente</button><button class="botao" data-ver="polo-costas">polo costas</button><button class="botao" data-ver="chapeu-frente">chapéu frente</button><button class="botao" data-ver="chapeu">chapéu lado</button><button class="botao" data-ver="chapeu-costas">chapéu costas</button>
           </div>
           <div id="mixPrev"></div>
           <div id="dvPrev" class="div-y" title="Altura da prévia"></div>
@@ -593,7 +593,7 @@ function detalhePad(p){
   const draw=()=>{ const r=Mo.mixSVG(m,vis,400,300); d.querySelector('.big').innerHTML=r.svg.replace('<svg ','<svg style="width:100%;height:100%" '); };
   d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${esc(p.name)}</h3><div class="meta">${p.mix?'mistura sua':esc(p.note||p.kind)}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
     <div class="big" style="padding:0;aspect-ratio:4/3;overflow:hidden"></div>
-    <div class="linha"><button class="botao on" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>
+    <div class="linha"><button class="botao on" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="polo-frente">polo</button><button class="botao" data-vis="polo-costas">polo costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>
     <div class="linha"><button class="botao cheio" data-a="mix">misturar</button><button class="botao" data-a="board">mandar pro board</button><button class="botao" data-a="svg">baixar svg</button>${p.mix?'<button class="botao" data-a="del">apagar</button>':''}</div>`;
   draw();
   d.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{ vis=b.dataset.vis; d.querySelectorAll('[data-vis]').forEach(x=>x.classList.toggle('on',x===b)); draw(); });
@@ -728,11 +728,11 @@ function desenharFavBar(){ const bar=$('#favBar'); const fs=A.filter(a=>Mo.isFav
   if(pCat!=='★ favoritas'||!fs.length){ bar.classList.add('hide'); if(pCat==='★ favoritas'&&!fs.length){ bar.classList.remove('hide'); bar.innerHTML='<span style="font-size:12px;color:#888">nenhuma favorita ainda — clique na estrela ★ das peças que você gostou</span>'; } return; }
   bar.classList.remove('hide');
   bar.innerHTML=`<b style="font-size:12px">${fs.length} favoritas</b><button class="botao cheio" data-a="board">mandar todas pro board</button><button class="botao" data-a="png">baixar png de todas</button><button class="botao" data-a="limpar">desmarcar todas</button>`;
-  bar.querySelector('[data-a=board]').onclick=()=>{ let n=null; fs.forEach((a,i)=>{ const pr=a.mix?Mo.padById(a.mix):null; const ch=a.peca==='chapeu';
-      n=Mo.paraBoard(pr&&pr.mix?Object.assign({type:'mix',mix:JSON.parse(JSON.stringify(pr.mix)),vista:ch?'chapeu-frente':'frente',ref:a.id},Mo.tamVista(ch?'chapeu-frente':'frente')):{type:'img',src:a.img,ref:a.id,w:520,h:Math.round(520*a.h/a.w)}); });
+  bar.querySelector('[data-a=board]').onclick=()=>{ let n=null; fs.forEach((a,i)=>{ const pr=a.mix?Mo.padById(a.mix):null; const ch=a.peca==='chapeu', vf=Mo.vistaDe(a);
+      n=Mo.paraBoard(pr&&pr.mix?Object.assign({type:'mix',mix:JSON.parse(JSON.stringify(pr.mix)),vista:vf,ref:a.id},Mo.tamVista(vf)):{type:'img',src:a.img,ref:a.id,w:520,h:Math.round(520*a.h/a.w)}); });
     toast(n?fs.length+' favoritas enviadas para o board “'+n+'” — use organizar lá':'o board está cheio demais'); };
   bar.querySelector('[data-a=png]').onclick=async()=>{ toast('baixando '+fs.length+' arquivos…'); for(const a of fs){ const nome=a.title.replace(/[^\wÀ-ú.-]+/g,'-')+'.png'; const pr=a.mix?Mo.padById(a.mix):null;
-      if(pr&&pr.mix){ const v=a.peca==='chapeu'?'chapeu-frente':'frente'; const r=Mo.mixSVG(pr.mix,v); const k=2400/Math.max(r.W,r.H); const u=await Mo.svgParaPNG(r.svg,r.W*k,r.H*k); const l=document.createElement('a'); l.href=u; l.download=nome; l.click(); }
+      if(pr&&pr.mix){ const v=Mo.vistaDe(a); const r=Mo.mixSVG(pr.mix,v); const k=2400/Math.max(r.W,r.H); const u=await Mo.svgParaPNG(r.svg,r.W*k,r.H*k); const l=document.createElement('a'); l.href=u; l.download=nome; l.click(); }
       else await imgParaPNG(a.img,nome);
       await new Promise(r=>setTimeout(r,400)); } };
   bar.querySelector('[data-a=limpar]').onclick=()=>{ if(!confirm('desmarcar todas as favoritas?')) return; L.favs=[]; Mo.salvar(); desenharPec(); };
@@ -799,7 +799,7 @@ function detalheBrd(it){
   const draw=()=>{ const r=r0(); d.querySelector('.big').innerHTML=it.type==='img'?`<img src="${it.src}" alt="" style="width:100%;height:100%;object-fit:contain">`:r.svg.replace('<svg ','<svg style="width:100%;height:100%" ').replace(/ width="[\d.]+" height="[\d.]+"/,''); };
   d.innerHTML=`<div class="linha" style="justify-content:space-between"><div><h3>${it.type==='mix'?'padrão do board':tipoNome[it.type]+' do board'}</h3><div class="meta">${esc((boardsMeta().list.find(b=>b.id===brdId)||{}).name||'')}</div></div><button class="pilula" data-a="x" aria-label="fechar">✕</button></div>
     <div class="big" style="padding:0;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center"></div>
-    ${it.type==='mix'?'<div class="linha"><button class="botao" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>':''}
+    ${it.type==='mix'?'<div class="linha"><button class="botao" data-vis="tecido">tecido</button><button class="botao" data-vis="frente">frente</button><button class="botao" data-vis="costas">costas</button><button class="botao" data-vis="polo-frente">polo</button><button class="botao" data-vis="polo-costas">polo costas</button><button class="botao" data-vis="chapeu-frente">chapéu frente</button><button class="botao" data-vis="chapeu">chapéu lado</button><button class="botao" data-vis="chapeu-costas">chapéu costas</button></div>':''}
     <div class="linha">${it.type!=='img'?'<button class="botao cheio" data-a="svg">baixar svg</button>':''}<button class="botao${it.type==='img'?' cheio':''}" data-a="png">baixar png</button>
       ${it.type==='mix'?'<button class="botao" data-a="salvar">salvar em padrões</button><button class="botao" data-a="editar">editar camadas</button>':''}
       ${it.type==='frase'?'<button class="botao" data-a="salvarf">salvar em frases</button><button class="botao" data-a="editf">editar texto</button>':''}</div>`;
