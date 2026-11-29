@@ -419,10 +419,10 @@ function init(){
   const ICON_X = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   /* ================= ACERVO ================= */
-  const catOrder = ['Losango','Xadrez','Check','Poá','Tartan','Vichy','Pied-de-poule','Príncipe de Gales','Listrado marinheiro','Paisley','Floral liberty','Onça','Zebra','Camuflado','Tie-dye','Chevron','Espinha de peixe','Tropical','TT · obg','Arte · Fear','Arte · Ela','Acessórios'];
+  const catOrder = ['Losango','Xadrez','Check','Poá','Tartan','Vichy','Pied-de-poule','Príncipe de Gales','Listrado marinheiro','Paisley','Floral liberty','Onça','Zebra','Camuflado','Tie-dye','Chevron','Espinha de peixe','Tropical','TT · obg','Arte · Fear','Arte · Ela','Acessórios','Arte / design','Roupa','Fit'];
   const cats = catOrder.filter(c => A.some(a=>a.cat===c));
   const groups = [...new Set(A.map(a=>a.group))];
-  let fCat=null, fGroup=null, fText='', openCard=null;
+  let fTipo=null, fCat=null, fGroup=null, fText='', openCard=null;
   const marked = new Set();   // peças marcadas no acervo
 
   function chip(box, label, n, on, fn){
@@ -431,7 +431,8 @@ function init(){
   }
   function drawChips(){
     const c=$('#cats'); c.innerHTML='';
-    chip(c,'todos',A.length,!fCat,()=>{fCat=null;drawChips();drawGrid();});
+    chip(c,'todos',A.length,!fCat&&!fTipo,()=>{fCat=null;fTipo=null;drawChips();drawGrid();});
+    [['roupa','roupa'],['fit','fit'],['arte','arte / design']].forEach(([k,l])=>chip(c,l,A.filter(a=>(a.tipo||'roupa')===k).length,fTipo===k,()=>{fTipo=fTipo===k?null:k;drawChips();drawGrid();}));
     if(Mo.L.favs.length) chip(c,'★ favoritas',Mo.L.favs.filter(id=>byId[id]).length,fCat==='★',()=>{fCat=fCat==='★'?null:'★';drawChips();drawGrid();});
     cats.forEach(k=>chip(c,k,A.filter(a=>a.cat===k).length,fCat===k,()=>{fCat=fCat===k?null:k;drawChips();drawGrid();}));
     const g=$('#groups'); g.innerHTML='';
@@ -439,7 +440,7 @@ function init(){
   }
   function filtered(){
     const q=fText.toLowerCase();
-    return A.filter(a=>(!fCat||(fCat==='★'?Mo.isFav(a.id):a.cat===fCat))&&(!fGroup||a.group===fGroup)&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q)));
+    return A.filter(a=>(!fTipo||(a.tipo||'roupa')===fTipo)&&(!fCat||(fCat==='★'?Mo.isFav(a.id):a.cat===fCat))&&(!fGroup||a.group===fGroup)&&(!q||(a.title+' '+a.cat+' '+a.group+' '+a.colors.join(' ')).toLowerCase().includes(q)));
   }
   /* ---- abas do acervo: peças · símbolos · padrões · frases (vêm do arquivo) ---- */
   const Mo=window.Motor; let aba='pecas';
@@ -861,7 +862,7 @@ function init(){
   function frameKids(fr){ return B.items.filter(i=>i!==fr&&i.type!=='frame'&&(()=>{ const q=bounds([i]), cx=(q.x0+q.x1)/2, cy=(q.y0+q.y1)/2; return cx>fr.x&&cx<fr.x+fr.w&&cy>fr.y&&cy<fr.y+fr.h; })()); }
   /* ---------- categorias: roupa · fit · arte ---------- */
   const CATS={roupa:'roupa',fit:'fit',arte:'arte / design gráfico'};
-  function catDe(it){ if(it.cat) return it.cat; if(it.type==='mix'||(it.ref&&byId[it.ref])) return 'roupa'; if(['sym','frase','pattern'].includes(it.type)) return 'arte'; return null; }
+  function catDe(it){ if(it.cat) return it.cat; if(it.ref&&byId[it.ref]) return byId[it.ref].tipo||'roupa'; if(it.type==='mix') return 'roupa'; if(['sym','frase','pattern'].includes(it.type)) return 'arte'; return null; }
   function setCat(items,c){ snap(); const todos=items.every(i=>i.cat===c); items.forEach(i=>{ if(todos) delete i.cat; else i.cat=c; styleEl(els.get(i.id),i); }); drawCtx(); save(); }
   function separarCats(){
     const base=(selItems().length>1?selItems():B.items).filter(i=>i.type!=='frame'&&!i.locked&&catDe(i));
