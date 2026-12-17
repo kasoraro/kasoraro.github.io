@@ -198,6 +198,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 #lvImg{max-width:100%;max-height:calc(94vh - 60px);object-fit:contain;box-shadow:0 0 0 1px #eee}
 .lv-bar{display:flex;gap:6px;align-items:center}.lv-bar .esp{flex:1}
 #lvNome{border:0;border-bottom:1px solid #ddd;font:inherit;font-size:14px;padding:4px 2px;outline:none;min-width:160px}
+[data-a=board],#eBoard,#mBoard{display:none!important}
 </style>
 </head>
 <body>
@@ -216,7 +217,6 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 <div id="app" class="hide">
   <header id="topo">
     <nav class="vidro" aria-label="Seções">
-      <a class="pilula" href="index.html" title="voltar ao board (estúdio)"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>board</a>
       <a class="pilula" href="guarda-roupa.html">guarda-roupa</a>
       <span class="sep"></span>
       <button class="pilula" data-v="vPec">peças</button>
@@ -240,7 +240,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
   <main>
     <!-- PEÇAS -->
     <section id="vPec" class="vista hide">
-      <div class="cab"><h1>peças</h1><p>todas as camisetas, artes e acessórios já desenhados. clique para ver, abrir em tamanho grande ou mandar para o board.</p></div>
+      <div class="cab"><h1>peças</h1><p>todas as camisetas, artes e acessórios já desenhados. clique para ver ou abrir em tamanho grande.</p></div>
       <div class="barra" style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
         <input type="text" id="pBusca" placeholder="buscar peça, cor (#ff..), coleção" aria-label="buscar peça">
         <div class="chips" id="pCats"></div>
@@ -251,13 +251,13 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 
     <!-- FRASES -->
     <section id="vFra" class="vista hide">
-      <div class="cab"><h1>frases</h1><p>tudo que você escreveu e salvou com os símbolos. abra para editar, transforme em padrão ou mande para o board.</p></div>
+      <div class="cab"><h1>frases</h1><p>tudo que você escreveu e salvou com os símbolos. abra para editar ou transforme em padrão.</p></div>
       <div id="fraGrid"></div>
     </section>
 
     <!-- DO BOARD -->
     <section id="vBrd" class="vista hide">
-      <div class="cab"><h1>do board</h1><p>tudo que você montou nos boards — camisetas, padrões misturados, símbolos e frases. clique para ver grande, trocar entre tecido e camiseta e baixar em SVG ou PNG.</p></div>
+      <div class="cab"><h1>do board</h1><p>tudo que você montou nos boards antigos — camisetas, padrões misturados, símbolos e frases. clique para ver grande, trocar entre tecido e camiseta e baixar em SVG ou PNG.</p></div>
       <div class="linha" style="margin-bottom:16px"><label class="campo" style="flex-direction:row;align-items:center;gap:8px">board <select id="brdSel"></select></label><span id="brdConta" style="font-size:11px;color:#888"></span></div>
       <div id="brdGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 12px"></div>
     </section>
@@ -339,7 +339,7 @@ body.arrastando-div{user-select:none;-webkit-user-select:none}
 
     <!-- PADRÕES -->
     <section id="vPad" class="vista hide">
-      <div class="cab"><h1>padrões</h1><p>as faixas e rabiscos vetorizados de forma simétrica, mais as misturas que você salvou. clique para misturar, ver na camiseta ou mandar para o board.</p></div>
+      <div class="cab"><h1>padrões</h1><p>as faixas e rabiscos vetorizados de forma simétrica, mais as misturas que você salvou. clique para misturar ou ver na camiseta.</p></div>
       <div class="chips" id="padCats" style="margin-bottom:12px"></div>
       <div id="padGrid"></div>
     </section>

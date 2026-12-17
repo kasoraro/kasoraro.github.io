@@ -196,7 +196,7 @@ async function ligar(){
   return { ok:true, mudou };
 }
 
-/* portão de entrada (index e arquivo): mostra "entrar com Google" até ter login, depois abre o app */
+/* portão de entrada (arquivo): mostra "entrar com Google" até ter login, depois abre o app */
 async function portao(abrir, o){
   o = o || {};
   const gate = document.querySelector(o.gate || '#gate');
@@ -239,7 +239,7 @@ function esperarControle(){ return new Promise(res => { if (navigator.serviceWor
 async function fundo(){
   registrarSW();
   const r = await ligar();
-  if (!r.ok){ resolverPronto(false); if (r.motivo !== 'rede') location.replace('index.html'); return; }
+  if (!r.ok){ resolverPronto(false); if (r.motivo !== 'rede') location.replace('arquivo.html'); return; }
   resolverPronto(true);
   if (r.mudou.size){ location.reload(); return; }
   depoisDeAbrir();

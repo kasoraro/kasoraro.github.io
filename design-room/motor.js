@@ -1,5 +1,5 @@
 /* motor do design room: dados e desenho de símbolos, frases, padrões e misturas.
-   Usado pelo board (index.html) e pelo arquivo (arquivo.html). Precisa de linguagem-dados.js antes. */
+   Usado pelo arquivo (arquivo.html) e pelo guarda-roupa. Precisa de linguagem-dados.js antes. */
 (function(){
 'use strict';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
