@@ -179,7 +179,7 @@ function montarPecas(){
       out.push({id,board:b.id,item:it.id,titulo:it.titulo||(it.mix?'peça misturada':'imagem do board “'+b.name+'”'),cat:TAG[id]||(it.mix?'camiseta':(it.cat||'roupa')),src:it.src,thumb:it.src,autoralPadrao:it.autoral!=null?!!it.autoral:!!it.mix,foto:!it.mix});
     });
   });
-  PECAS=out;
+  PECAS=out.filter(p=>p.board).reverse().concat(out.filter(p=>!p.board));   /* imagens trazidas primeiro, a mais nova no topo */
 }
 const autoral=p=>p.id in AU?!!AU[p.id]:p.autoralPadrao;
 const porId=id=>PECAS.find(p=>p.id===id);
@@ -488,18 +488,39 @@ async function guardarNoBoard(files){
   const meta=store.get('dr.boards',{list:[{id:'b1',name:'moodboard 1'}],cur:'b1'}); let bd=meta.list.find(b=>b.name==='guarda-roupa');
   if(!bd){ bd={id:'b'+Date.now(),name:'guarda-roupa'}; meta.list.push(bd); store.set('dr.boards',meta); }
   const B=Mo.imgs.hidratar(store.get('dr.board.'+bd.id,{items:[],view:{x:80,y:80,z:.6},seq:1})); const novos=[];
-  for(const f of files){ const r=await lerArquivo(f); if(!r) continue; const w=Math.min(520,r.w), id='i'+(B.seq++);
+  const ja=[];
+  for(const f of files){ const r=await lerArquivo(f); if(!r) continue; const igual=PECAS.find(p=>p.src===r.src); if(igual){ ja.push(igual); continue; } const w=Math.min(520,r.w), id='i'+(B.seq++);
     B.items.push({type:'img',src:r.src,w,h:w*r.h/r.w,x:(B.items.length%6)*560,y:Math.floor(B.items.length/6)*560,rot:0,z:B.items.length+1,id,cat:'roupa',titulo:f.name.replace(/\.[^.]+$/,'')}); novos.push('b:'+bd.id+':'+id); }
   if(!store.set('dr.board.'+bd.id,Mo.imgs.desidratar(B))) toast('o navegador ficou sem espaço para essa imagem');
-  montarPecas(); desenharCats(); return novos.map(porId).filter(Boolean);
+  montarPecas(); desenharCats(); return ja.concat(novos.map(porId).filter(Boolean));
 }
 function zonaSoltar(el,fn){
   el.addEventListener('dragover',e=>{ e.preventDefault(); e.dataTransfer.dropEffect='copy'; });
   el.addEventListener('drop',async e=>{ e.preventDefault(); e.stopPropagation(); const id=arrastando||e.dataTransfer.getData('text/plain'); arrastando=null; document.body.classList.remove('arrastando');
-    let ps=id&&porId(id)?[porId(id)]:[]; const fs=[...(e.dataTransfer.files||[])].filter(f=>f.type.startsWith('image/'));
-    if(!ps.length&&fs.length){ toast('guardando imagem…'); ps=await guardarNoBoard(fs); }
-    ps.forEach((p,i)=>fn(p,e,i)); });
+    let ps=id&&porId(id)?[porId(id)]:[];
+    if(!ps.length){ ps=await novasDoArraste(e.dataTransfer); if(!ps.length) return; }
+    ps.forEach((p,i)=>fn(p,e,i)); E.cat=null; salvar(); desenharCats(); desenharGrade(); render(); });
 }
+/* imagem arrastada de fora: arquivo do computador ou imagem/link arrastado de outra aba (Pinterest, Instagram…) */
+function urlsDe(dt,html,txt){ const us=[];
+  if(html){ const d=new DOMParser().parseFromString(html,'text/html'); d.querySelectorAll('img').forEach(i=>{ const u=i.getAttribute('src'); if(u&&/^(https?:|data:image)/.test(u)) us.push(u); }); }
+  if(!us.length) (txt||'').split(/\s+/).forEach(u=>{ if(/^(https?:\/\/|data:image)/.test(u)) us.push(u); });
+  return [...new Set(us)]; }
+async function novasDoArraste(dt){
+  let fs=[...(dt.files||[])].filter(f=>f.type.startsWith('image/'));
+  if(!fs.length){ const us=urlsDe(dt,dt.getData('text/html'),dt.getData('text/uri-list')||dt.getData('text/plain')); if(!us.length) return [];
+    toast('trazendo imagem…'); fs=(await Promise.all(us.slice(0,12).map(urlParaArquivo))).filter(Boolean);
+    if(!fs.length){ toast('não consegui pegar essa imagem — salve no computador e arraste'); return []; } }
+  toast('guardando imagem…'); const ps=await guardarNoBoard(fs);
+  if(ps.length) toast(ps.length>1?ps.length+' imagens salvas':'imagem salva'); return ps; }
+/* soltar em qualquer outro lugar da página: salva e veste (nunca deixa o navegador abrir a imagem e sair da página) */
+window.addEventListener('dragover',e=>{ e.preventDefault(); });
+window.addEventListener('drop',async e=>{ e.preventDefault(); if(arrastando){ arrastando=null; document.body.classList.remove('arrastando'); desenharCats(); return; }
+  const ps=await novasDoArraste(e.dataTransfer); if(!ps.length) return; usarNovas(ps); });
+function usarNovas(ps){
+  ps.forEach(p=>{ if(E.vista==='card'){ if(!E.extras.includes(p.id)) E.extras.push(p.id); }
+    else { inserirNoCorpo(p,SLOT[p.cat]||'livre'); E.sel=p.id; } });
+  E.cat=null; salvar(); desenharCats(); desenharGrade(); render(); }
 zonaSoltar($('#cenaBox'),(p,e,i)=>{ const q=$('#quadro').getBoundingClientRect();
   if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){ E.arte=p.id; salvar(); desenharGrade(); render(); return; }
   const pt=ptSvg(e,$('#cena')); vestirEm(p,{x:pt.x+i*30,y:pt.y+i*30}); });
@@ -517,17 +538,13 @@ window.addEventListener('paste',async e=>{
   if(/INPUT|TEXTAREA/.test(e.target.tagName)||!$('#tesoura').classList.contains('hide')) return;
   const cd=e.clipboardData; if(!cd) return;
   let fs=[...(cd.files||[])].filter(f=>f.type.startsWith('image/'));
-  if(!fs.length){ const html=cd.getData('text/html')||'', txt=(cd.getData('text/plain')||'').trim(); let us=[];
-    if(html){ const d=new DOMParser().parseFromString(html,'text/html'); d.querySelectorAll('img').forEach(i=>{ const u=i.getAttribute('src'); if(u&&/^(https?:|data:image)/.test(u)) us.push(u); }); }
-    if(!us.length) us=txt.split(/\s+/).filter(u=>/^(https?:\/\/|data:image)/.test(u));
+  if(!fs.length){ const us=urlsDe(cd,cd.getData('text/html')||'',(cd.getData('text/plain')||'').trim());
     if(!us.length) return; e.preventDefault(); toast('trazendo imagem…');
     fs=(await Promise.all(us.slice(0,12).map(urlParaArquivo))).filter(Boolean);
     if(!fs.length){ toast('não consegui pegar essa imagem — salve no computador e arraste'); return; } }
   else e.preventDefault();
   toast('guardando imagem…'); const ps=await guardarNoBoard(fs); if(!ps.length) return;
-  ps.forEach((p,i)=>{ if(E.vista==='card'){ if(!E.extras.includes(p.id)) E.extras.push(p.id); }
-    else { inserirNoCorpo(p,SLOT[p.cat]||'livre'); E.sel=p.id; } });
-  E.cat=null; salvar(); desenharCats(); desenharGrade(); render();
+  usarNovas(ps);
   toast(ps.length>1?ps.length+' imagens coladas e salvas nas imagens':'colada e salva nas imagens');
 });
 
